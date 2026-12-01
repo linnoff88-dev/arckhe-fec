@@ -111,7 +111,7 @@
 
 42. **Layout** (alinhado ao formato ARCKHÉ):
     ```
-    FEC/
+    arckhe-fec/
     ├── README.md                  # vitrine: objetivo, mapa Mermaid das trilhas, badges, "comece aqui"
     ├── ESCOPO.md, PRE-REQUISITOS.md, GLOSSARIO.md, CHANGELOG.md
     ├── MODELOS.md, CAPACIDADES.md, REVISORES.md, MEDIDAS.md

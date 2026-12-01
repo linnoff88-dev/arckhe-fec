@@ -1,8 +1,8 @@
 # FEC ê¢â¬â FormaêÂ§êÂ£o de Engenharia de Contexto
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -67,7 +67,7 @@ flowchart LR
 4. **Abra a landing local:** `open index.html` (ou acesse a versêÂ£o hospedada quando publicada).
 5. **Siga a trilha 1** em `curso/trilha1/index.html`.
 
-ê¢Å¡Â ê¯Â¸Â **Canal canêÂ´nico de download:** sempre o asset nomeado `fec-vX.Y.Z.zip` da [GitHub Release](https://github.com/linnoff88-dev/FEC/releases). Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub **nêÂ£o sêÂ£o auditados**.
+ê¢Å¡Â ê¯Â¸Â **Canal canêÂ´nico de download:** sempre o asset nomeado `fec-vX.Y.Z.zip` da [GitHub Release](https://github.com/linnoff88-dev/arckhe-fec/releases). Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub **nêÂ£o sêÂ£o auditados**.
 
 ---
 
@@ -96,7 +96,7 @@ Acompanhe o progresso em [`docs/status.html`](./docs/status.html) (publicado em 
 ## Estrutura do repositêÂ³rio
 
 ```
-FEC/
+arckhe-fec/
 ê¢âÅê¢ââ¬ê¢ââ¬ PLAN.md, RELATORIO-CLAUDEX.md     # plano endurecido + relatêÂ³rio do loop
 ê¢âÅê¢ââ¬ê¢ââ¬ ESCOPO.md, PRE-REQUISITOS.md, GLOSSARIO.md, CHANGELOG.md
 ê¢âÅê¢ââ¬ê¢ââ¬ SECURITY.md, RUNBOOK.md, ALERTS.md, RELEASE-INCIDENT.md
@@ -158,6 +158,6 @@ Encontrou vulnerabilidade? Veja [SECURITY.md](./SECURITY.md) ê¢â¬â n�
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

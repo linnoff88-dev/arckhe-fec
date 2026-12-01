@@ -40,7 +40,7 @@ twine yank fec-sdk==X.Y.Z --reason "Brief reason; see GHSA-..."
       "reason": "security",
       "revoked_at": "2026-MM-DDTHH:MM:SSZ",
       "successor": "X.Y.(Z+1)",
-      "advisory_url": "https://github.com/linnoff88-dev/FEC/security/advisories/GHSA-..."
+      "advisory_url": "https://github.com/linnoff88-dev/arckhe-fec/security/advisories/GHSA-..."
     }
   ]
 }

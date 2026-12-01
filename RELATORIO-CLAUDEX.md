@@ -166,6 +166,6 @@ Mais um ou dois rounds provavelmente trariam refinamentos (nêo fundações). Re
 
 ## Artefatos
 
-- **Plano:** `/home/nmaldaner/projetos/FEC/PLAN.md` (95 itens + Changelog completo de 5 rounds).
+- **Plano:** `/home/nmaldaner/projetos/arckhe-fec/PLAN.md` (95 itens + Changelog completo de 5 rounds).
 - **Findings dos 5 rounds:** `.claude/claudex/20260502-051307-beec7a/findings-round-{1,2,3,4,5}.md`.
 - **Transcripts completos do Codex:** `.claude/claudex/20260502-051307-beec7a/round-{1..5}.log` (preservados).

@@ -34,7 +34,7 @@ Migrar para **Cloudflare Pages** ou **Netlify** se qualquer dos seguintes for ve
 
 1. RFC + PR atualizando este documento.
 2. Workflow paralelo `release-cloudflare.yml` que sobe os mesmos artefatos para Cloudflare Pages.
-3. DNS: `linnoff88-dev.github.io/ permanece; novo CNAME `fec.ARCKHÉ AI` aponta para Cloudflare.
+3. DNS: `https://linnoff88-dev.github.io/ permanece; novo CNAME `fec.ARCKHÉ AI` aponta para Cloudflare.
 4. Synthetic monitor passa a checar headers reais.
 5. Migraçêo escalonada — Pages continua servindo versões antigas.
 

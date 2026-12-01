@@ -44,7 +44,7 @@ dev = [
 [project.urls]
 Homepage      = "https://github.com/linnoff88-dev/FEC"
 Documentation = "https://linnoff88-dev.github.io/
-Issues        = "https://github.com/linnoff88-dev/FEC/issues"
+Issues        = "https://github.com/linnoff88-dev/arckhe-FEC/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["fec_sdk"]

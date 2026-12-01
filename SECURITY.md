@@ -6,7 +6,7 @@ Encontrou vulnerabilidade no `fec_sdk`, em conteúdo do curso, no pipeline de re
 
 **Nêo abra issue público.**
 
-Use **GitHub Security Advisories**: <https://github.com/linnoff88-dev/FEC/security/advisories/new>.
+Use **GitHub Security Advisories**: <https://github.com/linnoff88-dev/arckhe-fec/security/advisories/new>.
 
 Como alternativa, e-mail para `security@ARCKHÉ AI` (chave pública em `SECURITY.asc` quando disponível).
 
@@ -55,7 +55,7 @@ O hard-fail em runtime via `RevokedVersionError` é uma **rede de segurança bes
 
 ### Manifesto remoto sob ataque DoS
 
-Se atacante sequestrar `linnoff88-dev.github.io/ e servir manifesto inválido (assinatura quebrada), `fec_sdk` ignora o cache remoto, loga warning, e usa **apenas** a baseline embutida no wheel — ou seja, atacante NêO consegue bloquear todos os usuários ao quebrar Pages. Trade-off: revogações novas nêo chegam até atacante perder o controle.
+Se atacante sequestrar `https://linnoff88-dev.github.io/ e servir manifesto inválido (assinatura quebrada), `fec_sdk` ignora o cache remoto, loga warning, e usa **apenas** a baseline embutida no wheel — ou seja, atacante NêO consegue bloquear todos os usuários ao quebrar Pages. Trade-off: revogações novas nêo chegam até atacante perder o controle.
 
 ### Sandbox de tools
 
@@ -75,4 +75,4 @@ Se atacante sequestrar `linnoff88-dev.github.io/ e servir manifesto inválido (a
 
 Você pode auditar o histórico de runs de eval em `evals/v1/runs/` (content-addressed por sha256). `audit-evals.py` é público e roda contra qualquer release.
 
-GHSA + OSV advisories em <https://github.com/linnoff88-dev/FEC/security/advisories>.
+GHSA + OSV advisories em <https://github.com/linnoff88-dev/arckhe-fec/security/advisories>.
