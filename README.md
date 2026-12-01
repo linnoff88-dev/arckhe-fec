@@ -1,19 +1,15 @@
-# FEC ê¢â¬â FormaêÂ§êÂ£o de Engenharia de Contexto
+[![arckhe-fec — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fec/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# FEC — Formação de Engenharia de Contexto
 
-
-> **Tese editorial:** Engenharia de Contexto êÂ© a disciplina de projetar, montar, comprimir, persistir e avaliar a janela de contexto que um modelo recebe ê¢â¬â nêÂ£o "prompt engineering" enfeitado.
+> **Tese editorial:** Engenharia de Contexto é a disciplina de projetar, montar, comprimir, persistir e avaliar a janela de contexto que um modelo recebe — não "prompt engineering" enfeitado.
 
 [![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)](./CHANGELOG.md)
 [![Release alvo](https://img.shields.io/badge/release-v1.0.0%20%E2%80%94%20maio%2F2026-blue)](./CHANGELOG.md)
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/conteêÂºdo-CC%20BY--SA%204.0-lightgrey)](./LICENSE)
-[![License: MIT](https://img.shields.io/badge/cêÂ³digo-MIT-green)](./LICENSE-CODE)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/conteúdo-CC%20BY--SA%204.0-lightgrey)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/código-MIT-green)](./LICENSE-CODE)
 
-Curso master avanêÂ§ado em PT-BR sobre Engenharia de Contexto para LLMs. PadrêÂµes agnêÂ³sticos de provedor (Claude, GPT, Gemini, open-source). Formato ARCKHê AI com mêÂ¡ximo de ilustraêÂ§êÂµes, exercêÂ­cios testêÂ¡veis e projetos cumulativos.
+Curso master avançado em PT-BR sobre Engenharia de Contexto para LLMs. Padrões agnósticos de provedor (Claude, GPT, Gemini, open-source). Formato ARCKHÉ AI com máximo de ilustrações, exercícios testáveis e projetos cumulativos.
 
 ---
 
@@ -23,10 +19,10 @@ Curso master avanêÂ§ado em PT-BR sobre Engenharia de Contexto para LLMs. Pa
 flowchart LR
     T1["T1<br>Fundamentos<br>de Contexto"]:::emerald
     T2["T2<br>Engenharia da<br>Mensagem"]:::blue
-    T3["T3<br>RAG e<br>RecuperaêÂ§êÂ£o"]:::purple
+    T3["T3<br>RAG e<br>Recuperação"]:::purple
     T4["T4<br>Tools, Agentes<br>e Multi-Agente"]:::amber
-    T5["T5<br>MemêÂ³ria e<br>CompressêÂ£o"]:::teal
-    T6["T6<br>AvaliaêÂ§êÂ£o e<br>ProduêÂ§êÂ£o"]:::rose
+    T5["T5<br>Memória e<br>Compressão"]:::teal
+    T6["T6<br>Avaliação e<br>Produção"]:::rose
 
     T1 --> T2 --> T3 --> T4
     T2 --> T5
@@ -43,77 +39,77 @@ flowchart LR
     classDef rose fill:#f43f5e22,stroke:#f43f5e,color:#fff
 ```
 
-| Trilha | Cor | MêÂ³dulos GA (v1.0) | Beta (post-launch) |
+| Trilha | Cor | Módulos GA (v1.0) | Beta (post-launch) |
 |--------|-----|-------------------|--------------------|
-| **T1 ê¢â¬â Fundamentos de Contexto** | ê°Å¸Å¸Â¢ emerald | 1.1, 1.2 | ê¢â¬â |
-| **T2 ê¢â¬â Engenharia da Mensagem** | ê°Å¸âÂµ blue | 2.1, 2.2 | ê¢â¬â |
-| **T3 ê¢â¬â RAG e RecuperaêÂ§êÂ£o** | ê°Å¸Å¸Â£ purple | 3.1, 3.2 | 3.3 |
-| **T4 ê¢â¬â Tools, Agentes e Multi-Agente** | ê°Å¸Å¸Â  amber | 4.1, 4.2 | 4.3 |
-| **T5 ê¢â¬â MemêÂ³ria e CompressêÂ£o** | ê°Å¸âÂ· teal | 5.1 | 5.2 |
-| **T6 ê¢â¬â AvaliaêÂ§êÂ£o e ProduêÂ§êÂ£o** | ê°Å¸âÂ´ rose | 6.1 | 6.2 |
+| **T1 — Fundamentos de Contexto** | 🟢 emerald | 1.1, 1.2 | — |
+| **T2 — Engenharia da Mensagem** | 🔵 blue | 2.1, 2.2 | — |
+| **T3 — RAG e Recuperação** | 🟣 purple | 3.1, 3.2 | 3.3 |
+| **T4 — Tools, Agentes e Multi-Agente** | 🟠 amber | 4.1, 4.2 | 4.3 |
+| **T5 — Memória e Compressão** | 🔷 teal | 5.1 | 5.2 |
+| **T6 — Avaliação e Produção** | 🔴 rose | 6.1 | 6.2 |
 
-**Total v1.0:** 10 mêÂ³dulos GA + 4 beta + 3 projetos GA (P1, P2, P5) + 2 opcionais (P3, P4).
+**Total v1.0:** 10 módulos GA + 4 beta + 3 projetos GA (P1, P2, P5) + 2 opcionais (P3, P4).
 
 ---
 
 ## Comece aqui
 
-1. **Verifique prêÂ©-requisitos:** [PRE-REQUISITOS.md](./PRE-REQUISITOS.md).
-2. **Leia o escopo** (o que estêÂ¡ dentro / fora): [ESCOPO.md](./ESCOPO.md).
+1. **Verifique pré-requisitos:** [PRE-REQUISITOS.md](./PRE-REQUISITOS.md).
+2. **Leia o escopo** (o que está dentro / fora): [ESCOPO.md](./ESCOPO.md).
 3. **Instale o cliente do curso:**
    ```bash
-   pip install fec-sdk==<versêÂ£o da release> --require-hashes -r releases/v1.0.0/lockfile.toml
+   pip install fec-sdk==<versão da release> --require-hashes -r releases/v1.0.0/lockfile.toml
    ```
-4. **Abra a landing local:** `open index.html` (ou acesse a versêÂ£o hospedada quando publicada).
+4. **Abra a landing local:** `open index.html` (ou acesse a versão hospedada quando publicada).
 5. **Siga a trilha 1** em `curso/trilha1/index.html`.
 
-ê¢Å¡Â ê¯Â¸Â **Canal canêÂ´nico de download:** sempre o asset nomeado `fec-vX.Y.Z.zip` da [GitHub Release](https://github.com/linnoff88-dev/arckhe-fec/releases). Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub **nêÂ£o sêÂ£o auditados**.
+⚠️ **Canal canônico de download:** sempre o asset nomeado `fec-vX.Y.Z.zip` da [GitHub Release](https://github.com/linnoff88-dev/FEC/releases). Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub **não são auditados**.
 
 ---
 
 ## Status do projeto
 
-Em desenvolvimento ativo seguindo o [PLAN.md](./PLAN.md) (95 itens, endurecido por 5 rodadas adversariais ê¢â¬â ver [RELATORIO-CLAUDEX.md](./RELATORIO-CLAUDEX.md)).
+Em desenvolvimento ativo seguindo o [PLAN.md](./PLAN.md) (95 itens, endurecido por 5 rodadas adversariais — ver [RELATORIO-CLAUDEX.md](./RELATORIO-CLAUDEX.md)).
 
-- ê°Å¸âÂ´ **NêÂ£o publicado.** v1.0.0 prevista para maio/2026.
-- ê°Å¸Å¸Â¡ **Apenas scaffolding.** ConteêÂºdo dos mêÂ³dulos serêÂ¡ adicionado em ondas (T1 piloto ê¢â â T2-T3 ê¢â â T4-T6).
-- ê¢Åâ¦ **Plano completo** com gates objetivos, harness de avaliaêÂ§êÂ£o congelado, runbooks de incidente, e protocolo de release atêÂ´mico.
+- 🔴 **Não publicado.** v1.0.0 prevista para maio/2026.
+- 🟡 **Apenas scaffolding.** Conteúdo dos módulos será adicionado em ondas (T1 piloto → T2-T3 → T4-T6).
+- ✅ **Plano completo** com gates objetivos, harness de avaliação congelado, runbooks de incidente, e protocolo de release atômico.
 
-Acompanhe o progresso em [`docs/status.html`](./docs/status.html) (publicado em GitHub Pages apêÂ³s primeiro release).
+Acompanhe o progresso em [`docs/status.html`](./docs/status.html) (publicado em GitHub Pages após primeiro release).
 
 ---
 
 ## Diferencial editorial
 
-- **Provider-neutral primeiro.** Cada padrêÂ£o êÂ© ensinado em forma agnêÂ³stica e depois materializado em provedor canêÂ´nico do mêÂ³dulo, com adaptadores para os outros e mocks para casos nêÂ£o-portêÂ¡veis.
-- **Toda alegaêÂ§êÂ£o de ganho roda no harness** [`evals/v1/`](./evals/v1/) ê¢â¬â datasets, judges e modelos pinados; sem cherry-pick.
-- **SeêÂ§êÂ£o "Quando NêÆO usar"** obrigatêÂ³ria em todo padrêÂ£o ê¢â¬â RAG, agente, multi-agente, memêÂ³ria, caching.
-- **ExercêÂ­cios com teste automatizado.** Aluno roda `pytest` e sabe se passou ê¢â¬â nêÂ£o "achismo".
-- **Sandbox obrigatêÂ³rio** para todo lab que toca filesystem/processo/rede. Bateria de testes de traversal antes de virar GA.
+- **Provider-neutral primeiro.** Cada padrão é ensinado em forma agnóstica e depois materializado em provedor canônico do módulo, com adaptadores para os outros e mocks para casos não-portáveis.
+- **Toda alegação de ganho roda no harness** [`evals/v1/`](./evals/v1/) — datasets, judges e modelos pinados; sem cherry-pick.
+- **Seção "Quando NÃO usar"** obrigatória em todo padrão — RAG, agente, multi-agente, memória, caching.
+- **Exercícios com teste automatizado.** Aluno roda `pytest` e sabe se passou — não "achismo".
+- **Sandbox obrigatório** para todo lab que toca filesystem/processo/rede. Bateria de testes de traversal antes de virar GA.
 
 ---
 
-## Estrutura do repositêÂ³rio
+## Estrutura do repositório
 
 ```
-arckhe-fec/
-ê¢âÅê¢ââ¬ê¢ââ¬ PLAN.md, RELATORIO-CLAUDEX.md     # plano endurecido + relatêÂ³rio do loop
-ê¢âÅê¢ââ¬ê¢ââ¬ ESCOPO.md, PRE-REQUISITOS.md, GLOSSARIO.md, CHANGELOG.md
-ê¢âÅê¢ââ¬ê¢ââ¬ SECURITY.md, RUNBOOK.md, ALERTS.md, RELEASE-INCIDENT.md
-ê¢âÅê¢ââ¬ê¢ââ¬ COMPAT.md, MODELOS.md, CAPACIDADES.md  # gerados de evals/v1/*.json
-ê¢âÅê¢ââ¬ê¢ââ¬ index.html                         # landing ARCKHê
-ê¢âÅê¢ââ¬ê¢ââ¬ curso/trilha[1-6]/{index,modulo-X-Y}.html
-ê¢âÅê¢ââ¬ê¢ââ¬ fec_sdk/                           # cliente abstrato + adaptadores + sandbox
-ê¢âÅê¢ââ¬ê¢ââ¬ exemplos/, exercicios/, solucoes/
-ê¢âÅê¢ââ¬ê¢ââ¬ projetos/{P1,P2,P5}/ + projetos/post-launch/{P3,P4}/
-ê¢âÅê¢ââ¬ê¢ââ¬ quizzes/*.json
-ê¢âÅê¢ââ¬ê¢ââ¬ evals/v1/{compat,revoked_versions,budgets,models,capabilities,...}.json
-ê¢âÅê¢ââ¬ê¢ââ¬ schemas/*.schema.json              # JSON Schema 2020-12 ê¢â¬â source of truth
-ê¢âÅê¢ââ¬ê¢ââ¬ assets/{css/, diagrams/, csp/, banners/}
-ê¢âÅê¢ââ¬ê¢ââ¬ runbooks/                          # playbooks por classe de falha
-ê¢âÅê¢ââ¬ê¢ââ¬ postmortems/                       # incidentes pêÂºblicos
-ê¢âÅê¢ââ¬ê¢ââ¬ releases/v<X.Y.Z>/lockfile.toml
-ê¢ââê¢ââ¬ê¢ââ¬ scripts/                           # automaêÂ§êÂµes de validaêÂ§êÂ£o, build, release
+FEC/
+├── PLAN.md, RELATORIO-CLAUDEX.md     # plano endurecido + relatório do loop
+├── ESCOPO.md, PRE-REQUISITOS.md, GLOSSARIO.md, CHANGELOG.md
+├── SECURITY.md, RUNBOOK.md, ALERTS.md, RELEASE-INCIDENT.md
+├── COMPAT.md, MODELOS.md, CAPACIDADES.md  # gerados de evals/v1/*.json
+├── index.html                         # landing ARCKHÉ AI
+├── curso/trilha[1-6]/{index,modulo-X-Y}.html
+├── fec_sdk/                           # cliente abstrato + adaptadores + sandbox
+├── exemplos/, exercicios/, solucoes/
+├── projetos/{P1,P2,P5}/ + projetos/post-launch/{P3,P4}/
+├── quizzes/*.json
+├── evals/v1/{compat,revoked_versions,budgets,models,capabilities,...}.json
+├── schemas/*.schema.json              # JSON Schema 2020-12 — source of truth
+├── assets/{css/, diagrams/, csp/, banners/}
+├── runbooks/                          # playbooks por classe de falha
+├── postmortems/                       # incidentes públicos
+├── releases/v<X.Y.Z>/lockfile.toml
+└── scripts/                           # automações de validação, build, release
 ```
 
 ---
@@ -122,42 +118,35 @@ arckhe-fec/
 
 Veja [CONTRIBUTING.md](./CONTRIBUTING.md). Fluxos:
 
-- **Errata** ê¢â â issue com label `errata` (templates em `.github/ISSUE_TEMPLATE/`).
-- **DêÂºvida** ê¢â â issue com label `duvida`.
-- **SugestêÂ£o de têÂ³pico/mêÂ³dulo** ê¢â â RFC em PR.
-- **ConteêÂºdo novo** ê¢â â segue o contrato fixo de mêÂ³dulo (item 18 do PLAN).
+- **Errata** → issue com label `errata` (templates em `.github/ISSUE_TEMPLATE/`).
+- **Dúvida** → issue com label `duvida`.
+- **Sugestão de tópico/módulo** → RFC em PR.
+- **Conteúdo novo** → segue o contrato fixo de módulo (item 18 do PLAN).
 
-CODEOWNERS bloqueia mudanêÂ§as em `.github/workflows/**`, `evals/**`, `MODELOS.md`, `BUDGETS.md` ê¢â¬â exigem aprovaêÂ§êÂ£o de maintainer.
+CODEOWNERS bloqueia mudanças em `.github/workflows/**`, `evals/**`, `MODELOS.md`, `BUDGETS.md` — exigem aprovação de maintainer.
 
 ---
 
-## LicenêÂ§as
+## Licenças
 
-- **ConteêÂºdo (texto, ilustraêÂ§êÂµes, slides):** [CC BY-SA 4.0](./LICENSE)
-- **CêÂ³digo (exemplos, exercêÂ­cios, fec_sdk, scripts):** [MIT](./LICENSE-CODE)
+- **Conteúdo (texto, ilustrações, slides):** [CC BY-SA 4.0](./LICENSE)
+- **Código (exemplos, exercícios, fec_sdk, scripts):** [MIT](./LICENSE-CODE)
 - **Terceiros:** ver [LICENSES-THIRD-PARTY.md](./LICENSES-THIRD-PARTY.md) (datasets, screenshots, papers citados).
 
 ---
 
-## SeguranêÂ§a
+## Segurança
 
-Encontrou vulnerabilidade? Veja [SECURITY.md](./SECURITY.md) ê¢â¬â nêÂ£o abra issue pêÂºblico; use o canal privado descrito lêÂ¡.
-
----
-
-**Mantido pelo ARCKHê ê¢â¬â [ARCKHê AI](https://ARCKHê AI).**
-
-<!-- ARCKHê-backlink:v1 -->
-## Mais no ARCKHê AI
-
-- [Ficha completa deste curso](https://www.ARCKHê AI/cursos/87-fec-formacao-de-engenharia-de-contexto/)
-- [Guia: como aprender inteligêÂªncia artificial](https://www.ARCKHê AI/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.ARCKHê AI/cursos/)
-<!-- /ARCKHê-backlink:v1 -->
+Encontrou vulnerabilidade? Veja [SECURITY.md](./SECURITY.md) — não abra issue público; use o canal privado descrito lá.
 
 ---
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+**Mantido pelo ARCKHÉ AI — [https://linnoff88-dev.github.io/arckhe-fec](https://linnoff88-dev.github.io/arckhe-fec).**
+
+<!-- arckhe-backlink:v1 -->
+## Mais no ARCKHÉ AI
+
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fec/cursos/87-fec-formacao-de-engenharia-de-contexto/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fec/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fec/cursos/)
+<!-- /arckhe-backlink:v1 -->

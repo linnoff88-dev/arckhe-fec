@@ -43,7 +43,7 @@ dev = [
 
 [project.urls]
 Homepage      = "https://github.com/linnoff88-dev/FEC"
-Documentation = "https://linnoff88-dev.github.io/
+Documentation = "https://linnoff88-dev.github.io/arckhe-fec/
 Issues        = "https://github.com/linnoff88-dev/arckhe-FEC/issues"
 
 [tool.hatch.build.targets.wheel]

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://linnoff88-dev.github.io/
+  "$id": "https://linnoff88-dev.github.io/arckhe-fec/
   "title": "FEC Release Checksum Revocation List",
   "description": "Revoked release artifacts (zip, wheel, etc.). Consumed by audit-evals.py and synthetic-check.py.",
   "type": "object",

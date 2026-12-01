@@ -77,13 +77,13 @@
 /* ===== Garantias específicas (defesa em profundidade) ===== */
 
 /* text-primary fallback caso o config customizado nêo carregue */
-.text-primary { color: #FACC15 !important; }
-.bg-primary { background-color: #FACC15 !important; }
+.text-primary { color: #6C67BD !important; }
+.bg-primary { background-color: #6C67BD !important; }
 .bg-primary\/10 { background-color: rgba(250, 204, 21, 0.10) !important; }
 .border-primary\/40 { border-color: rgba(250, 204, 21, 0.40) !important; }
 .hover\:bg-yellow-300:hover { background-color: #fde047 !important; }
 .hover\:text-yellow-300:hover { color: #fde047 !important; }
 
 /* ARCKHÉ AI link com sky-400 garantido */
-a[href*="ARCKHÉ AI"] { color: #38bdf8; }
+a[href*="ARCKHÉ AI"] { color: #697B93; }
 a[href*="ARCKHÉ AI"]:hover { color: #7dd3fc; }

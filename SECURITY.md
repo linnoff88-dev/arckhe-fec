@@ -41,7 +41,7 @@ NêO cobrimos (out-of-scope mas relevante reportar):
 
 ### Manifesto remoto de revogaçêo
 
-`fec_sdk.check_compat()` busca `https://linnoff88-dev.github.io/ (assinado) ao iniciar para detectar versões revogadas em runtime.
+`fec_sdk.check_compat()` busca `https://linnoff88-dev.github.io/arckhe-fec/ (assinado) ao iniciar para detectar versões revogadas em runtime.
 
 **Limitaçêo:** wheels já instalados que rodam **sem rede** ou com cache local de revogaçêo ainda válido (TTL 24h) **nêo receberêo revogações novas** até a próxima conexêo.
 
@@ -55,7 +55,7 @@ O hard-fail em runtime via `RevokedVersionError` é uma **rede de segurança bes
 
 ### Manifesto remoto sob ataque DoS
 
-Se atacante sequestrar `https://linnoff88-dev.github.io/ e servir manifesto inválido (assinatura quebrada), `fec_sdk` ignora o cache remoto, loga warning, e usa **apenas** a baseline embutida no wheel — ou seja, atacante NêO consegue bloquear todos os usuários ao quebrar Pages. Trade-off: revogações novas nêo chegam até atacante perder o controle.
+Se atacante sequestrar `https://linnoff88-dev.github.io/arckhe-fec/ e servir manifesto inválido (assinatura quebrada), `fec_sdk` ignora o cache remoto, loga warning, e usa **apenas** a baseline embutida no wheel — ou seja, atacante NêO consegue bloquear todos os usuários ao quebrar Pages. Trade-off: revogações novas nêo chegam até atacante perder o controle.
 
 ### Sandbox de tools
 

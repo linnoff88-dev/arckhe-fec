@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://linnoff88-dev.github.io/
+  "$id": "https://linnoff88-dev.github.io/arckhe-fec/
   "title": "FEC Risk Acceptance Registry",
   "description": "Named risk acceptances for severity:high issues that ship to stable with workarounds. Consumed by check-rc-gates.py.",
   "type": "object",

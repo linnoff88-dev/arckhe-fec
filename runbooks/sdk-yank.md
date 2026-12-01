@@ -53,7 +53,7 @@ twine yank fec-sdk==X.Y.Z --reason "Brief reason; see GHSA-..."
 - PR com fix.
 - Build determinístico via `release.yml`.
 - Lockfile atualizado.
-- Manifesto remoto `https://linnoff88-dev.github.io/ regenerado e re-assinado.
+- Manifesto remoto `https://linnoff88-dev.github.io/arckhe-fec/ regenerado e re-assinado.
 
 ### 5. Manifesto remoto assinado
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://linnoff88-dev.github.io/
+  "$id": "https://linnoff88-dev.github.io/arckhe-fec/
   "title": "FEC Compatibility Matrix",
   "description": "Source of truth for course \u00d7 fec_sdk \u00d7 python \u00d7 provider compatibility. Generates COMPAT.md.",
   "type": "object",

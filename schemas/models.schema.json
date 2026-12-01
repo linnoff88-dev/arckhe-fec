@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://linnoff88-dev.github.io/
+  "$id": "https://linnoff88-dev.github.io/arckhe-fec/
   "title": "FEC Pinned Models",
   "description": "Source of truth for pinned model identifiers per role per release. Generates MODELOS.md.",
   "type": "object",

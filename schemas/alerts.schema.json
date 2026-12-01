@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://linnoff88-dev.github.io/
+  "$id": "https://linnoff88-dev.github.io/arckhe-fec/
   "title": "FEC Alert Mapping",
   "description": "metric \u2192 severity \u2192 owner \u2192 action. Generates ALERTS.md and is consumed by dashboard.py.",
   "type": "object",
