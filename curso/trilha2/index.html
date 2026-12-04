@@ -1,400 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>T2 — Engenharia da Mensagem · FEC</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T2">
-  <meta name="status" content="GA">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA">
-
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap bg-blue-500/20" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="../../index.html" class="md:hidden text-zinc-400">← Trilhas</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-blue-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">TRILHA 2</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">✉️ Engenharia da Mensagem</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">System prompt, few-shot, formato XML/JSON, ancoragem, versionamento de prompt e o eval primer.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-blue-400">2</div>
-          <div class="text-xs text-zinc-400">Módulos GA</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-blue-400">0</div>
-          <div class="text-xs text-zinc-400">Beta</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-blue-400">~1h</div>
-          <div class="text-xs text-zinc-400">Duraçêo</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-blue-400">12</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- O que esta trilha explora (resumo rico) -->
-    <section class="mb-12 bg-gradient-to-br from-blue-900/20 to-zinc-900 rounded-xl border border-blue-500/30 p-6 md:p-8">
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2">
-          <h3 class="text-xl font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo desta trilha</h3>
-          <p class="text-zinc-200 mb-6 leading-relaxed">Tratar prompt como código: estrutura, versionamento, eval automatizado.</p>
-          <h3 class="text-xl font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔍</span> O que você vai explorar</h3>
-          <ul class="space-y-2">
-            <li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Anatomia da mensagem em 5 seções estáveis.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">System prompt, few-shot canônico, formato declarativo XML/JSON.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Padrêo FEC de ordem: estável → variável → âncora → user turn.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Ancoragem dupla; chain-of-thought quando vale.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Prompts versionados em arquivo (Jinja2/templates), SemVer aplicado.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Eval primer: golden set + mini-eval em toda mudança de prompt.</span></li>
-          </ul>
-        </div>
-        <div>
-          <div class="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800">
-            <h4 class="text-blue-400 font-semibold mb-2 text-sm">👤 Para quem</h4>
-            <p class="text-zinc-300 text-sm">Quem pretende manter prompts em produçêo, nêo 'tunar pra demo'.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <h2 class="text-2xl font-bold mb-6">📚 Módulos da trilha</h2>
-
-    
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-blue-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-blue-400 font-bold">2.1</span>
-              <span class="px-2 py-0.5 bg-blue-500/20 text-blue-400 rounded text-xs font-semibold">GA</span>
-            </div>
-            <span class="text-xs text-zinc-500">~55 min · Intermediário · Prático</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">✉️ Estrutura da mensagem: system, few-shot, XML/JSON, ancoragem</h3>
-          <p class="text-sm text-zinc-400">A anatomia de um prompt bem-engenhado: 5 seções estáveis, formato declarativo, exemplos few-shot e por que ancoragem do user turn no fim importa.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>🎭 System prompt: persona e regras</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O contrato do modelo</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Mensagem do tipo 'system' que define persona, regras, formato de saída e restrições. Estável entre turns — alvo prioritário do prompt caching.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem system prompt explícito, o modelo improvisa o comportamento a cada chamada. Você perde controle e reprodutibilidade.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Persona, role, regras, formato de saída, prompt cache anchor.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>📚 Few-shot: ensinando por exemplo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— 2-N exemplos canônicos</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrêo de incluir 2-N exemplos input→output no prompt para guiar o modelo. Funciona melhor que descriçêo abstrata para tarefas com formato específico.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">In-context learning: o modelo extrapola do padrêo dos exemplos. Para classificaçêo, extraçêo estruturada e traduçêo, few-shot consistentemente bate zero-shot.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">In-context learning, GPT-3 paper (Brown et al. 2020), exemplo canônico, ordem dos exemplos.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🏷️ Formato declarativo: XML, JSON, Markdown</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Tags que ancoram</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Usar tags XML (<code>&lt;documento&gt;</code>, <code>&lt;pergunta&gt;</code>) ou JSON Schema declara seções e ajuda o modelo a separá-las.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos modernos foram fine-tunados em prompts com estrutura. XML reduz confusêo entre 'o que é instruçêo' e 'o que é dado'.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">XML tags, JSON Schema, structured outputs, delimitadores.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>📍 Ordem das seções: estável → variável → instruçêo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O padrêo FEC</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt e few-shot fixos primeiro (cacheáveis); contexto recuperado depois (variável); instruçêo do usuário no fim.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Maximiza cache hit rate e coloca a pergunta na zona de atençêo alta (recência).</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cache stability, instruction-at-end, anchoring, prefix-suffix split.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🪢 Ancoragem: repita a pergunta antes E depois</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Mitigaçêo contra lost-in-middle</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quando o contexto recuperado é grande, repetir a pergunta no início E no fim do bloco de contexto reduz a chance de o modelo esquecer.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Liu et al. (2023) mostra que info no meio é menos atendida. Ancoragem é uma das mitigações validadas.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Anchoring, repetition prompt, query injection.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>🔧 Chain-of-thought: pensar antes de responder</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Raciocínio explícito</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrêo de pedir ao modelo para 'pensar passo a passo' antes da resposta final. Tags como <code>&lt;raciocinio&gt;</code> antes de <code>&lt;resposta&gt;</code>.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em problemas multi-passo (matemática, lógica), CoT melhora acurácia significativamente. Wei et al. (2022).</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">CoT (Wei 2022), zero-shot CoT (Kojima 2022), reasoning models, scratchpad.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-2-1" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-2-1.html" class="btn px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-blue-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-blue-400 font-bold">2.2</span>
-              <span class="px-2 py-0.5 bg-blue-500/20 text-blue-400 rounded text-xs font-semibold">GA</span>
-            </div>
-            <span class="text-xs text-zinc-500">~60 min · Intermediário · Prático</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">📝 Templates, versionamento de prompt e eval primer</h3>
-          <p class="text-sm text-zinc-400">Prompts viram código: têm versêo, diff, teste. Toda mudança em prompt deve passar por mini-eval no harness antes de ir para produçêo.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>📦 Prompt como código: template + variáveis</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Separar dado de prompt</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrêo template com placeholders (Jinja2, f-string, mustache). O prompt fica em arquivo versionado; dados entram no momento da chamada.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Prompts hardcoded em código Python ficam impossíveis de revisar e versionar. Templates externos permitem PR review do prompt isoladamente.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Template engine, variáveis, schema de input, sanitizaçêo.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>🔢 Versionamento: SemVer aplicado a prompts</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— v1.0.0 do prompt</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Major: mudança que invalida saídas anteriores (formato, persona). Minor: capability nova compatível. Patch: correçêo de typo, clareza.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem versionamento, regressêo silenciosa é certeza. Você muda 'só uma palavra' e quebra 30% dos casos sem perceber.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">SemVer, prompt diff, breaking change, hash de prompt.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🎯 Golden set: o conjunto de validaçêo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— 20-50 exemplos canônicos</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Conjunto fixado de input → output esperado, usado para medir se o prompt continua funcionando após mudança.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">É o teste automatizado do prompt. Sem golden set, 'A/B' vira 'achei que melhorou'.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Golden set, regression test, eval frozen, harness.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>⚖️ Eval primer: medir antes de mergear</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— A regra que enraíza em T6</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Toda mudança em prompt entra com mini-eval contra o golden set. Métrica primária + 1-2 secundárias. Diff documentado.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Disciplina anti-regressêo. Sem isso, o prompt vai sendo 'melhorado' ad hoc até parar de funcionar.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Mini-eval, A/B no harness, statistical significance, eval cost.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>📊 Métricas: exact match, BLEU, LLM-as-judge</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Escolha pela tarefa</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Exact match para classificaçêo. BLEU/ROUGE para traduçêo/sumarizaçêo. LLM-as-judge para qualidade subjetiva (com cuidado dos vieses).</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cada tipo de tarefa pede sua métrica. LLM-as-judge é poderoso mas tem vieses — detalhado em T6.1.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Exact match, BLEU, ROUGE, LLM-as-judge, judge bias.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>🔁 Iterativa, nêo one-shot: o ciclo do prompt</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Hipótese → eval → diff</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Ciclo: hipótese de mudança → escrever variant → rodar contra golden → comparar métricas → decidir.</span></div>
-            <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Prompt engineering nêo é arte intuitiva — é ciência empírica. Ciclos rápidos e medidos batem 'feeling'.</span></div>
-            <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Hypothesis-driven, eval cycle, prompt diff, A/B significant.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-2-2" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-2-2.html" class="btn px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-
-    <section class="mt-12 p-6 rounded-lg border border-zinc-700 bg-zinc-900/50">
-      <h3 class="text-lg font-bold mb-2">🔬 Bibliografia da trilha</h3>
-      <p class="text-sm text-zinc-400 mb-3">Referências datadas, congeladas na release. Lista completa em <code>bibliografia/T2.md</code>.</p>
-      <a href="../../bibliografia/T2.md" class="btn px-4 py-2 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition justify-start">
-        Bibliografia T2 →
-      </a>
-    </section>
-
-    <!-- Outras trilhas (mapa do curso) -->
-    <section class="mt-12">
-      <h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-        
-        <a href="../trilha1/index.html" class="block p-4 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition">
-          <div class="text-emerald-400 text-xs font-semibold mb-1">T1</div>
-          <div class="text-sm font-bold text-zinc-100">🧠 Fundamentos de Contexto</div>
-        </a>
-        <a href="../trilha3/index.html" class="block p-4 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition">
-          <div class="text-purple-400 text-xs font-semibold mb-1">T3</div>
-          <div class="text-sm font-bold text-zinc-100">📚 RAG e Recuperaçêo</div>
-        </a>
-        <a href="../trilha4/index.html" class="block p-4 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition">
-          <div class="text-amber-400 text-xs font-semibold mb-1">T4</div>
-          <div class="text-sm font-bold text-zinc-100">🛠️ Tools, Agentes e Multi-Agente</div>
-        </a>
-        <a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition">
-          <div class="text-teal-400 text-xs font-semibold mb-1">T5</div>
-          <div class="text-sm font-bold text-zinc-100">💾 Memória e Compressêo</div>
-        </a>
-        <a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition">
-          <div class="text-rose-400 text-xs font-semibold mb-1">T6</div>
-          <div class="text-sm font-bold text-zinc-100">📊 Avaliaçêo e Produçêo</div>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAIS DOS MÓDULOS (carregam módulo via iframe) -->
-  
-    <div id="modal-2-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-blue-400 font-bold">2.1</span>
-            <span class="font-semibold text-zinc-100">✉️ Estrutura da mensagem: system, few-shot, XML/JSON, ancoragem</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-2-1.html" class="flex-1 w-full bg-zinc-950" title="Estrutura da mensagem: system, few-shot, XML/JSON, ancoragem"></iframe>
-      </div>
-    </div>
-    <div id="modal-2-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-blue-400 font-bold">2.2</span>
-            <span class="font-semibold text-zinc-100">📝 Templates, versionamento de prompt e eval primer</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-2-2.html" class="flex-1 w-full bg-zinc-950" title="Templates, versionamento de prompt e eval primer"></iframe>
-      </div>
-    </div>
-
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>T2 — Engenharia da Mensagem · FEC</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T2"> <meta name="status" content="GA"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap bg-blue-500/20" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="../../index.html" class="md:hidden text-zinc-400">← Trilhas</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <header class="bg-gradient-to-br from-blue-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">TRILHA 2</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">✉️ Engenharia da Mensagem</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">System prompt, few-shot, formato XML/JSON, ancoragem, versionamento de prompt e o eval primer.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-blue-400">2</div> <div class="text-xs text-zinc-400">Módulos GA</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-blue-400">0</div> <div class="text-xs text-zinc-400">Beta</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-blue-400">~1h</div> <div class="text-xs text-zinc-400">Duração</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-blue-400">12</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 bg-gradient-to-br from-blue-900/20 to-zinc-900 rounded-xl border border-blue-500/30 p-6 md:p-8"> <div class="grid md:grid-cols-3 gap-6"> <div class="md:col-span-2"> <h3 class="text-xl font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo desta trilha</h3> <p class="text-zinc-200 mb-6 leading-relaxed">Tratar prompt como código: estrutura, versionamento, eval automatizado.</p> <h3 class="text-xl font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔍</span> O que você vai explorar</h3> <ul class="space-y-2"> <li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Anatomia da mensagem em 5 seções estáveis.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">System prompt, few-shot canônico, formato declarativo XML/JSON.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Padrão FEC de ordem: estável → variável → âncora → user turn.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Ancoragem dupla; chain-of-thought quando vale.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Prompts versionados em arquivo (Jinja2/templates), SemVer aplicado.</span></li><li class="flex items-start gap-2"><span class="text-blue-400 mt-1">▸</span><span class="text-sm text-zinc-300">Eval primer: golden set + mini-eval em toda mudança de prompt.</span></li> </ul> </div> <div> <div class="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800"> <h4 class="text-blue-400 font-semibold mb-2 text-sm">👤 Para quem</h4> <p class="text-zinc-300 text-sm">Quem pretende manter prompts em produção, não 'tunar pra demo'.</p> </div> </div> </div> </section> <h2 class="text-2xl font-bold mb-6">📚 Módulos da trilha</h2> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-blue-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-blue-400 font-bold">2.1</span> <span class="px-2 py-0.5 bg-blue-500/20 text-blue-400 rounded text-xs font-semibold">GA</span> </div> <span class="text-xs text-zinc-500">~55 min · Intermediário · Prático</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">✉️ Estrutura da mensagem: system, few-shot, XML/JSON, ancoragem</h3> <p class="text-sm text-zinc-400">A anatomia de um prompt bem-engenhado: 5 seções estáveis, formato declarativo, exemplos few-shot e por que ancoragem do user turn no fim importa.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>🎭 System prompt: persona e regras</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O contrato do modelo</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Mensagem do tipo 'system' que define persona, regras, formato de saída e restrições. Estável entre turns — alvo prioritário do prompt caching.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem system prompt explícito, o modelo improvisa o comportamento a cada chamada. Você perde controle e reprodutibilidade.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Persona, role, regras, formato de saída, prompt cache anchor.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>📚 Few-shot: ensinando por exemplo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— 2-N exemplos canônicos</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrão de incluir 2-N exemplos input→output no prompt para guiar o modelo. Funciona melhor que descrição abstrata para tarefas com formato específico.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">In-context learning: o modelo extrapola do padrão dos exemplos. Para classificação, extração estruturada e tradução, few-shot consistentemente bate zero-shot.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">In-context learning, GPT-3 paper (Brown et al. 2020), exemplo canônico, ordem dos exemplos.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🏷️ Formato declarativo: XML, JSON, Markdown</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Tags que ancoram</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Usar tags XML (<code>&lt;documento&gt;</code>, <code>&lt;pergunta&gt;</code>) ou JSON Schema declara seções e ajuda o modelo a separá-las.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos modernos foram fine-tunados em prompts com estrutura. XML reduz confusão entre 'o que é instrução' e 'o que é dado'.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">XML tags, JSON Schema, structured outputs, delimitadores.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>📍 Ordem das seções: estável → variável → instrução</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O padrão FEC</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt e few-shot fixos primeiro (cacheáveis); contexto recuperado depois (variável); instrução do usuário no fim.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Maximiza cache hit rate e coloca a pergunta na zona de atenção alta (recência).</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cache stability, instruction-at-end, anchoring, prefix-suffix split.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🪢 Ancoragem: repita a pergunta antes E depois</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Mitigação contra lost-in-middle</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quando o contexto recuperado é grande, repetir a pergunta no início E no fim do bloco de contexto reduz a chance de o modelo esquecer.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Liu et al. (2023) mostra que info no meio é menos atendida. Ancoragem é uma das mitigações validadas.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Anchoring, repetition prompt, query injection.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>🔧 Chain-of-thought: pensar antes de responder</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Raciocínio explícito</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrão de pedir ao modelo para 'pensar passo a passo' antes da resposta final. Tags como <code>&lt;raciocinio&gt;</code> antes de <code>&lt;resposta&gt;</code>.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em problemas multi-passo (matemática, lógica), CoT melhora acurácia significativamente. Wei et al. (2022).</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">CoT (Wei 2022), zero-shot CoT (Kojima 2022), reasoning models, scratchpad.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-2-1" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-2-1.html" class="btn px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-blue-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-blue-400 font-bold">2.2</span> <span class="px-2 py-0.5 bg-blue-500/20 text-blue-400 rounded text-xs font-semibold">GA</span> </div> <span class="text-xs text-zinc-500">~60 min · Intermediário · Prático</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">📝 Templates, versionamento de prompt e eval primer</h3> <p class="text-sm text-zinc-400">Prompts viram código: têm versão, diff, teste. Toda mudança em prompt deve passar por mini-eval no harness antes de ir para produção.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>📦 Prompt como código: template + variáveis</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Separar dado de prompt</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrão template com placeholders (Jinja2, f-string, mustache). O prompt fica em arquivo versionado; dados entram no momento da chamada.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Prompts hardcoded em código Python ficam impossíveis de revisar e versionar. Templates externos permitem PR review do prompt isoladamente.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Template engine, variáveis, schema de input, sanitização.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>🔢 Versionamento: SemVer aplicado a prompts</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— v1.0.0 do prompt</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Major: mudança que invalida saídas anteriores (formato, persona). Minor: capability nova compatível. Patch: correção de typo, clareza.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem versionamento, regressão silenciosa é certeza. Você muda 'só uma palavra' e quebra 30% dos casos sem perceber.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">SemVer, prompt diff, breaking change, hash de prompt.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🎯 Golden set: o conjunto de validação</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— 20-50 exemplos canônicos</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Conjunto fixado de input → output esperado, usado para medir se o prompt continua funcionando após mudança.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">É o teste automatizado do prompt. Sem golden set, 'A/B' vira 'achei que melhorou'.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Golden set, regression test, eval frozen, harness.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>⚖️ Eval primer: medir antes de mergear</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— A regra que enraíza em T6</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Toda mudança em prompt entra com mini-eval contra o golden set. Métrica primária + 1-2 secundárias. Diff documentado.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Disciplina anti-regressão. Sem isso, o prompt vai sendo 'melhorado' ad hoc até parar de funcionar.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Mini-eval, A/B no harness, statistical significance, eval cost.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>📊 Métricas: exact match, BLEU, LLM-as-judge</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Escolha pela tarefa</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Exact match para classificação. BLEU/ROUGE para tradução/sumarização. LLM-as-judge para qualidade subjetiva (com cuidado dos vieses).</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cada tipo de tarefa pede sua métrica. LLM-as-judge é poderoso mas tem vieses — detalhado em T6.1.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Exact match, BLEU, ROUGE, LLM-as-judge, judge bias.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>🔁 Iterativa, não one-shot: o ciclo do prompt</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Hipótese → eval → diff</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-blue-400 font-semibold">O que é:</span> <span class="text-zinc-300">Ciclo: hipótese de mudança → escrever variant → rodar contra golden → comparar métricas → decidir.</span></div> <div><span class="text-blue-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Prompt engineering não é arte intuitiva — é ciência empírica. Ciclos rápidos e medidos batem 'feeling'.</span></div> <div><span class="text-blue-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Hypothesis-driven, eval cycle, prompt diff, A/B significant.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-2-2" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-2-2.html" class="btn px-4 py-2 text-sm bg-blue-600 text-white hover:bg-blue-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <section class="mt-12 p-6 rounded-lg border border-zinc-700 bg-zinc-900/50"> <h3 class="text-lg font-bold mb-2">🔬 Bibliografia da trilha</h3> <p class="text-sm text-zinc-400 mb-3">Referências datadas, congeladas na release. Lista completa em <code>bibliografia/T2.md</code>.</p> <a href="https://linnoff88-dev.github.io/arckhe-fec/" class="btn px-4 py-2 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition justify-start"> Bibliografia T2 → </a> </section> <section class="mt-12"> <h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3> <div class="grid grid-cols-2 md:grid-cols-3 gap-3"> <a href="../trilha1/index.html" class="block p-4 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition"> <div class="text-emerald-400 text-xs font-semibold mb-1">T1</div> <div class="text-sm font-bold text-zinc-100">🧠 Fundamentos de Contexto</div> </a> <a href="../trilha3/index.html" class="block p-4 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition"> <div class="text-purple-400 text-xs font-semibold mb-1">T3</div> <div class="text-sm font-bold text-zinc-100">📚 RAG e Recuperação</div> </a> <a href="../trilha4/index.html" class="block p-4 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition"> <div class="text-amber-400 text-xs font-semibold mb-1">T4</div> <div class="text-sm font-bold text-zinc-100">🛠️ Tools, Agentes e Multi-Agente</div> </a> <a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition"> <div class="text-teal-400 text-xs font-semibold mb-1">T5</div> <div class="text-sm font-bold text-zinc-100">💾 Memória e Compressão</div> </a> <a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition"> <div class="text-rose-400 text-xs font-semibold mb-1">T6</div> <div class="text-sm font-bold text-zinc-100">📊 Avaliação e Produção</div> </a> </div> </section> </main> <div id="modal-2-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-blue-400 font-bold">2.1</span> <span class="font-semibold text-zinc-100">✉️ Estrutura da mensagem: system, few-shot, XML/JSON, ancoragem</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-2-1.html" class="flex-1 w-full bg-zinc-950" title="Estrutura da mensagem: system, few-shot, XML/JSON, ancoragem"></iframe> </div> </div> <div id="modal-2-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-blue-400 font-bold">2.2</span> <span class="font-semibold text-zinc-100">📝 Templates, versionamento de prompt e eval primer</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-2-2.html" class="flex-1 w-full bg-zinc-950" title="Templates, versionamento de prompt e eval primer"></iframe> </div> </div> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

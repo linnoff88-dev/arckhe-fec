@@ -1,158 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>6.2 Operacionalizaçêo avançada: A/B, canários, rollback (beta) · FEC T6</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T6">
-  <meta name="status" content="beta">
-  <meta name="modulo" content="modulo-6-2">
-  <meta name="palavras" content="3000">
-  <meta name="tempo-estimado-min" content="65">
-  <meta name="expected-sdk-version" content=">=1.0,<2.0">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="beta">
-
-  <!-- NAV GLOBAL — ARCKHÉ AI ao lado do logo separado por | (regra MASTER 1.4) -->
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap bg-rose-500/20" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="index.html" class="md:hidden text-rose-400">← T6</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center space-x-2 text-sm text-zinc-400">
-      <a href="../../index.html" class="hover:text-rose-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-rose-400">Trilha 6</a>
-      <span>/</span>
-      <span class="text-rose-400">Módulo 6.2</span>
-    </div>
-  </nav>
-
-  <!-- HEADER COM GRADIENTE + STATS -->
-  <header class="bg-gradient-to-br from-rose-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full">MÓDULO 6.2</span>
-        <span class="px-2 py-1 bg-rose-500/20 border border-rose-500/30 text-rose-400 rounded text-xs">beta</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">🚀 Operacionalizaçêo avançada: A/B, canários, rollback (beta)</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">Levar para produçêo: A/B em prompt, canários por modelo, rollback, observabilidade contínua. O que se aprende rodando, nêo no laboratório.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-rose-400">6</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-rose-400">65</div>
-          <div class="text-xs text-zinc-400">Minutos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-rose-400">Avançado</div>
-          <div class="text-xs text-zinc-400">Nível</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-rose-400">Avançado</div>
-          <div class="text-xs text-zinc-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO -->
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- Introduçêo -->
-    <section class="mb-12 prose prose-invert max-w-none">
-      <p class="text-lg text-zinc-200 leading-relaxed">Tudo que você aprendeu até aqui se prova em <strong class='text-rose-400'>produçêo</strong>. Aqui você vê padrões para deploy seguro: A/B, canário, rollback rápido, observabilidade. Este módulo é <em>beta</em> — práticas amadurecem com a indústria.</p>
-    </section>
-
-    <!-- Conceito Principal + Dados/Dica -->
-    
-      <div class="bg-gradient-to-br from-rose-900/30 to-zinc-900 rounded-xl border border-rose-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center"><span class="mr-2">🚦</span> Anatomia do deploy seguro de LLM</h3>
-        <p class="text-zinc-300 mb-4">Nêo é sobre ter coragem — é sobre ter os switches certos antes de precisar deles.</p>
-        <ul class="space-y-2 text-zinc-300 text-sm"><li class='flex items-start space-x-2'><span class='text-rose-400 mt-1'>•</span><span><strong>1. A/B em pequena %</strong> com métrica primária e timeline.</span></li><li class='flex items-start space-x-2'><span class='text-rose-400 mt-1'>•</span><span><strong>2. Canário</strong>: 5% → 25% → 100% se métricas OK.</span></li><li class='flex items-start space-x-2'><span class='text-rose-400 mt-1'>•</span><span><strong>3. Rollback</strong> hot, em &lt;1 min.</span></li><li class='flex items-start space-x-2'><span class='text-rose-400 mt-1'>•</span><span><strong>4. Kill switch</strong> independente do rollback.</span></li><li class='flex items-start space-x-2'><span class='text-rose-400 mt-1'>•</span><span><strong>5. Eval contínuo</strong> + alertas.</span></li></ul>
-      </div>
-
-    
-    
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-8">
-        <h3 class="text-lg font-bold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Implemente kill switch antes de qualquer rollout</h3>
-        <p class="text-zinc-300 text-sm">Nêo confie em rollback. Kill switch deve estar em produçêo e testado antes da primeira liberaçêo. Sem isso, você está exposto a desastre.</p>
-      </div>
-
-
-    <!-- 6 SEÇÕES RICAS -->
-    
-      <section id="topico-1" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">1</span>
-          <div>
-            <h2 class="text-2xl font-bold">🆎 A/B em prompt: variant + métrica primária</h2>
-            <p class="text-zinc-400 text-sm mt-1">Decisêo por dado, nêo opiniêo</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">A/B em prompt: roteia % do tráfego para variant, mede métrica primária com significância estatística. Distingue 'achei que melhorou' de 'melhorou medido'. Atençêo a sample size: 100 amostras raramente bastam; calcule N necessário antes de rodar.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">roteamento e cálculo de significância</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from scipy.stats import ttest_ind
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>6.2 Operacionalização avançada: A/B, canários, rollback (beta) · FEC T6</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T6"> <meta name="status" content="beta"> <meta name="modulo" content="modulo-6-2"> <meta name="palavras" content="3000"> <meta name="tempo-estimado-min" content="65"> <meta name="expected-sdk-version" content=">=1.0,<2.0"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="beta"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap bg-rose-500/20" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="index.html" class="md:hidden text-rose-400">← T6</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-6 py-4"> <div class="flex items-center space-x-2 text-sm text-zinc-400"> <a href="../../index.html" class="hover:text-rose-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-rose-400">Trilha 6</a> <span>/</span> <span class="text-rose-400">Módulo 6.2</span> </div> </nav> <header class="bg-gradient-to-br from-rose-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <div class="flex items-center gap-3 mb-4"> <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full">MÓDULO 6.2</span> <span class="px-2 py-1 bg-rose-500/20 border border-rose-500/30 text-rose-400 rounded text-xs">beta</span> </div> <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">🚀 Operacionalização avançada: A/B, canários, rollback (beta)</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">Levar para produção: A/B em prompt, canários por modelo, rollback, observabilidade contínua. O que se aprende rodando, não no laboratório.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-rose-400">6</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-rose-400">65</div> <div class="text-xs text-zinc-400">Minutos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-rose-400">Avançado</div> <div class="text-xs text-zinc-400">Nível</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-rose-400">Avançado</div> <div class="text-xs text-zinc-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 prose prose-invert max-w-none"> <p class="text-lg text-zinc-200 leading-relaxed">Tudo que você aprendeu até aqui se prova em <strong class="text-rose-400">produção</strong>. Aqui você vê padrões para deploy seguro: A/B, canário, rollback rápido, observabilidade. Este módulo é <em>beta</em> — práticas amadurecem com a indústria.</p> </section> <div class="bg-gradient-to-br from-rose-900/30 to-zinc-900 rounded-xl border border-rose-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center"><span class="mr-2">🚦</span> Anatomia do deploy seguro de LLM</h3> <p class="text-zinc-300 mb-4">Não é sobre ter coragem — é sobre ter os switches certos antes de precisar deles.</p> <ul class="space-y-2 text-zinc-300 text-sm"><li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>1. A/B em pequena %</strong> com métrica primária e timeline.</span></li><li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>2. Canário</strong>: 5% → 25% → 100% se métricas OK.</span></li><li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>3. Rollback</strong> hot, em &lt;1 min.</span></li><li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>4. Kill switch</strong> independente do rollback.</span></li><li class="flex items-start space-x-2"><span class="text-rose-400 mt-1">•</span><span><strong>5. Eval contínuo</strong> + alertas.</span></li></ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-8"> <h3 class="text-lg font-bold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Implemente kill switch antes de qualquer rollout</h3> <p class="text-zinc-300 text-sm">Não confie em rollback. Kill switch deve estar em produção e testado antes da primeira liberação. Sem isso, você está exposto a desastre.</p> </div> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">1</span> <div> <h2 class="text-2xl font-bold">🆎 A/B em prompt: variant + métrica primária</h2> <p class="text-zinc-400 text-sm mt-1">Decisão por dado, não opinião</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">A/B em prompt: roteia % do tráfego para variant, mede métrica primária com significância estatística. Distingue 'achei que melhorou' de 'melhorou medido'. Atenção a sample size: 100 amostras raramente bastam; calcule N necessário antes de rodar.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">roteamento e cálculo de significância</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from scipy.stats import ttest_ind
 
 def roteia(user_id: str) -&gt; str:
     return 'v1.1.0' if hash(user_id) % 100 &lt; 10 else 'v1.0.0'
@@ -162,164 +39,21 @@ scores_a = [...]  # n=500 da v1.0.0
 scores_b = [...]  # n=500 da v1.1.0
 t, p = ttest_ind(scores_a, scores_b)
 if p &lt; 0.05 and scores_b.mean() &gt; scores_a.mean():
-    print('promote v1.1.0')</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roteia % do tráfego para variant. Mede métrica primária (groundedness, satisfaçêo) com significância estatística.</span></div>
-              <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudanças em prompt sêo frequentes; A/B distingue 'achei que melhorou' de 'melhorou medido'.</span></div>
-              <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">A/B test, variant routing, statistical significance, sample size.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-2" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">2</span>
-          <div>
-            <h2 class="text-2xl font-bold">🐤 Canário: rollout incremental</h2>
-            <p class="text-zinc-400 text-sm mt-1">5% → 25% → 100%</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Canário é rollout incremental: 5% → 25% → 100% se métricas mantêm. Mudança de modelo (de Claude 4.5 para 4.6) pode quebrar 5% dos casos. Canário pega antes do fan-out total. Sem canário, você está apostando sua produçêo na qualidade do release notes do provedor.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto">
-          <table class="w-full">
-            <caption class="px-4 py-2 text-xs text-zinc-500 text-left">cronograma típico de canário</caption>
-            <thead class="bg-zinc-900"><tr><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400'>Fase</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400'>% tráfego</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400'>Duraçêo</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400'>Critério para subir</th></tr></thead>
-            <tbody><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>1. canário inicial</td><td class='py-2 px-3 text-sm text-zinc-300'>5%</td><td class='py-2 px-3 text-sm text-zinc-300'>24-48h</td><td class='py-2 px-3 text-sm text-zinc-300'>p95 ≤ baseline + 10%, sem incidentes</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>2. canário expandido</td><td class='py-2 px-3 text-sm text-zinc-300'>25%</td><td class='py-2 px-3 text-sm text-zinc-300'>24-48h</td><td class='py-2 px-3 text-sm text-zinc-300'>métricas qualitativas estáveis</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>3. promoçêo plena</td><td class='py-2 px-3 text-sm text-zinc-300'>100%</td><td class='py-2 px-3 text-sm text-zinc-300'>—</td><td class='py-2 px-3 text-sm text-zinc-300'>—</td></tr></tbody>
-          </table>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Liberar mudança para 5% do tráfego, observar métricas + custo + erro. Subir gradualmente se OK.</span></div>
-              <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudança de modelo (de Claude 4.5 para 4.6) pode quebrar 5% dos casos. Canário pega antes do fan-out.</span></div>
-              <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Canary release, progressive rollout, blast radius, kill switch.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-3" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">3</span>
-          <div>
-            <h2 class="text-2xl font-bold">↩️ Rollback rápido: pré-requisito de canário</h2>
-            <p class="text-zinc-400 text-sm mt-1">1 click</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Rollback em &lt;1 min é pré-requisito de canário. Versêo anterior fica 'quente' (warm cache, modelo carregado). Botêo único reverte. Sem isso, canário é teatro: você descobre o problema mas nêo tem como sair dele rápido.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">feature flag para hot rollback</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">VARIANT_ATIVO = featureflag.get('llm_variant', 'v1.0.0')
+    print('promote v1.1.0')</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roteia % do tráfego para variant. Mede métrica primária (groundedness, satisfação) com significância estatística.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudanças em prompt são frequentes; A/B distingue 'achei que melhorou' de 'melhorou medido'.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">A/B test, variant routing, statistical significance, sample size.</span></div> </div> </details> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">2</span> <div> <h2 class="text-2xl font-bold">🐤 Canário: rollout incremental</h2> <p class="text-zinc-400 text-sm mt-1">5% → 25% → 100%</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Canário é rollout incremental: 5% → 25% → 100% se métricas mantêm. Mudança de modelo (de Claude 4.5 para 4.6) pode quebrar 5% dos casos. Canário pega antes do fan-out total. Sem canário, você está apostando sua produção na qualidade do release notes do provedor.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto"> <table class="w-full"> <caption class="px-4 py-2 text-xs text-zinc-500 text-left">cronograma típico de canário</caption> <thead class="bg-zinc-900"><tr><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400">Fase</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400">% tráfego</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400">Duração</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-rose-400">Critério para subir</th></tr></thead> <tbody><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">1. canário inicial</td><td class="py-2 px-3 text-sm text-zinc-300">5%</td><td class="py-2 px-3 text-sm text-zinc-300">24-48h</td><td class="py-2 px-3 text-sm text-zinc-300">p95 ≤ baseline + 10%, sem incidentes</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">2. canário expandido</td><td class="py-2 px-3 text-sm text-zinc-300">25%</td><td class="py-2 px-3 text-sm text-zinc-300">24-48h</td><td class="py-2 px-3 text-sm text-zinc-300">métricas qualitativas estáveis</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">3. promoção plena</td><td class="py-2 px-3 text-sm text-zinc-300">100%</td><td class="py-2 px-3 text-sm text-zinc-300">—</td><td class="py-2 px-3 text-sm text-zinc-300">—</td></tr></tbody> </table> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Liberar mudança para 5% do tráfego, observar métricas + custo + erro. Subir gradualmente se OK.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudança de modelo (de Claude 4.5 para 4.6) pode quebrar 5% dos casos. Canário pega antes do fan-out.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Canary release, progressive rollout, blast radius, kill switch.</span></div> </div> </details> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">3</span> <div> <h2 class="text-2xl font-bold">↩️ Rollback rápido: pré-requisito de canário</h2> <p class="text-zinc-400 text-sm mt-1">1 click</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Rollback em &lt;1 min é pré-requisito de canário. Versão anterior fica 'quente' (warm cache, modelo carregado). Botão único reverte. Sem isso, canário é teatro: você descobre o problema mas não tem como sair dele rápido.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">feature flag para hot rollback</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">VARIANT_ATIVO = featureflag.get('llm_variant', 'v1.0.0')
 
 def chamar_llm(query):
     if VARIANT_ATIVO == 'v1.0.0':
         return pipeline_v1_0_0(query)
     elif VARIANT_ATIVO == 'v1.1.0':
         return pipeline_v1_1_0(query)
-    # rollback = mudar VARIANT_ATIVO no flag service (segundos)</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Botêo 'voltar' que reverte para versêo anterior em segundos. Versêo anterior precisa estar 'quente' (warm cache).</span></div>
-              <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem rollback, canário é teatro. Quando dá problema, você precisa MUITO de voltar rápido.</span></div>
-              <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Hot rollback, warm standby, version pinning, traffic shift.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-4" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">4</span>
-          <div>
-            <h2 class="text-2xl font-bold">📈 Observabilidade contínua: o que monitorar</h2>
-            <p class="text-zinc-400 text-sm mt-1">Métricas + alertas</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Em produçêo, problemas se manifestam em números antes de virarem reclamações. Dashboards essenciais: latência p50/p95, erro rate, custo, hit de cache, qualidade contínua (judge automático em %). Alertas em desvios significativos — nêo em valor absoluto.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5">
-          <p class="text-xs uppercase tracking-wider text-rose-400 font-semibold mb-3">SLOs típicos para LLM em produçêo</p>
-          <ul class="space-y-2"><li class='flex items-start gap-2'><span class='text-rose-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Disponibilidade:</strong> 99.5% (provedor + retries).</span></li><li class='flex items-start gap-2'><span class='text-rose-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Latência p95:</strong> ≤ 3× p50 (detecta cauda gorda).</span></li><li class='flex items-start gap-2'><span class='text-rose-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Erro rate:</strong> ≤ 1% (excluindo erros do usuário).</span></li><li class='flex items-start gap-2'><span class='text-rose-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Hit de cache:</strong> ≥ 70% em chats com prefixo grande.</span></li><li class='flex items-start gap-2'><span class='text-rose-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Qualidade contínua:</strong> ≥ baseline -2 pp (judge automático).</span></li></ul>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Dashboards: latência p50/p95, erro rate, custo, hit de cache, qualidade (LLM-judge contínuo). Alertas em desvios.</span></div>
-              <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produçêo, problemas se manifestam por números antes de virarem reclamaçêo. Instrumentaçêo detecta cedo.</span></div>
-              <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">SLO, SLI, alerting, dashboard, distribution shift detection.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-5" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">5</span>
-          <div>
-            <h2 class="text-2xl font-bold">🛑 Kill switch: parar feature instantaneamente</h2>
-            <p class="text-zinc-400 text-sm mt-1">Botêo de emergência</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Kill switch é flag de configuraçêo que desabilita a feature LLM instantaneamente. Tráfego volta para fallback estático ou erro educativo. Modelo do provedor pode degradar do nada — kill switch dá tempo de investigar sem disaster. <strong>Implemente ANTES de qualquer rollout.</strong></p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">kill switch + fallback</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def chamar_modelo(query):
+    # rollback = mudar VARIANT_ATIVO no flag service (segundos)</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Botão 'voltar' que reverte para versão anterior em segundos. Versão anterior precisa estar 'quente' (warm cache).</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem rollback, canário é teatro. Quando dá problema, você precisa MUITO de voltar rápido.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Hot rollback, warm standby, version pinning, traffic shift.</span></div> </div> </details> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">4</span> <div> <h2 class="text-2xl font-bold">📈 Observabilidade contínua: o que monitorar</h2> <p class="text-zinc-400 text-sm mt-1">Métricas + alertas</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Em produção, problemas se manifestam em números antes de virarem reclamações. Dashboards essenciais: latência p50/p95, erro rate, custo, hit de cache, qualidade contínua (judge automático em %). Alertas em desvios significativos — não em valor absoluto.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5"> <p class="text-xs uppercase tracking-wider text-rose-400 font-semibold mb-3">SLOs típicos para LLM em produção</p> <ul class="space-y-2"><li class="flex items-start gap-2"><span class="text-rose-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Disponibilidade:</strong> 99.5% (provedor + retries).</span></li><li class="flex items-start gap-2"><span class="text-rose-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Latência p95:</strong> ≤ 3× p50 (detecta cauda gorda).</span></li><li class="flex items-start gap-2"><span class="text-rose-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Erro rate:</strong> ≤ 1% (excluindo erros do usuário).</span></li><li class="flex items-start gap-2"><span class="text-rose-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Hit de cache:</strong> ≥ 70% em chats com prefixo grande.</span></li><li class="flex items-start gap-2"><span class="text-rose-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Qualidade contínua:</strong> ≥ baseline -2 pp (judge automático).</span></li></ul> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Dashboards: latência p50/p95, erro rate, custo, hit de cache, qualidade (LLM-judge contínuo). Alertas em desvios.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produção, problemas se manifestam por números antes de virarem reclamação. Instrumentação detecta cedo.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">SLO, SLI, alerting, dashboard, distribution shift detection.</span></div> </div> </details> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">5</span> <div> <h2 class="text-2xl font-bold">🛑 Kill switch: parar feature instantaneamente</h2> <p class="text-zinc-400 text-sm mt-1">Botão de emergência</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Kill switch é flag de configuração que desabilita a feature LLM instantaneamente. Tráfego volta para fallback estático ou erro educativo. Modelo do provedor pode degradar do nada — kill switch dá tempo de investigar sem disaster. <strong>Implemente ANTES de qualquer rollout.</strong></p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">kill switch + fallback</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def chamar_modelo(query):
     if not featureflag.is_enabled('llm_classify'):
         return fallback_estatico(query)  # ex.: regra heurística simples
     try:
         return pipeline_llm(query)
     except (ProviderError, TimeoutError) as e:
         log.error(f'llm fail: {e}')
-        return fallback_estatico(query)</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Flag de configuraçêo que desabilita a feature LLM. Tráfego volta para fallback estático ou erro educativo.</span></div>
-              <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelo do provedor pode degradar do nada. Kill switch dá tempo de investigar sem disaster.</span></div>
-              <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Feature flag, kill switch, fallback, graceful degradation.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-6" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">6</span>
-          <div>
-            <h2 class="text-2xl font-bold">🔁 Eval contínuo em produçêo</h2>
-            <p class="text-zinc-400 text-sm mt-1">Nêo só pré-deploy</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Eval pré-deploy é necessário mas nêo suficiente. Modelos do provedor mudam; corpus muda; usuários mudam. <strong>Eval contínuo</strong> em produçêo (1-5% do tráfego avaliado por LLM-judge automático) captura drift sem esperar reclamaçêo. Cuidado: judge consome tokens — orçar.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">eval contínuo com sampling</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from random import random
+        return fallback_estatico(query)</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Flag de configuração que desabilita a feature LLM. Tráfego volta para fallback estático ou erro educativo.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelo do provedor pode degradar do nada. Kill switch dá tempo de investigar sem disaster.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Feature flag, kill switch, fallback, graceful degradation.</span></div> </div> </details> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 font-bold text-xl flex-shrink-0">6</span> <div> <h2 class="text-2xl font-bold">🔁 Eval contínuo em produção</h2> <p class="text-zinc-400 text-sm mt-1">Não só pré-deploy</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Eval pré-deploy é necessário mas não suficiente. Modelos do provedor mudam; corpus muda; usuários mudam. <strong>Eval contínuo</strong> em produção (1-5% do tráfego avaliado por LLM-judge automático) captura drift sem esperar reclamação. Cuidado: judge consome tokens — orçar.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">eval contínuo com sampling</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from random import random
 
 def chamar_llm_com_eval(query):
     resp = pipeline_llm(query)
@@ -330,128 +64,7 @@ def chamar_llm_com_eval(query):
 
 def judge_async(query, resp):
     score = llm_judge_groundedness(query, resp)
-    metrics.gauge('quality_continuous').record(score, tags={'variant': VARIANT_ATIVO})</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">% pequena do tráfego é avaliada em tempo real (LLM-judge automático). Detecta drift sem esperar reclamaçêo.</span></div>
-              <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos provider mudam; corpus muda; usuários mudam. Eval só pré-deploy envelhece.</span></div>
-              <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Production eval, live judge, drift detection, sampling rate.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-
-    <!-- Sub-tópicos expansíveis (resumo navegável) -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2>
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6">
-        
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">1</span>
-            <span>🆎 A/B em prompt: variant + métrica primária</span>
-            <span class="text-zinc-500 text-xs ml-2">— Decisêo por dado, nêo opiniêo</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roteia % do tráfego para variant. Mede métrica primária (groundedness, satisfaçêo) com significância estatística.</span></div>
-            <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudanças em prompt sêo frequentes; A/B distingue 'achei que melhorou' de 'melhorou medido'.</span></div>
-            <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">A/B test, variant routing, statistical significance, sample size.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">2</span>
-            <span>🐤 Canário: rollout incremental</span>
-            <span class="text-zinc-500 text-xs ml-2">— 5% → 25% → 100%</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Liberar mudança para 5% do tráfego, observar métricas + custo + erro. Subir gradualmente se OK.</span></div>
-            <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudança de modelo (de Claude 4.5 para 4.6) pode quebrar 5% dos casos. Canário pega antes do fan-out.</span></div>
-            <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Canary release, progressive rollout, blast radius, kill switch.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">3</span>
-            <span>↩️ Rollback rápido: pré-requisito de canário</span>
-            <span class="text-zinc-500 text-xs ml-2">— 1 click</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Botêo 'voltar' que reverte para versêo anterior em segundos. Versêo anterior precisa estar 'quente' (warm cache).</span></div>
-            <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem rollback, canário é teatro. Quando dá problema, você precisa MUITO de voltar rápido.</span></div>
-            <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Hot rollback, warm standby, version pinning, traffic shift.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">4</span>
-            <span>📈 Observabilidade contínua: o que monitorar</span>
-            <span class="text-zinc-500 text-xs ml-2">— Métricas + alertas</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Dashboards: latência p50/p95, erro rate, custo, hit de cache, qualidade (LLM-judge contínuo). Alertas em desvios.</span></div>
-            <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produçêo, problemas se manifestam por números antes de virarem reclamaçêo. Instrumentaçêo detecta cedo.</span></div>
-            <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">SLO, SLI, alerting, dashboard, distribution shift detection.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">5</span>
-            <span>🛑 Kill switch: parar feature instantaneamente</span>
-            <span class="text-zinc-500 text-xs ml-2">— Botêo de emergência</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Flag de configuraçêo que desabilita a feature LLM. Tráfego volta para fallback estático ou erro educativo.</span></div>
-            <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelo do provedor pode degradar do nada. Kill switch dá tempo de investigar sem disaster.</span></div>
-            <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Feature flag, kill switch, fallback, graceful degradation.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">6</span>
-            <span>🔁 Eval contínuo em produçêo</span>
-            <span class="text-zinc-500 text-xs ml-2">— Nêo só pré-deploy</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">% pequena do tráfego é avaliada em tempo real (LLM-judge automático). Detecta drift sem esperar reclamaçêo.</span></div>
-            <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos provider mudam; corpus muda; usuários mudam. Eval só pré-deploy envelhece.</span></div>
-            <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Production eval, live judge, drift detection, sampling rate.</span></div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Fazer vs Evitar -->
-    
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>A/B com métrica primária e sample size calculado</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Canário 5% → 25% → 100% por dia</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Kill switch testado e documentado</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Eval contínuo em produçêo sampling 1-5%</span></li></ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Eyeballing 'parece melhor'</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Big bang rollout</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>'Vamos torcer pra nêo dar problema'</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Eval só em CI</span></li></ul>
-        </div>
-      </div>
-
-
-    <!-- Quando NêO usar -->
-    
-      <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando NêO usar</h3>
-        <ul class="space-y-2"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Volume baixo</strong>: A/B precisa de N significativo; com pouco tráfego, espera mais.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Mudança trivial e auditada</strong>: typo de prompt nêo precisa de canário.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Sem instrumentaçêo básica</strong>: implemente tracing ANTES de pensar em rollout sofisticado.</span></li></ul>
-      </div>
-
-
-    <!-- Exemplo de código -->
-    
-      <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3>
-        <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code># Esquema de feature flag + canário
+    metrics.gauge('quality_continuous').record(score, tags={'variant': VARIANT_ATIVO})</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-rose-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">% pequena do tráfego é avaliada em tempo real (LLM-judge automático). Detecta drift sem esperar reclamação.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos provider mudam; corpus muda; usuários mudam. Eval só pré-deploy envelhece.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Production eval, live judge, drift detection, sampling rate.</span></div> </div> </details> </div> </section> <section class="mb-12"> <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6"> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">1</span> <span>🆎 A/B em prompt: variant + métrica primária</span> <span class="text-zinc-500 text-xs ml-2">— Decisão por dado, não opinião</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roteia % do tráfego para variant. Mede métrica primária (groundedness, satisfação) com significância estatística.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudanças em prompt são frequentes; A/B distingue 'achei que melhorou' de 'melhorou medido'.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">A/B test, variant routing, statistical significance, sample size.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">2</span> <span>🐤 Canário: rollout incremental</span> <span class="text-zinc-500 text-xs ml-2">— 5% → 25% → 100%</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Liberar mudança para 5% do tráfego, observar métricas + custo + erro. Subir gradualmente se OK.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Mudança de modelo (de Claude 4.5 para 4.6) pode quebrar 5% dos casos. Canário pega antes do fan-out.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Canary release, progressive rollout, blast radius, kill switch.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">3</span> <span>↩️ Rollback rápido: pré-requisito de canário</span> <span class="text-zinc-500 text-xs ml-2">— 1 click</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Botão 'voltar' que reverte para versão anterior em segundos. Versão anterior precisa estar 'quente' (warm cache).</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem rollback, canário é teatro. Quando dá problema, você precisa MUITO de voltar rápido.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Hot rollback, warm standby, version pinning, traffic shift.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">4</span> <span>📈 Observabilidade contínua: o que monitorar</span> <span class="text-zinc-500 text-xs ml-2">— Métricas + alertas</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Dashboards: latência p50/p95, erro rate, custo, hit de cache, qualidade (LLM-judge contínuo). Alertas em desvios.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produção, problemas se manifestam por números antes de virarem reclamação. Instrumentação detecta cedo.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">SLO, SLI, alerting, dashboard, distribution shift detection.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">5</span> <span>🛑 Kill switch: parar feature instantaneamente</span> <span class="text-zinc-500 text-xs ml-2">— Botão de emergência</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">Flag de configuração que desabilita a feature LLM. Tráfego volta para fallback estático ou erro educativo.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelo do provedor pode degradar do nada. Kill switch dá tempo de investigar sem disaster.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Feature flag, kill switch, fallback, graceful degradation.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center">6</span> <span>🔁 Eval contínuo em produção</span> <span class="text-zinc-500 text-xs ml-2">— Não só pré-deploy</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-rose-400 font-semibold">O que é:</span> <span class="text-zinc-300">% pequena do tráfego é avaliada em tempo real (LLM-judge automático). Detecta drift sem esperar reclamação.</span></div> <div><span class="text-rose-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos provider mudam; corpus muda; usuários mudam. Eval só pré-deploy envelhece.</span></div> <div><span class="text-rose-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Production eval, live judge, drift detection, sampling rate.</span></div> </div> </details> </div> </section> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">A/B com métrica primária e sample size calculado</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Canário 5% → 25% → 100% por dia</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Kill switch testado e documentado</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Eval contínuo em produção sampling 1-5%</span></li></ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Eyeballing 'parece melhor'</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Big bang rollout</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">'Vamos torcer pra não dar problema'</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Eval só em CI</span></li></ul> </div> </div> <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando Não usar</h3> <ul class="space-y-2"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Volume baixo</strong>: A/B precisa de N significativo; com pouco tráfego, espera mais.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Mudança trivial e auditada</strong>: typo de prompt não precisa de canário.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Sem instrumentação básica</strong>: implemente tracing ANTES de pensar em rollout sofisticado.</span></li></ul> </div> <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3> <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code># Esquema de feature flag + canário
 from random import random
 
 def chamar_modelo(query: str, user_id: str) -&gt; str:
@@ -472,61 +85,45 @@ def chamar_modelo(query: str, user_id: str) -&gt; str:
         score = judge_async(query, resposta)
         emit_metric("groundedness", score, tags={"variant": variant})
 
-    return resposta</code></pre>
-      </div>
-
-
-    <!-- Exercício -->
-    
-      <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3>
-        <p class="text-zinc-300 text-sm">Adicione A/B + canário + kill switch + eval contínuo ao P5 (pipeline em produçêo). Demonstre rollback em 1 min. Em <code>projetos/P5/</code>.</p>
-      </div>
-
-
-    <!-- Bibliografia -->
-    
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3>
-        <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Google SRE Book</strong> — <a href="https://sre.google/sre-book/" class="text-sky-400 hover:text-sky-300 underline">Production rollout best practices</a></li><li class="text-sm"><strong>Honeycomb</strong> — <a href="https://www.honeycomb.io" class="text-sky-400 hover:text-sky-300 underline">Observability for LLM systems</a></li><li class="text-sm"><strong>Arize AI</strong> — <a href="https://arize.com/llm-observability" class="text-sky-400 hover:text-sky-300 underline">ML observability</a></li><li class="text-sm"><strong>Anthropic (2024)</strong> — <a href="https://www.anthropic.com" class="text-sky-400 hover:text-sky-300 underline">Building safer agentic systems</a></li></ul>
-      </div>
-
-
-    <!-- Resumo Final + Navegaçêo -->
-    
-      <section class="mb-12">
-        <div class="bg-gradient-to-br from-rose-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-rose-500/30 p-8">
-          <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2>
-          <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>A/B em prompt</strong> com métrica primária e significância.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Canário</strong> 5%→25%→100% — nêo big bang.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Kill switch</strong> antes de qualquer rollout.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Rollback hot</strong> &lt;1 min — pré-requisito de canário.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Eval contínuo</strong> em produçêo captura drift.</span></li></ul>
-          <div class="bg-zinc-900/50 rounded-lg p-4 mb-6">
-            <h3 class="font-semibold text-rose-400 mb-2">Próximo Módulo:</h3>
-            <p class="text-zinc-300 text-sm">Projeto Final P5 — Pipeline em produçêo</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a>
-            <a href="../../projetos/P5/README.md" class="btn flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors justify-start">Próximo Módulo →</a>
-          </div>
-        </div>
-      </section>
-
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+    return resposta</code></pre> </div> <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3> <p class="text-zinc-300 text-sm">Adicione A/B + canário + kill switch + eval contínuo ao P5 (pipeline em produção). Demonstre rollback em 1 min. Em <code>projetos/P5/</code>.</p> </div> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3> <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Google SRE Book</strong> — <a href="https://sre.google/sre-book/" class="text-sky-400 hover:text-sky-300 underline">Production rollout best practices</a></li><li class="text-sm"><strong>Honeycomb</strong> — <a href="https://www.honeycomb.io" class="text-sky-400 hover:text-sky-300 underline">Observability for LLM systems</a></li><li class="text-sm"><strong>Arize AI</strong> — <a href="https://arize.com/llm-observability" class="text-sky-400 hover:text-sky-300 underline">ML observability</a></li><li class="text-sm"><strong>Anthropic (2024)</strong> — <a href="https://www.anthropic.com" class="text-sky-400 hover:text-sky-300 underline">Building safer agentic systems</a></li></ul> </div> <section class="mb-12"> <div class="bg-gradient-to-br from-rose-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-rose-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2> <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>A/B em prompt</strong> com métrica primária e significância.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Canário</strong> 5%→25%→100% — não big bang.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Kill switch</strong> antes de qualquer rollout.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Rollback hot</strong> &lt;1 min — pré-requisito de canário.</span></li><li class="flex items-start space-x-3"><span class="text-rose-400 mt-1">✓</span><span class="text-zinc-300"><strong>Eval contínuo</strong> em produção captura drift.</span></li></ul> <div class="bg-zinc-900/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-rose-400 mb-2">Próximo Módulo:</h3> <p class="text-zinc-300 text-sm">Projeto Final P5 — Pipeline em produção</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a> <a href="../../projetos/P5/README.md" class="btn flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors justify-start">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02 </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

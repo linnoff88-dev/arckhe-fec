@@ -1,214 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formaçêo de Engenharia de Contexto — curso master em PT-BR sobre engenharia de contexto para LLMs. Padrões agnósticos de provedor, exercícios testáveis, projetos cumulativos.">
-  <title>FEC — Formaçêo de Engenharia de Contexto</title>
-  <link rel="stylesheet" href="assets/css/ARCKHÉ.css?v=2a7d0678">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen">
-
-  <!-- Status banner (rendered conditionally from /status/banners.json in production; static placeholder here) -->
-  <!-- <div class="bg-amber-500/10 border-b border-amber-500/30 text-amber-200 text-center py-2 text-sm">
-    ⚠️ Versêo em desenvolvimento — release v1.0.0 prevista para maio/2026.
-  </div> -->
-
-  <header class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <nav class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 flex-shrink-0">
-        <span class="text-2xl font-bold text-primary">FEC</span>
-        <span class="text-zinc-400 hidden xl:inline text-sm">Engenharia de Contexto</span>
-      </a>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto">
-        <a href="curso/trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="curso/trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="curso/trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a>
-        <a href="curso/trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="curso/trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="curso/trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" class="text-sky-400 hover:text-sky-300 font-medium transition">ARCKHÉ AI</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-6 py-16">
-
-    <!-- Hero -->
-    <section class="mb-20">
-      <div class="max-w-3xl">
-        <p class="text-primary text-sm font-semibold tracking-wider uppercase mb-4">Curso master · PT-BR · Maio 2026</p>
-        <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-          Engenharia de Contexto<br>
-          <span class="text-primary">para quem leva LLM a produçêo.</span>
-        </h1>
-        <p class="text-xl text-zinc-300 mb-8 leading-relaxed">
-          A disciplina de projetar, montar, comprimir, persistir e avaliar a janela de contexto que um modelo recebe.
-          <strong class="text-zinc-100">Nêo é "prompt engineering" enfeitado.</strong>
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="curso/trilha1/index.html" class="inline-flex justify-start px-6 py-3 bg-primary text-zinc-900 font-semibold rounded hover:bg-yellow-300 transition">
-            Começar pela Trilha 1 →
-          </a>
-          <a href="PRE-REQUISITOS.md" class="inline-flex justify-start px-6 py-3 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition">
-            Pré-requisitos
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mapa das 6 trilhas -->
-    <section class="mb-20">
-      <h2 class="text-3xl font-bold mb-2">6 trilhas, 14 módulos</h2>
-      <p class="text-zinc-400 mb-8">10 módulos GA + 4 beta · 3 projetos cumulativos · ≥3 ilustrações por módulo · exercícios com teste automatizado.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <a href="curso/trilha1/index.html" class="block p-6 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-emerald-400 text-xs font-semibold tracking-wider">T1</span>
-            <span class="text-zinc-500 text-xs">2 GA</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-emerald-400">Fundamentos de Contexto</h3>
-          <p class="text-sm text-zinc-400">Janela, atençêo, "lost in the middle", tokens, custo, limites por modelo.</p>
-        </a>
-
-        <a href="curso/trilha2/index.html" class="block p-6 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-blue-400 text-xs font-semibold tracking-wider">T2</span>
-            <span class="text-zinc-500 text-xs">2 GA</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-blue-400">Engenharia da Mensagem</h3>
-          <p class="text-sm text-zinc-400">System prompt, few-shot, XML/JSON, ancoragem, versionamento, eval primer.</p>
-        </a>
-
-        <a href="curso/trilha3/index.html" class="block p-6 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-purple-400 text-xs font-semibold tracking-wider">T3</span>
-            <span class="text-zinc-500 text-xs">2 GA + 1 beta</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-purple-400">RAG e Recuperaçêo</h3>
-          <p class="text-sm text-zinc-400">Chunking, embeddings, BM25/híbrido, reranking, contextual retrieval, citações.</p>
-        </a>
-
-        <a href="curso/trilha4/index.html" class="block p-6 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-amber-400 text-xs font-semibold tracking-wider">T4</span>
-            <span class="text-zinc-500 text-xs">2 GA + 1 beta</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-amber-400">Tools, Agentes e Multi-Agente</h3>
-          <p class="text-sm text-zinc-400">Function calling, ReAct, planner/executor, MCP, padrões multi-agente.</p>
-        </a>
-
-        <a href="curso/trilha5/index.html" class="block p-6 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-teal-400 text-xs font-semibold tracking-wider">T5</span>
-            <span class="text-zinc-500 text-xs">1 GA + 1 beta</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-teal-400">Memória e Compressêo</h3>
-          <p class="text-sm text-zinc-400">Memória curto/longo prazo, summarizaçêo hierárquica, prompt caching, distillation.</p>
-        </a>
-
-        <a href="curso/trilha6/index.html" class="block p-6 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-rose-400 text-xs font-semibold tracking-wider">T6</span>
-            <span class="text-zinc-500 text-xs">1 GA + 1 beta</span>
-          </div>
-          <h3 class="text-xl font-bold mb-2 text-rose-400">Avaliaçêo e Produçêo</h3>
-          <p class="text-sm text-zinc-400">Golden sets, LLM-as-judge, tracing, prompt injection, custo, A/B em produçêo.</p>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- Diferenciais -->
-    <section class="mb-20">
-      <h2 class="text-3xl font-bold mb-8">Diferenciais editoriais</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800">
-          <h3 class="text-lg font-bold mb-2 text-primary">Provider-neutral primeiro</h3>
-          <p class="text-sm text-zinc-400">Cada padrêo é ensinado em forma agnóstica e materializado em provedor canônico do módulo, com adaptadores e mocks. <code class="text-xs">fec_sdk/</code> é cliente abstrato.</p>
-        </div>
-        <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800">
-          <h3 class="text-lg font-bold mb-2 text-primary">Toda alegaçêo roda no harness</h3>
-          <p class="text-sm text-zinc-400">Datasets, judges e modelos pinados em <code class="text-xs">evals/v1/</code>. Sem cherry-pick: alegaçêo numérica linka run-id auditável.</p>
-        </div>
-        <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800">
-          <h3 class="text-lg font-bold mb-2 text-primary">"Quando NêO usar" obrigatório</h3>
-          <p class="text-sm text-zinc-400">RAG, agente, multi-agente, memória, caching — todo padrêo tem seçêo sobre seus trade-offs e quando o aluno deve <em>nêo</em> aplicá-lo.</p>
-        </div>
-        <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800">
-          <h3 class="text-lg font-bold mb-2 text-primary">Exercícios com teste automatizado</h3>
-          <p class="text-sm text-zinc-400">Aluno roda <code class="text-xs">pytest</code> e sabe se passou. Sandbox jailed para todo lab que toca filesystem/processo/rede.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Status / disclaimer -->
-    <section class="mb-12 p-6 rounded-lg border border-amber-500/30 bg-amber-500/5">
-      <h3 class="text-lg font-bold text-amber-400 mb-2">Status do projeto</h3>
-      <p class="text-sm text-zinc-300 mb-3">
-        Em desenvolvimento ativo seguindo o <a href="PLAN.md" class="text-sky-400 underline">PLAN.md</a> (95 itens, endurecido por 5 rodadas adversariais).
-        v1.0.0 prevista para maio/2026.
-      </p>
-      <p class="text-xs text-zinc-500">
-        Canal canônico de download: asset nomeado <code>fec-vX.Y.Z.zip</code> da <a href="https://github.com/linnoff88-dev/arckhe-fec/releases" class="text-sky-400 underline">GitHub Release</a>.
-        Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub nêo sêo auditados.
-      </p>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT · v1.0.0 (em desenvolvimento)
-      </div>
-      <div class="flex gap-6">
-        <a href="SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-        <a href="CHANGELOG.md" class="hover:text-zinc-300">Changelog</a>
-      </div>
-    </div>
-  
-<!-- ARCKHÉ-backlink:v1 -->
-<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no ARCKHÉ AI</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p>
-<!-- /ARCKHÉ-backlink:v1 -->
-</footer>
-
-</body>
-</html>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="description" content="Formação de Engenharia de Contexto — curso master em PT-BR sobre engenharia de contexto para LLMs. Padrões agnósticos de provedor, exercícios testáveis, projetos cumulativos."> <title>FEC — Formação de Engenharia de Contexto</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <link rel="icon" type="image/svg+xml" href="https://linnoff88-dev.github.io/arckhe-fec/"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen"> <header class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <nav class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <a href="/" class="flex items-center gap-3 flex-shrink-0"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 hidden xl:inline text-sm">Engenharia de Contexto</span> </a> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto"> <a href="curso/trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="curso/trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="curso/trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a> <a href="curso/trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="curso/trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="curso/trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> <a href="https://linnoff88-dev.github.io/arckhe-ai/" class="text-sky-400 hover:text-sky-300 font-medium transition">Arckhé</a> </div> </nav> </header> <main class="max-w-6xl mx-auto px-6 py-16"> <section class="mb-20"> <div class="max-w-3xl"> <p class="text-primary text-sm font-semibold tracking-wider uppercase mb-4">Curso master · PT-BR · Maio 2026</p> <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight"> Engenharia de Contexto<br> <span class="text-primary">para quem leva LLM a produção.</span> </h1> <p class="text-xl text-zinc-300 mb-8 leading-relaxed"> A disciplina de projetar, montar, comprimir, persistir e avaliar a janela de contexto que um modelo recebe. <strong class="text-zinc-100">Não é "prompt engineering" enfeitado.</strong> </p> <div class="flex flex-wrap gap-4"> <a href="curso/trilha1/index.html" class="inline-flex justify-start px-6 py-3 bg-primary text-zinc-900 font-semibold rounded hover:bg-yellow-300 transition"> Começar pela Trilha 1 → </a> <a href="PRE-REQUISITOS.md" class="inline-flex justify-start px-6 py-3 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition"> Pré-requisitos </a> </div> </div> </section> <section class="mb-20"> <h2 class="text-3xl font-bold mb-2">6 trilhas, 14 módulos</h2> <p class="text-zinc-400 mb-8">10 módulos GA + 4 beta · 3 projetos cumulativos · ≥3 ilustrações por módulo · exercícios com teste automatizado.</p> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> <a href="curso/trilha1/index.html" class="block p-6 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition"> <div class="flex items-center gap-2 mb-3"> <span class="text-emerald-400 text-xs font-semibold tracking-wider">T1</span> <span class="text-zinc-500 text-xs">2 GA</span> </div> <h3 class="text-xl font-bold mb-2 text-emerald-400">Fundamentos de Contexto</h3> <p class="text-sm text-zinc-400">Janela, atenção, "lost in the middle", tokens, custo, limites por modelo.</p> </a> <a href="curso/trilha2/index.html" class="block p-6 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition"> <div class="flex items-center gap-2 mb-3"> <span class="text-blue-400 text-xs font-semibold tracking-wider">T2</span> <span class="text-zinc-500 text-xs">2 GA</span> </div> <h3 class="text-xl font-bold mb-2 text-blue-400">Engenharia da Mensagem</h3> <p class="text-sm text-zinc-400">System prompt, few-shot, XML/JSON, ancoragem, versionamento, eval primer.</p> </a> <a href="curso/trilha3/index.html" class="block p-6 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition"> <div class="flex items-center gap-2 mb-3"> <span class="text-purple-400 text-xs font-semibold tracking-wider">T3</span> <span class="text-zinc-500 text-xs">2 GA + 1 beta</span> </div> <h3 class="text-xl font-bold mb-2 text-purple-400">RAG e Recuperação</h3> <p class="text-sm text-zinc-400">Chunking, embeddings, BM25/híbrido, reranking, contextual retrieval, citações.</p> </a> <a href="curso/trilha4/index.html" class="block p-6 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition"> <div class="flex items-center gap-2 mb-3"> <span class="text-amber-400 text-xs font-semibold tracking-wider">T4</span> <span class="text-zinc-500 text-xs">2 GA + 1 beta</span> </div> <h3 class="text-xl font-bold mb-2 text-amber-400">Tools, Agentes e Multi-Agente</h3> <p class="text-sm text-zinc-400">Function calling, ReAct, planner/executor, MCP, padrões multi-agente.</p> </a> <a href="curso/trilha5/index.html" class="block p-6 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition"> <div class="flex items-center gap-2 mb-3"> <span class="text-teal-400 text-xs font-semibold tracking-wider">T5</span> <span class="text-zinc-500 text-xs">1 GA + 1 beta</span> </div> <h3 class="text-xl font-bold mb-2 text-teal-400">Memória e Compressão</h3> <p class="text-sm text-zinc-400">Memória curto/longo prazo, summarização hierárquica, prompt caching, distillation.</p> </a> <a href="curso/trilha6/index.html" class="block p-6 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition"> <div class="flex items-center gap-2 mb-3"> <span class="text-rose-400 text-xs font-semibold tracking-wider">T6</span> <span class="text-zinc-500 text-xs">1 GA + 1 beta</span> </div> <h3 class="text-xl font-bold mb-2 text-rose-400">Avaliação e Produção</h3> <p class="text-sm text-zinc-400">Golden sets, LLM-as-judge, tracing, prompt injection, custo, A/B em produção.</p> </a> </div> </section> <section class="mb-20"> <h2 class="text-3xl font-bold mb-8">Diferenciais editoriais</h2> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800"> <h3 class="text-lg font-bold mb-2 text-primary">Provider-neutral primeiro</h3> <p class="text-sm text-zinc-400">Cada padrão é ensinado em forma agnóstica e materializado em provedor canônico do módulo, com adaptadores e mocks. <code class="text-xs">fec_sdk/</code> é cliente abstrato.</p> </div> <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800"> <h3 class="text-lg font-bold mb-2 text-primary">Toda alegação roda no harness</h3> <p class="text-sm text-zinc-400">Datasets, judges e modelos pinados em <code class="text-xs">evals/v1/</code>. Sem cherry-pick: alegação numérica linka run-id auditável.</p> </div> <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800"> <h3 class="text-lg font-bold mb-2 text-primary">"Quando Não usar" obrigatório</h3> <p class="text-sm text-zinc-400">RAG, agente, multi-agente, memória, caching — todo padrão tem seção sobre seus trade-offs e quando o aluno deve <em>não</em> aplicá-lo.</p> </div> <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800"> <h3 class="text-lg font-bold mb-2 text-primary">Exercícios com teste automatizado</h3> <p class="text-sm text-zinc-400">Aluno roda <code class="text-xs">pytest</code> e sabe se passou. Sandbox jailed para todo lab que toca filesystem/processo/rede.</p> </div> </div> </section> <section class="mb-12 p-6 rounded-lg border border-amber-500/30 bg-amber-500/5"> <h3 class="text-lg font-bold text-amber-400 mb-2">Status do projeto</h3> <p class="text-sm text-zinc-300 mb-3"> Em desenvolvimento ativo seguindo o <a href="PLAN.md" class="text-sky-400 underline">PLAN.md</a> (95 itens, endurecido por 5 rodadas adversariais). v1.0.0 prevista para maio/2026. </p> <p class="text-xs text-zinc-500"> Canal canônico de download: asset nomeado <code>fec-vX.Y.Z.zip</code> da <a href="https://github.com/linnoff88-dev/arckhe-fec/releases" class="text-sky-400 underline">GitHub Release</a>. Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub não são auditados. </p> </section> </main> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT · v1.0.0 (em desenvolvimento) </div> <div class="flex gap-6"> <a href="SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> <a href="CHANGELOG.md" class="hover:text-zinc-300">Changelog</a> </div> </div> <p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no Arckhé</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p> </footer> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

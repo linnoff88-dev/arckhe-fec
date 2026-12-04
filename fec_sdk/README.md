@@ -1,6 +1,6 @@
 # fec-sdk
 
-Cliente provider-neutral da [Formaçêo de Engenharia de Contexto (FEC)](https://github.com/linnoff88-dev/FEC).
+Cliente provider-neutral da [Formaçêo de Engenharia de Contexto (FEC)](https://github.com/linnoff88-dev/arckhe-fec).
 
 ## Instalaçêo
 

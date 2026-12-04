@@ -1,158 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3.1 Indexaçêo: chunking, embeddings e BM25 híbrido · FEC T3</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T3">
-  <meta name="status" content="GA">
-  <meta name="modulo" content="modulo-3-1">
-  <meta name="palavras" content="3000">
-  <meta name="tempo-estimado-min" content="60">
-  <meta name="expected-sdk-version" content=">=1.0,<2.0">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA">
-
-  <!-- NAV GLOBAL — ARCKHÉ AI ao lado do logo separado por | (regra MASTER 1.4) -->
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap bg-purple-500/20" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="index.html" class="md:hidden text-purple-400">← T3</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center space-x-2 text-sm text-zinc-400">
-      <a href="../../index.html" class="hover:text-purple-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-purple-400">Trilha 3</a>
-      <span>/</span>
-      <span class="text-purple-400">Módulo 3.1</span>
-    </div>
-  </nav>
-
-  <!-- HEADER COM GRADIENTE + STATS -->
-  <header class="bg-gradient-to-br from-purple-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full">MÓDULO 3.1</span>
-        <span class="px-2 py-1 bg-purple-500/20 border border-purple-500/30 text-purple-400 rounded text-xs">GA</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">📚 Indexaçêo: chunking, embeddings e BM25 híbrido</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">Como transformar um corpus em um índice consultável: estratégias de chunking, embeddings densos, BM25 sparse, e por que híbrido bate ambos.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">6</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">60</div>
-          <div class="text-xs text-zinc-400">Minutos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">Intermediário</div>
-          <div class="text-xs text-zinc-400">Nível</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">Prático</div>
-          <div class="text-xs text-zinc-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO -->
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- Introduçêo -->
-    <section class="mb-12 prose prose-invert max-w-none">
-      <p class="text-lg text-zinc-200 leading-relaxed">RAG bom é resultado de <strong class='text-purple-400'>indexaçêo boa</strong>. Cada decisêo — tamanho do chunk, modelo de embedding, índice sparse vs. denso — tem trade-offs concretos de recall, latência e custo. Aqui você aprende a navegar essas decisões.</p>
-    </section>
-
-    <!-- Conceito Principal + Dados/Dica -->
-    
-      <div class="bg-gradient-to-br from-purple-900/30 to-zinc-900 rounded-xl border border-purple-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🏗️</span> Pipeline canônico de indexaçêo</h3>
-        <p class="text-zinc-300 mb-4">Cada documento entra, é processado por uma pipeline determinística e sai como N chunks indexados. Reproducibilidade vem de fixar cada passo.</p>
-        <ul class="space-y-2 text-zinc-300 text-sm"><li class='flex items-start space-x-2'><span class='text-purple-400 mt-1'>•</span><span><strong>1. Parse</strong>: extrai texto (PDF→text, HTML→text), normaliza encoding.</span></li><li class='flex items-start space-x-2'><span class='text-purple-400 mt-1'>•</span><span><strong>2. Chunk</strong>: divide com strategy + tamanho + overlap declarados.</span></li><li class='flex items-start space-x-2'><span class='text-purple-400 mt-1'>•</span><span><strong>3. Embed</strong>: passa cada chunk pelo modelo de embedding.</span></li><li class='flex items-start space-x-2'><span class='text-purple-400 mt-1'>•</span><span><strong>4. Index</strong>: armazena vetor + metadata em vector store + BM25.</span></li><li class='flex items-start space-x-2'><span class='text-purple-400 mt-1'>•</span><span><strong>5. Hash</strong>: registra sha256 do corpus para reproducibilidade.</span></li></ul>
-      </div>
-
-    
-    
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-8">
-        <h3 class="text-lg font-bold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Comece com 500 tokens + 50 overlap</h3>
-        <p class="text-zinc-300 text-sm">Para a maioria dos corpora técnicos em PT-BR, chunks de ~500 tokens com 10% overlap dêo recall razoável. Ajuste depois com base em eval real, nêo em achismo.</p>
-      </div>
-
-
-    <!-- 6 SEÇÕES RICAS -->
-    
-      <section id="topico-1" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span>
-          <div>
-            <h2 class="text-2xl font-bold">✂️ Chunking: dividir o corpus</h2>
-            <p class="text-zinc-400 text-sm mt-1">Tamanho, overlap, fronteiras semânticas</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Chunking é a primeira e mais consequente decisêo. Chunk muito grande (&gt;2000 tokens) dilui relevância — embedding fica genérico. Chunk muito pequeno (&lt;100 tokens) perde contexto. Default robusto: <strong>500 tokens com overlap de 10-20%</strong>, cortando em fronteira semântica (parágrafo, fim de sentença). Recursive splitter (LangChain) ou SemanticChunker (LlamaIndex) implementam isso bem.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">chunking em fronteira de parágrafo</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def chunk_by_paragraph(text: str, target=500, overlap=50) -&gt; list[str]:
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>3.1 Indexação: chunking, embeddings e BM25 híbrido · FEC T3</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T3"> <meta name="status" content="GA"> <meta name="modulo" content="modulo-3-1"> <meta name="palavras" content="3000"> <meta name="tempo-estimado-min" content="60"> <meta name="expected-sdk-version" content=">=1.0,<2.0"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap bg-purple-500/20" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="index.html" class="md:hidden text-purple-400">← T3</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-6 py-4"> <div class="flex items-center space-x-2 text-sm text-zinc-400"> <a href="../../index.html" class="hover:text-purple-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-purple-400">Trilha 3</a> <span>/</span> <span class="text-purple-400">Módulo 3.1</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <div class="flex items-center gap-3 mb-4"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full">MÓDULO 3.1</span> <span class="px-2 py-1 bg-purple-500/20 border border-purple-500/30 text-purple-400 rounded text-xs">GA</span> </div> <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">📚 Indexação: chunking, embeddings e BM25 híbrido</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">Como transformar um corpus em um índice consultável: estratégias de chunking, embeddings densos, BM25 sparse, e por que híbrido bate ambos.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">6</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">60</div> <div class="text-xs text-zinc-400">Minutos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">Intermediário</div> <div class="text-xs text-zinc-400">Nível</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">Prático</div> <div class="text-xs text-zinc-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 prose prose-invert max-w-none"> <p class="text-lg text-zinc-200 leading-relaxed">RAG bom é resultado de <strong class="text-purple-400">indexação boa</strong>. Cada decisão — tamanho do chunk, modelo de embedding, índice sparse vs. denso — tem trade-offs concretos de recall, latência e custo. Aqui você aprende a navegar essas decisões.</p> </section> <div class="bg-gradient-to-br from-purple-900/30 to-zinc-900 rounded-xl border border-purple-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🏗️</span> Pipeline canônico de indexação</h3> <p class="text-zinc-300 mb-4">Cada documento entra, é processado por uma pipeline determinística e sai como N chunks indexados. Reproducibilidade vem de fixar cada passo.</p> <ul class="space-y-2 text-zinc-300 text-sm"><li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>1. Parse</strong>: extrai texto (PDF→text, HTML→text), normaliza encoding.</span></li><li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>2. Chunk</strong>: divide com strategy + tamanho + overlap declarados.</span></li><li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>3. Embed</strong>: passa cada chunk pelo modelo de embedding.</span></li><li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>4. Index</strong>: armazena vetor + metadata em vector store + BM25.</span></li><li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>5. Hash</strong>: registra sha256 do corpus para reproducibilidade.</span></li></ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-8"> <h3 class="text-lg font-bold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Comece com 500 tokens + 50 overlap</h3> <p class="text-zinc-300 text-sm">Para a maioria dos corpora técnicos em PT-BR, chunks de ~500 tokens com 10% overlap dão recall razoável. Ajuste depois com base em eval real, não em achismo.</p> </div> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span> <div> <h2 class="text-2xl font-bold">✂️ Chunking: dividir o corpus</h2> <p class="text-zinc-400 text-sm mt-1">Tamanho, overlap, fronteiras semânticas</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Chunking é a primeira e mais consequente decisão. Chunk muito grande (&gt;2000 tokens) dilui relevância — embedding fica genérico. Chunk muito pequeno (&lt;100 tokens) perde contexto. Default robusto: <strong>500 tokens com overlap de 10-20%</strong>, cortando em fronteira semântica (parágrafo, fim de sentença). Recursive splitter (LangChain) ou SemanticChunker (LlamaIndex) implementam isso bem.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">chunking em fronteira de parágrafo</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def chunk_by_paragraph(text: str, target=500, overlap=50) -&gt; list[str]:
     paras = text.split('\n\n')
     chunks, current = [], ''
     for p in paras:
@@ -162,104 +39,20 @@
         else:
             current += '\n\n' + p
     chunks.append(current)
-    return chunks</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quebrar documentos em pedaços (chunks) de 200-1000 tokens com overlap de 10-20%. Pode ser por caracteres, sentenças ou parágrafos.</span></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunks muito grandes diluem relevância; muito pequenos perdem contexto. Overlap evita corte abrupto entre fronteiras.</span></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Sliding window, semantic chunking, fronteira de seçêo, recursive splitter.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-2" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span>
-          <div>
-            <h2 class="text-2xl font-bold">🧮 Embeddings densos: vetores semânticos</h2>
-            <p class="text-zinc-400 text-sm mt-1">Modelos sentence-transformers</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Embeddings densos mapeiam texto em vetor (768-3072 dimensões) onde proximidade vetorial ≈ similaridade semântica. Modelos canônicos: <strong>BGE-large</strong> (open), <strong>OpenAI text-embedding-3-large</strong>, <strong>Cohere embed-v3</strong>. Capturam paráfrase ('automóvel' ≈ 'carro') que BM25 sozinho perde.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">embedding com sentence-transformers</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from sentence_transformers import SentenceTransformer
+    return chunks</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quebrar documentos em pedaços (chunks) de 200-1000 tokens com overlap de 10-20%. Pode ser por caracteres, sentenças ou parágrafos.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunks muito grandes diluem relevância; muito pequenos perdem contexto. Overlap evita corte abrupto entre fronteiras.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Sliding window, semantic chunking, fronteira de seção, recursive splitter.</span></div> </div> </details> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span> <div> <h2 class="text-2xl font-bold">🧮 Embeddings densos: vetores semânticos</h2> <p class="text-zinc-400 text-sm mt-1">Modelos sentence-transformers</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Embeddings densos mapeiam texto em vetor (768-3072 dimensões) onde proximidade vetorial ≈ similaridade semântica. Modelos canônicos: <strong>BGE-large</strong> (open), <strong>OpenAI text-embedding-3-large</strong>, <strong>Cohere embed-v3</strong>. Capturam paráfrase ('automóvel' ≈ 'carro') que BM25 sozinho perde.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">embedding com sentence-transformers</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from sentence_transformers import SentenceTransformer
 model = SentenceTransformer('BAAI/bge-large-en-v1.5')
 
 chunks = ['o carro é vermelho', 'o automóvel é vermelho', 'o gato dorme']
 vectors = model.encode(chunks, normalize_embeddings=True)
 
 # vectors[0] @ vectors[1] ~ 0.92 (similar)
-# vectors[0] @ vectors[2] ~ 0.15 (nêo relacionado)</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Converte texto em vetor (768-3072 dim) onde proximidade vetorial ≈ similaridade semântica. Modelos: bge, mpnet, OpenAI ada/text-3.</span></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Captura sinônimos e paráfrase que BM25 perde ('automóvel' vs 'carro'). Base do retrieval moderno.</span></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cosine similarity, dual encoder, MTEB benchmark, dimensionalidade.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-3" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span>
-          <div>
-            <h2 class="text-2xl font-bold">🔤 BM25: o sparse clássico que ainda manda</h2>
-            <p class="text-zinc-400 text-sm mt-1">TF-IDF refinado</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">BM25 é probabilístico, baseado em TF-IDF. Nêo usa ML, mas é excelente em <strong>match exato</strong>: números, IDs, nomes próprios, acrônimos — coisas que embeddings densos costumam errar. Em queries factuais ('quem é Liu et al. 2023?'), BM25 frequentemente bate dense retrieval sozinho.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">BM25 com rank_bm25</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from rank_bm25 import BM25Okapi
+# vectors[0] @ vectors[2] ~ 0.15 (não relacionado)</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Converte texto em vetor (768-3072 dim) onde proximidade vetorial ≈ similaridade semântica. Modelos: bge, mpnet, OpenAI ada/text-3.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Captura sinônimos e paráfrase que BM25 perde ('automóvel' vs 'carro'). Base do retrieval moderno.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cosine similarity, dual encoder, MTEB benchmark, dimensionalidade.</span></div> </div> </details> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span> <div> <h2 class="text-2xl font-bold">🔤 BM25: o sparse clássico que ainda manda</h2> <p class="text-zinc-400 text-sm mt-1">TF-IDF refinado</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">BM25 é probabilístico, baseado em TF-IDF. Não usa ML, mas é excelente em <strong>match exato</strong>: números, IDs, nomes próprios, acrônimos — coisas que embeddings densos costumam errar. Em queries factuais ('quem é Liu et al. 2023?'), BM25 frequentemente bate dense retrieval sozinho.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">BM25 com rank_bm25</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from rank_bm25 import BM25Okapi
 tokenized = [doc.lower().split() for doc in corpus]
 bm25 = BM25Okapi(tokenized)
 
 query = 'Liu 2023 lost in middle'.lower().split()
 scores = bm25.get_scores(query)
-top10 = sorted(zip(corpus, scores), key=lambda x: -x[1])[:10]</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Algoritmo probabilístico de relevância baseado em frequência de termo (TF) e raridade (IDF). Nêo usa ML.</span></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Robusto, rápido, captura match exato (números, IDs, nomes próprios) que embeddings densas erram.</span></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">TF-IDF, BM25, sparse vector, lexical match, rare term boost.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-4" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span>
-          <div>
-            <h2 class="text-2xl font-bold">🤝 Híbrido: BM25 + denso, fusêo por RRF</h2>
-            <p class="text-zinc-400 text-sm mt-1">O melhor dos dois</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Híbrido roda BM25 + dense em paralelo, depois funde via <strong>Reciprocal Rank Fusion (RRF)</strong>. RRF combina rankings sem precisar normalizar scores: <code>score = Σ 1/(k + rank_i)</code> com k=60. Em benchmark BEIR, híbrido bate cada método sozinho consistentemente.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">RRF combinando dois rankings</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def rrf(rankings: list[list[int]], k: int = 60) -&gt; list[int]:
+top10 = sorted(zip(corpus, scores), key=lambda x: -x[1])[:10]</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Algoritmo probabilístico de relevância baseado em frequência de termo (TF) e raridade (IDF). Não usa ML.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Robusto, rápido, captura match exato (números, IDs, nomes próprios) que embeddings densas erram.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">TF-IDF, BM25, sparse vector, lexical match, rare term boost.</span></div> </div> </details> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span> <div> <h2 class="text-2xl font-bold">🤝 Híbrido: BM25 + denso, fusão por RRF</h2> <p class="text-zinc-400 text-sm mt-1">O melhor dos dois</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Híbrido roda BM25 + dense em paralelo, depois funde via <strong>Reciprocal Rank Fusion (RRF)</strong>. RRF combina rankings sem precisar normalizar scores: <code>score = Σ 1/(k + rank_i)</code> com k=60. Em benchmark BEIR, híbrido bate cada método sozinho consistentemente.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">RRF combinando dois rankings</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def rrf(rankings: list[list[int]], k: int = 60) -&gt; list[int]:
     scores = {}
     for ranking in rankings:
         for rank, doc_id in enumerate(ranking):
@@ -268,66 +61,7 @@ top10 = sorted(zip(corpus, scores), key=lambda x: -x[1])[:10]</code></pre>
 
 top_bm25  = bm25_search(query, top_k=50)
 top_dense = vector_search(query, top_k=50)
-top_hybrid = rrf([top_bm25, top_dense])[:20]</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roda ambos em paralelo, funde rankings via Reciprocal Rank Fusion (RRF) ou peso linear (alpha).</span></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Ganhos consistentes em benchmarks (BEIR). Cada método cobre falhas do outro: BM25 pega match exato, denso pega paráfrase.</span></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RRF, alpha-fusion, hybrid search, ColBERT (alternativa late-interaction).</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-5" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span>
-          <div>
-            <h2 class="text-2xl font-bold">🗂️ Vector stores: o que escolher</h2>
-            <p class="text-zinc-400 text-sm mt-1">FAISS, pgvector, Qdrant, Pinecone</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Vector stores fazem ANN (approximate nearest neighbor) com algoritmos como HNSW (hierarchical navigable small world) ou IVF. Em 100k documentos, cosine similarity exato é O(n) — inviável em produçêo. ANN entrega ~99% de recall em &lt;5ms. Para começar: <strong>FAISS</strong> em memória ou <strong>pgvector</strong> em Postgres existente. Cloud: Qdrant, Pinecone, Weaviate.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto">
-          <table class="w-full">
-            <caption class="px-4 py-2 text-xs text-zinc-500 text-left">comparaçêo de vector stores (2026-Q2)</caption>
-            <thead class="bg-zinc-900"><tr><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-purple-400'>Store</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-purple-400'>Hosting</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-purple-400'>Quando usar</th></tr></thead>
-            <tbody><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>FAISS</td><td class='py-2 px-3 text-sm text-zinc-300'>biblioteca local</td><td class='py-2 px-3 text-sm text-zinc-300'>&lt;1M docs, dev/research</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>pgvector</td><td class='py-2 px-3 text-sm text-zinc-300'>Postgres existente</td><td class='py-2 px-3 text-sm text-zinc-300'>Já tem Postgres, simplicidade</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Qdrant</td><td class='py-2 px-3 text-sm text-zinc-300'>self-hosted ou cloud</td><td class='py-2 px-3 text-sm text-zinc-300'>Filtros complexos, hybrid search nativo</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Pinecone</td><td class='py-2 px-3 text-sm text-zinc-300'>cloud only</td><td class='py-2 px-3 text-sm text-zinc-300'>Nêo quer operar infra</td></tr></tbody>
-          </table>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Bancos de dados otimizados para nearest-neighbor search em vetores. Local (FAISS, pgvector) ou hosted (Qdrant Cloud, Pinecone).</span></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, busca em 100k embeddings vira O(n) inviável. Vector stores fazem ANN (HNSW, IVF) em ms.</span></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ANN (approximate nearest neighbor), HNSW, IVF, recall@k, índice em memória vs. disco.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-6" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span>
-          <div>
-            <h2 class="text-2xl font-bold">🏷️ Metadata e filtros: além do match semântico</h2>
-            <p class="text-zinc-400 text-sm mt-1">Filtragem antes/depois do retrieval</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Retrieval só por similaridade semântica é ingênuo. Em corpus heterogêneo, você quer filtros: 'eventos de 2024' nêo deve trazer chunks de 2019, mesmo que semanticamente similares. Vector stores modernos suportam metadata filters (pre-filter ou post-filter). Pre-filter (Qdrant, pgvector) é mais eficiente; post-filter (FAISS) força recuperar mais e descartar.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">filtro por metadata em Qdrant</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from qdrant_client import QdrantClient
+top_hybrid = rrf([top_bm25, top_dense])[:20]</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roda ambos em paralelo, funde rankings via Reciprocal Rank Fusion (RRF) ou peso linear (alpha).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Ganhos consistentes em benchmarks (BEIR). Cada método cobre falhas do outro: BM25 pega match exato, denso pega paráfrase.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RRF, alpha-fusion, hybrid search, ColBERT (alternativa late-interaction).</span></div> </div> </details> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span> <div> <h2 class="text-2xl font-bold">🗂️ Vector stores: o que escolher</h2> <p class="text-zinc-400 text-sm mt-1">FAISS, pgvector, Qdrant, Pinecone</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Vector stores fazem ANN (approximate nearest neighbor) com algoritmos como HNSW (hierarchical navigable small world) ou IVF. Em 100k documentos, cosine similarity exato é O(n) — inviável em produção. ANN entrega ~99% de recall em &lt;5ms. Para começar: <strong>FAISS</strong> em memória ou <strong>pgvector</strong> em Postgres existente. Cloud: Qdrant, Pinecone, Weaviate.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto"> <table class="w-full"> <caption class="px-4 py-2 text-xs text-zinc-500 text-left">comparação de vector stores (2026-Q2)</caption> <thead class="bg-zinc-900"><tr><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-purple-400">Store</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-purple-400">Hosting</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-purple-400">Quando usar</th></tr></thead> <tbody><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">FAISS</td><td class="py-2 px-3 text-sm text-zinc-300">biblioteca local</td><td class="py-2 px-3 text-sm text-zinc-300">&lt;1M docs, dev/research</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">pgvector</td><td class="py-2 px-3 text-sm text-zinc-300">Postgres existente</td><td class="py-2 px-3 text-sm text-zinc-300">Já tem Postgres, simplicidade</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Qdrant</td><td class="py-2 px-3 text-sm text-zinc-300">self-hosted ou cloud</td><td class="py-2 px-3 text-sm text-zinc-300">Filtros complexos, hybrid search nativo</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Pinecone</td><td class="py-2 px-3 text-sm text-zinc-300">cloud only</td><td class="py-2 px-3 text-sm text-zinc-300">Não quer operar infra</td></tr></tbody> </table> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Bancos de dados otimizados para nearest-neighbor search em vetores. Local (FAISS, pgvector) ou hosted (Qdrant Cloud, Pinecone).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, busca em 100k embeddings vira O(n) inviável. Vector stores fazem ANN (HNSW, IVF) em ms.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ANN (approximate nearest neighbor), HNSW, IVF, recall@k, índice em memória vs. disco.</span></div> </div> </details> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span> <div> <h2 class="text-2xl font-bold">🏷️ Metadata e filtros: além do match semântico</h2> <p class="text-zinc-400 text-sm mt-1">Filtragem antes/depois do retrieval</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Retrieval só por similaridade semântica é ingênuo. Em corpus heterogêneo, você quer filtros: 'eventos de 2024' não deve trazer chunks de 2019, mesmo que semanticamente similares. Vector stores modernos suportam metadata filters (pre-filter ou post-filter). Pre-filter (Qdrant, pgvector) é mais eficiente; post-filter (FAISS) força recuperar mais e descartar.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">filtro por metadata em Qdrant</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">from qdrant_client import QdrantClient
 from qdrant_client.models import Filter, FieldCondition, MatchValue
 
 client.search(
@@ -338,128 +72,7 @@ client.search(
         FieldCondition(key='lang', match=MatchValue(value='pt')),
     ]),
     limit=10,
-)</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Anexar metadados a cada chunk (data, autor, categoria, idioma) e filtrar por eles antes ou depois da busca vetorial.</span></div>
-              <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Pergunta 'eventos de 2024' nêo deve trazer chunks de 2019, mesmo que semanticamente similares. Filtros resolvem.</span></div>
-              <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Metadata filtering, pre-filter, post-filter, namespace.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-
-    <!-- Sub-tópicos expansíveis (resumo navegável) -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2>
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6">
-        
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">1</span>
-            <span>✂️ Chunking: dividir o corpus</span>
-            <span class="text-zinc-500 text-xs ml-2">— Tamanho, overlap, fronteiras semânticas</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quebrar documentos em pedaços (chunks) de 200-1000 tokens com overlap de 10-20%. Pode ser por caracteres, sentenças ou parágrafos.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunks muito grandes diluem relevância; muito pequenos perdem contexto. Overlap evita corte abrupto entre fronteiras.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Sliding window, semantic chunking, fronteira de seçêo, recursive splitter.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">2</span>
-            <span>🧮 Embeddings densos: vetores semânticos</span>
-            <span class="text-zinc-500 text-xs ml-2">— Modelos sentence-transformers</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Converte texto em vetor (768-3072 dim) onde proximidade vetorial ≈ similaridade semântica. Modelos: bge, mpnet, OpenAI ada/text-3.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Captura sinônimos e paráfrase que BM25 perde ('automóvel' vs 'carro'). Base do retrieval moderno.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cosine similarity, dual encoder, MTEB benchmark, dimensionalidade.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">3</span>
-            <span>🔤 BM25: o sparse clássico que ainda manda</span>
-            <span class="text-zinc-500 text-xs ml-2">— TF-IDF refinado</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Algoritmo probabilístico de relevância baseado em frequência de termo (TF) e raridade (IDF). Nêo usa ML.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Robusto, rápido, captura match exato (números, IDs, nomes próprios) que embeddings densas erram.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">TF-IDF, BM25, sparse vector, lexical match, rare term boost.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">4</span>
-            <span>🤝 Híbrido: BM25 + denso, fusêo por RRF</span>
-            <span class="text-zinc-500 text-xs ml-2">— O melhor dos dois</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roda ambos em paralelo, funde rankings via Reciprocal Rank Fusion (RRF) ou peso linear (alpha).</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Ganhos consistentes em benchmarks (BEIR). Cada método cobre falhas do outro: BM25 pega match exato, denso pega paráfrase.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RRF, alpha-fusion, hybrid search, ColBERT (alternativa late-interaction).</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">5</span>
-            <span>🗂️ Vector stores: o que escolher</span>
-            <span class="text-zinc-500 text-xs ml-2">— FAISS, pgvector, Qdrant, Pinecone</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Bancos de dados otimizados para nearest-neighbor search em vetores. Local (FAISS, pgvector) ou hosted (Qdrant Cloud, Pinecone).</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, busca em 100k embeddings vira O(n) inviável. Vector stores fazem ANN (HNSW, IVF) em ms.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ANN (approximate nearest neighbor), HNSW, IVF, recall@k, índice em memória vs. disco.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">6</span>
-            <span>🏷️ Metadata e filtros: além do match semântico</span>
-            <span class="text-zinc-500 text-xs ml-2">— Filtragem antes/depois do retrieval</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Anexar metadados a cada chunk (data, autor, categoria, idioma) e filtrar por eles antes ou depois da busca vetorial.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Pergunta 'eventos de 2024' nêo deve trazer chunks de 2019, mesmo que semanticamente similares. Filtros resolvem.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Metadata filtering, pre-filter, post-filter, namespace.</span></div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Fazer vs Evitar -->
-    
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Hash do corpus + versêo da pipeline em metadata</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Híbrido (BM25 + denso) com RRF como default</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Filtros de metadata (data, idioma, fonte)</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Chunks com fronteira semântica (parágrafo)</span></li></ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Re-indexar e perder reproducibilidade</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Confiar só em embeddings densas</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Match puramente semântico em corpus heterogêneo</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Cortar no meio de sentença ou fórmula</span></li></ul>
-        </div>
-      </div>
-
-
-    <!-- Quando NêO usar -->
-    
-      <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando NêO usar</h3>
-        <ul class="space-y-2"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Quando contexto longo basta</strong>: corpus pequeno (&lt;50k tokens) cabe direto na janela.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Quando a query exige raciocínio multi-hop</strong>: agente (T4) funciona melhor que RAG estático.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Quando o corpus muda a cada chamada</strong>: indexar nêo vale a pena; passe contexto direto.</span></li></ul>
-      </div>
-
-
-    <!-- Exemplo de código -->
-    
-      <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3>
-        <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code>from fec_sdk import check_compat
+)</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-purple-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Anexar metadados a cada chunk (data, autor, categoria, idioma) e filtrar por eles antes ou depois da busca vetorial.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Pergunta 'eventos de 2024' não deve trazer chunks de 2019, mesmo que semanticamente similares. Filtros resolvem.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Metadata filtering, pre-filter, post-filter, namespace.</span></div> </div> </details> </div> </section> <section class="mb-12"> <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6"> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">1</span> <span>✂️ Chunking: dividir o corpus</span> <span class="text-zinc-500 text-xs ml-2">— Tamanho, overlap, fronteiras semânticas</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quebrar documentos em pedaços (chunks) de 200-1000 tokens com overlap de 10-20%. Pode ser por caracteres, sentenças ou parágrafos.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunks muito grandes diluem relevância; muito pequenos perdem contexto. Overlap evita corte abrupto entre fronteiras.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Sliding window, semantic chunking, fronteira de seção, recursive splitter.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">2</span> <span>🧮 Embeddings densos: vetores semânticos</span> <span class="text-zinc-500 text-xs ml-2">— Modelos sentence-transformers</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Converte texto em vetor (768-3072 dim) onde proximidade vetorial ≈ similaridade semântica. Modelos: bge, mpnet, OpenAI ada/text-3.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Captura sinônimos e paráfrase que BM25 perde ('automóvel' vs 'carro'). Base do retrieval moderno.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cosine similarity, dual encoder, MTEB benchmark, dimensionalidade.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">3</span> <span>🔤 BM25: o sparse clássico que ainda manda</span> <span class="text-zinc-500 text-xs ml-2">— TF-IDF refinado</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Algoritmo probabilístico de relevância baseado em frequência de termo (TF) e raridade (IDF). Não usa ML.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Robusto, rápido, captura match exato (números, IDs, nomes próprios) que embeddings densas erram.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">TF-IDF, BM25, sparse vector, lexical match, rare term boost.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">4</span> <span>🤝 Híbrido: BM25 + denso, fusão por RRF</span> <span class="text-zinc-500 text-xs ml-2">— O melhor dos dois</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roda ambos em paralelo, funde rankings via Reciprocal Rank Fusion (RRF) ou peso linear (alpha).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Ganhos consistentes em benchmarks (BEIR). Cada método cobre falhas do outro: BM25 pega match exato, denso pega paráfrase.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RRF, alpha-fusion, hybrid search, ColBERT (alternativa late-interaction).</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">5</span> <span>🗂️ Vector stores: o que escolher</span> <span class="text-zinc-500 text-xs ml-2">— FAISS, pgvector, Qdrant, Pinecone</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Bancos de dados otimizados para nearest-neighbor search em vetores. Local (FAISS, pgvector) ou hosted (Qdrant Cloud, Pinecone).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, busca em 100k embeddings vira O(n) inviável. Vector stores fazem ANN (HNSW, IVF) em ms.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ANN (approximate nearest neighbor), HNSW, IVF, recall@k, índice em memória vs. disco.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center">6</span> <span>🏷️ Metadata e filtros: além do match semântico</span> <span class="text-zinc-500 text-xs ml-2">— Filtragem antes/depois do retrieval</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Anexar metadados a cada chunk (data, autor, categoria, idioma) e filtrar por eles antes ou depois da busca vetorial.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Pergunta 'eventos de 2024' não deve trazer chunks de 2019, mesmo que semanticamente similares. Filtros resolvem.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Metadata filtering, pre-filter, post-filter, namespace.</span></div> </div> </details> </div> </section> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Hash do corpus + versão da pipeline em metadata</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Híbrido (BM25 + denso) com RRF como default</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Filtros de metadata (data, idioma, fonte)</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Chunks com fronteira semântica (parágrafo)</span></li></ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Re-indexar e perder reproducibilidade</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Confiar só em embeddings densas</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Match puramente semântico em corpus heterogêneo</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Cortar no meio de sentença ou fórmula</span></li></ul> </div> </div> <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando Não usar</h3> <ul class="space-y-2"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Quando contexto longo basta</strong>: corpus pequeno (&lt;50k tokens) cabe direto na janela.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Quando a query exige raciocínio multi-hop</strong>: agente (T4) funciona melhor que RAG estático.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Quando o corpus muda a cada chamada</strong>: indexar não vale a pena; passe contexto direto.</span></li></ul> </div> <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3> <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code>from fec_sdk import check_compat
 check_compat("modulo-3-1")
 
 # Pseudo-código provider-neutral
@@ -477,61 +90,45 @@ for doc in corpus:
 
 # BM25 em paralelo
 bm25 = BM25(chunks)
-# Híbrido: query → top-50 BM25 ∪ top-50 denso → RRF → top-10</code></pre>
-      </div>
-
-
-    <!-- Exercício -->
-    
-      <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3>
-        <p class="text-zinc-300 text-sm">Indexe um corpus de 100 abstracts ArXiv (em <code>fixtures/arxiv-cs-100/</code>) com pipeline determinística. Eval de recall@10 deve atingir ≥0.7 no golden FEC-GS-RAG-v1. Em <code>exercicios/modulo-3-1/</code>.</p>
-      </div>
-
-
-    <!-- Bibliografia -->
-    
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3>
-        <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Robertson & Zaragoza (2009)</strong> — <a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" class="text-sky-400 hover:text-sky-300 underline">BM25 and Beyond</a></li><li class="text-sm"><strong>Reimers & Gurevych (2019)</strong> — <a href="https://arxiv.org/abs/1908.10084" class="text-sky-400 hover:text-sky-300 underline">Sentence-BERT</a></li><li class="text-sm"><strong>Cormack et al. (2009)</strong> — <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" class="text-sky-400 hover:text-sky-300 underline">Reciprocal Rank Fusion (RRF)</a></li><li class="text-sm"><strong>Thakur et al. (2021)</strong> — <a href="https://arxiv.org/abs/2104.08663" class="text-sky-400 hover:text-sky-300 underline">BEIR benchmark</a></li></ul>
-      </div>
-
-
-    <!-- Resumo Final + Navegaçêo -->
-    
-      <section class="mb-12">
-        <div class="bg-gradient-to-br from-purple-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-purple-500/30 p-8">
-          <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2>
-          <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Chunking</strong>: 500 tokens + overlap, fronteira semântica.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Embeddings densas</strong> capturam paráfrase; <strong>BM25</strong> pega match exato.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Híbrido com RRF</strong> bate ambos consistentemente.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Vector stores</strong> usam ANN (HNSW, IVF) para escalar.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Metadata + filtros</strong> sêo têo importantes quanto similaridade.</span></li></ul>
-          <div class="bg-zinc-900/50 rounded-lg p-4 mb-6">
-            <h3 class="font-semibold text-purple-400 mb-2">Próximo Módulo:</h3>
-            <p class="text-zinc-300 text-sm">Recuperaçêo e reranking</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a>
-            <a href="modulo-3-2" class="btn flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors justify-start">Próximo Módulo →</a>
-          </div>
-        </div>
-      </section>
-
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+# Híbrido: query → top-50 BM25 ∪ top-50 denso → RRF → top-10</code></pre> </div> <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3> <p class="text-zinc-300 text-sm">Indexe um corpus de 100 abstracts ArXiv (em <code>fixtures/arxiv-cs-100/</code>) com pipeline determinística. Eval de recall@10 deve atingir ≥0.7 no golden FEC-GS-RAG-v1. Em <code>exercicios/modulo-3-1/</code>.</p> </div> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3> <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Robertson & Zaragoza (2009)</strong> — <a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" class="text-sky-400 hover:text-sky-300 underline">BM25 and Beyond</a></li><li class="text-sm"><strong>Reimers & Gurevych (2019)</strong> — <a href="https://arxiv.org/abs/1908.10084" class="text-sky-400 hover:text-sky-300 underline">Sentence-BERT</a></li><li class="text-sm"><strong>Cormack et al. (2009)</strong> — <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" class="text-sky-400 hover:text-sky-300 underline">Reciprocal Rank Fusion (RRF)</a></li><li class="text-sm"><strong>Thakur et al. (2021)</strong> — <a href="https://arxiv.org/abs/2104.08663" class="text-sky-400 hover:text-sky-300 underline">BEIR benchmark</a></li></ul> </div> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2> <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Chunking</strong>: 500 tokens + overlap, fronteira semântica.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Embeddings densas</strong> capturam paráfrase; <strong>BM25</strong> pega match exato.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Híbrido com RRF</strong> bate ambos consistentemente.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Vector stores</strong> usam ANN (HNSW, IVF) para escalar.</span></li><li class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><span class="text-zinc-300"><strong>Metadata + filtros</strong> são tão importantes quanto similaridade.</span></li></ul> <div class="bg-zinc-900/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-purple-400 mb-2">Próximo Módulo:</h3> <p class="text-zinc-300 text-sm">Recuperação e reranking</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a> <a href="https://linnoff88-dev.github.io/arckhe-fec/curso/trilha3/" class="btn flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors justify-start">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02 </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

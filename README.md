@@ -63,7 +63,7 @@ flowchart LR
 4. **Abra a landing local:** `open index.html` (ou acesse a versão hospedada quando publicada).
 5. **Siga a trilha 1** em `curso/trilha1/index.html`.
 
-⚠️ **Canal canônico de download:** sempre o asset nomeado `fec-vX.Y.Z.zip` da [GitHub Release](https://github.com/linnoff88-dev/FEC/releases). Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub **não são auditados**.
+⚠️ **Canal canônico de download:** sempre o asset nomeado `fec-vX.Y.Z.zip` da [GitHub Release](https://github.com/linnoff88-dev/arckhe-fec//releases). Os "Source code (zip/tar.gz)" auto-gerados pelo GitHub **não são auditados**.
 
 ---
 
@@ -75,7 +75,7 @@ Em desenvolvimento ativo seguindo o [PLAN.md](./PLAN.md) (95 itens, endurecido p
 - 🟡 **Apenas scaffolding.** Conteúdo dos módulos será adicionado em ondas (T1 piloto → T2-T3 → T4-T6).
 - ✅ **Plano completo** com gates objetivos, harness de avaliação congelado, runbooks de incidente, e protocolo de release atômico.
 
-Acompanhe o progresso em [`docs/status.html`](./docs/status.html) (publicado em GitHub Pages após primeiro release).
+Acompanhe o progresso em [`docs/status.html`](https://linnoff88-dev.github.io/arckhe-fec/) (publicado em GitHub Pages após primeiro release).
 
 ---
 
@@ -146,7 +146,7 @@ Encontrou vulnerabilidade? Veja [SECURITY.md](./SECURITY.md) — não abra issue
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fec/cursos/87-fec-formacao-de-engenharia-de-contexto/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fec/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fec/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fec/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fec/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fec/)
 <!-- /arckhe-backlink:v1 -->

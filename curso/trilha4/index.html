@@ -1,511 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>T4 — Tools, Agentes e Multi-Agente · FEC</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T4">
-  <meta name="status" content="GA">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA">
-
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap bg-amber-500/20" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="../../index.html" class="md:hidden text-zinc-400">← Trilhas</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-amber-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">TRILHA 4</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🛠️ Tools, Agentes e Multi-Agente</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">Tool/function calling provider-neutral, agentes single (ReAct), padrões multi-agente e MCP.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">2</div>
-          <div class="text-xs text-zinc-400">Módulos GA</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">1</div>
-          <div class="text-xs text-zinc-400">Beta</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">~3h</div>
-          <div class="text-xs text-zinc-400">Duraçêo</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">18</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- O que esta trilha explora (resumo rico) -->
-    <section class="mb-12 bg-gradient-to-br from-amber-900/20 to-zinc-900 rounded-xl border border-amber-500/30 p-6 md:p-8">
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2">
-          <h3 class="text-xl font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo desta trilha</h3>
-          <p class="text-zinc-200 mb-6 leading-relaxed">Agentes que chamam ferramentas com sandbox e tracing — nêo brinquedos de demo.</p>
-          <h3 class="text-xl font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🔍</span> O que você vai explorar</h3>
-          <ul class="space-y-2">
-            <li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Tool/function calling provider-neutral via JSON Schema.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Description é o prompt do tool; escolha do modelo depende dela.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Sandbox jailed obrigatório (filesystem, rede, processo).</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">ReAct e planner/executor; controle de loop (max_iter, budget).</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Tracing por step (OpenTelemetry GenAI semconv).</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Multi-agente: orquestrador-trabalhador, debate, MCP.</span></li>
-          </ul>
-        </div>
-        <div>
-          <div class="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800">
-            <h4 class="text-amber-400 font-semibold mb-2 text-sm">👤 Para quem</h4>
-            <p class="text-zinc-300 text-sm">Quem vai colocar agente em produçêo. T6 vai exigir P5 baseado em T4.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <h2 class="text-2xl font-bold mb-6">📚 Módulos da trilha</h2>
-
-    
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-amber-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-amber-400 font-bold">4.1</span>
-              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">GA</span>
-            </div>
-            <span class="text-xs text-zinc-500">~65 min · Intermediário · Hands-on</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">🛠️ Tool/function calling provider-neutral</h3>
-          <p class="text-sm text-zinc-400">Como o modelo invoca funções estruturadas. JSON Schema como contrato, tratamento de erro, sandbox obrigatório.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>📋 JSON Schema: o contrato do tool</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Tipo, descriçêo, validaçêo</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada tool tem schema declarativo: nome, descriçêo, parâmetros tipados (string, number, enum, etc.) com required.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Schema bom = chamada confiável. Modelo usa descriçêo para escolher e schema para formatar argumentos.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">JSON Schema 2020-12, parameter validation, required fields, oneOf.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>✏️ Descriçêo do tool: o prompt do prompt</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Onde a magia acontece</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Texto livre que descreve quando usar o tool. É lido pelo LLM ao decidir ferramenta.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos escolhem tool com base na descriçêo. 'busca_web' vs 'busca_web_para_eventos_recentes_e_notícias' muda comportamento.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Tool description, disambiguation, when-to-use clauses.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🚦 Erro tipado: sucesso, retry, abort</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Como o tool comunica falha</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Resultado do tool inclui campo de status. Modelo lê e decide retry, fallback ou parar.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tipo de erro, modelo tenta de novo cegamente ou desiste. Estrutura permite recovery inteligente.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Result types, ToolError, retry-able vs fatal, exponential backoff.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>🔒 Sandbox obrigatório (PLAN item 62a)</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Filesystem, processo, rede</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Toda tool que toca FS/rede/processo roda dentro de FilesystemSandbox + NetworkPolicy do fec_sdk.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Prompt injection consegue fazer tool ler ~/.aws/credentials se nêo houver sandbox. PLAN item 62a é gate de GA.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Path traversal, deny-by-default, allowlist, jail.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🔄 Loop: tool → resultado → próximo passo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— ReAct simplificado</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelo decide chamar tool → executa → resultado vira mensagem do role 'tool' → modelo continua.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esse é o building block de agentes. Um loop simples já resolve muitas tarefas.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Tool result message, role=tool, tool_use_id, conversation continuation.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>🎚️ Tool choice: forçar ou deixar o modelo decidir</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— auto, any, specific</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Parâmetro que controla quando o modelo pode chamar tool: auto (decide), any (deve chamar algum), specific (deve chamar X).</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em alguns fluxos você QUER forçar uso de tool (ex.: extract). Em outros, deixar livre é melhor.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">tool_choice, parallel tool calls, required tool.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-4-1" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-4-1.html" class="btn px-4 py-2 text-sm bg-amber-600 text-white hover:bg-amber-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-amber-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-amber-400 font-bold">4.2</span>
-              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">GA</span>
-            </div>
-            <span class="text-xs text-zinc-500">~70 min · Avançado · Hands-on</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">🤖 Agentes single: ReAct e planner/executor</h3>
-          <p class="text-sm text-zinc-400">Agente é loop tool→pensa→tool. ReAct, planner/executor, controle de loop, e como debugar via tracing.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>🧭 ReAct: Reason + Act</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Yao et al. 2022</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Loop: modelo pensa em texto livre ('Pensamento: preciso buscar X') → decide tool ('Açêo: search(X)') → recebe resultado ('Observaçêo: ...') → repete.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrêo simples e eficaz. Pensamento explícito facilita debug e melhora qualidade em tarefas multi-passo.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ReAct (Yao 2022), Thought-Action-Observation, scratchpad, reasoning trace.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>📐 Planner / Executor: separar plano de execuçêo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Decomposiçêo prévia</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Primeiro passo: LLM gera plano em N passos. Segundo passo: executor segue passo por passo.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para tarefas estruturadas conhecidas (workflows), plano explícito é mais auditável que ReAct.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Plan-and-execute, BabyAGI, hierarchical planning.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>⛔ Controle de loop: max_iterations, max_tokens</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Limites duros</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agente tem budget explícito: máximo de iterações, máximo de tokens, timeout total.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, agente loopa em produçêo e queima orçamento. Limite duro é seguro.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, token budget, wall-clock timeout, infinite loop detection.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>🔍 Tracing por step: a chave para debug</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Cada decisêo fica registrada</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada step do agente vira entry estruturada (timestamp, tool, args, result, next). Salvo em traces/.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tracing, debugar agente em produçêo é impossível. P2 do curso exige.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Step trace, OpenTelemetry, structured logging, step replay.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🛡️ Recovery: tool error, JSON inválido, loop</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Padrões de robustez</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Estratégias para quando algo dá errado: retry com fix, abort com mensagem, fallback para LLM puro.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produçêo, ferramentas falham, JSON vem malformado, modelos respondem fora do schema. Sem recovery, agente quebra.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Retry policies, JSON repair, graceful degradation, partial success.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>💸 Orçamento de custo por agente</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Budget cap antes de loop</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de iniciar o agente, declarar 'esta tarefa custa no máximo X tokens / Y dólares'. Aborta se atingir.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cap nativo de provedor é última linha; cap explícito no agente é controle real.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Per-task budget, cost estimation, soft limit, hard limit.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-4-2" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-4-2.html" class="btn px-4 py-2 text-sm bg-amber-600 text-white hover:bg-amber-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-amber-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-amber-400 font-bold">4.3</span>
-              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">beta</span>
-            </div>
-            <span class="text-xs text-zinc-500">~70 min · Avançado · Avançado</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">👥 Multi-agente e MCP (beta)</h3>
-          <p class="text-sm text-zinc-400">Padrões multi-agente: orquestrador-trabalhador, debate, blackboard. MCP (Model Context Protocol). Quando NêO multiplicar.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>🎼 Orquestrador + trabalhadores especializados</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O padrêo mais comum</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Um agente coordenador delega sub-tarefas a agentes especializados (busca, código, análise). Cada um tem tools próprios.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Especializaçêo por contexto: cada trabalhador tem prompt e tools focados. Orquestrador foca em planejamento.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Orchestrator-worker, specialization, hand-off, delegation.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>💬 Debate: dois agentes argumentam</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Du et al. 2023</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Dois agentes resolvem a mesma tarefa, comparam respostas, debatem discordâncias até convergir.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em raciocínio adversarial, debate consistente bate single agent. Custo: 2-3× mais tokens.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Multi-agent debate, adversarial reasoning, consensus protocol.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🗂️ Blackboard: estado compartilhado</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Memória comum</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agentes leem e escrevem em um 'quadro' compartilhado. Comunicaçêo assíncrona via state, nêo messaging direto.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para workflows longos onde agentes trabalham em paralelo em sub-tarefas, blackboard é mais escalável que conversation.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Blackboard architecture, shared state, async coordination.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>🔌 MCP: Model Context Protocol</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Anthropic 2024</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Protocolo aberto para conectar LLMs a fontes de dados e tools externos. Inspirado em LSP do mundo de IDE.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padroniza integraçêo: um servidor MCP serve tools/resources que qualquer cliente pode consumir.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">MCP, tools, resources, prompts, transport (stdio, SSE).</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🤝 Handoff: passar contexto entre agentes</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Resumir + delegar</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quando agente A passa para B, sumariza o estado relevante. Nêo passar histórico inteiro = economia + atençêo.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Histórico cresce; contexto cresce; lost-in-the-middle entra em jogo. Handoff explícito mitiga.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Context compression, state handoff, summary message.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>🚫 Quando UM agente é melhor</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— A maioria dos casos</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Tarefas que cabem em um único contexto coerente, sem trabalho paralelizável real, sêo piores com multi-agente.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Multi-agente adiciona: handoff loss, custo extra, complexidade de tracing. Default ao single agent é honesto.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Default to simple, complexity budget, when-not-to.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-4-3" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-4-3.html" class="btn px-4 py-2 text-sm bg-amber-600 text-white hover:bg-amber-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-
-    <section class="mt-12 p-6 rounded-lg border border-zinc-700 bg-zinc-900/50">
-      <h3 class="text-lg font-bold mb-2">🔬 Bibliografia da trilha</h3>
-      <p class="text-sm text-zinc-400 mb-3">Referências datadas, congeladas na release. Lista completa em <code>bibliografia/T4.md</code>.</p>
-      <a href="../../bibliografia/T4.md" class="btn px-4 py-2 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition justify-start">
-        Bibliografia T4 →
-      </a>
-    </section>
-
-    <!-- Outras trilhas (mapa do curso) -->
-    <section class="mt-12">
-      <h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-        
-        <a href="../trilha1/index.html" class="block p-4 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition">
-          <div class="text-emerald-400 text-xs font-semibold mb-1">T1</div>
-          <div class="text-sm font-bold text-zinc-100">🧠 Fundamentos de Contexto</div>
-        </a>
-        <a href="../trilha2/index.html" class="block p-4 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition">
-          <div class="text-blue-400 text-xs font-semibold mb-1">T2</div>
-          <div class="text-sm font-bold text-zinc-100">✉️ Engenharia da Mensagem</div>
-        </a>
-        <a href="../trilha3/index.html" class="block p-4 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition">
-          <div class="text-purple-400 text-xs font-semibold mb-1">T3</div>
-          <div class="text-sm font-bold text-zinc-100">📚 RAG e Recuperaçêo</div>
-        </a>
-        <a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition">
-          <div class="text-teal-400 text-xs font-semibold mb-1">T5</div>
-          <div class="text-sm font-bold text-zinc-100">💾 Memória e Compressêo</div>
-        </a>
-        <a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition">
-          <div class="text-rose-400 text-xs font-semibold mb-1">T6</div>
-          <div class="text-sm font-bold text-zinc-100">📊 Avaliaçêo e Produçêo</div>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAIS DOS MÓDULOS (carregam módulo via iframe) -->
-  
-    <div id="modal-4-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-amber-400 font-bold">4.1</span>
-            <span class="font-semibold text-zinc-100">🛠️ Tool/function calling provider-neutral</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-4-1.html" class="flex-1 w-full bg-zinc-950" title="Tool/function calling provider-neutral"></iframe>
-      </div>
-    </div>
-    <div id="modal-4-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-amber-400 font-bold">4.2</span>
-            <span class="font-semibold text-zinc-100">🤖 Agentes single: ReAct e planner/executor</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-4-2.html" class="flex-1 w-full bg-zinc-950" title="Agentes single: ReAct e planner/executor"></iframe>
-      </div>
-    </div>
-    <div id="modal-4-3" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-amber-400 font-bold">4.3</span>
-            <span class="font-semibold text-zinc-100">👥 Multi-agente e MCP (beta)</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-4-3.html" class="flex-1 w-full bg-zinc-950" title="Multi-agente e MCP (beta)"></iframe>
-      </div>
-    </div>
-
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>T4 — Tools, Agentes e Multi-Agente · FEC</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T4"> <meta name="status" content="GA"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap bg-amber-500/20" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="../../index.html" class="md:hidden text-zinc-400">← Trilhas</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <header class="bg-gradient-to-br from-amber-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">TRILHA 4</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🛠️ Tools, Agentes e Multi-Agente</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">Tool/function calling provider-neutral, agentes single (ReAct), padrões multi-agente e MCP.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">2</div> <div class="text-xs text-zinc-400">Módulos GA</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">1</div> <div class="text-xs text-zinc-400">Beta</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">~3h</div> <div class="text-xs text-zinc-400">Duração</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">18</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 bg-gradient-to-br from-amber-900/20 to-zinc-900 rounded-xl border border-amber-500/30 p-6 md:p-8"> <div class="grid md:grid-cols-3 gap-6"> <div class="md:col-span-2"> <h3 class="text-xl font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo desta trilha</h3> <p class="text-zinc-200 mb-6 leading-relaxed">Agentes que chamam ferramentas com sandbox e tracing — não brinquedos de demo.</p> <h3 class="text-xl font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🔍</span> O que você vai explorar</h3> <ul class="space-y-2"> <li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Tool/function calling provider-neutral via JSON Schema.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Description é o prompt do tool; escolha do modelo depende dela.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Sandbox jailed obrigatório (filesystem, rede, processo).</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">ReAct e planner/executor; controle de loop (max_iter, budget).</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Tracing por step (OpenTelemetry GenAI semconv).</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Multi-agente: orquestrador-trabalhador, debate, MCP.</span></li> </ul> </div> <div> <div class="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800"> <h4 class="text-amber-400 font-semibold mb-2 text-sm">👤 Para quem</h4> <p class="text-zinc-300 text-sm">Quem vai colocar agente em produção. T6 vai exigir P5 baseado em T4.</p> </div> </div> </div> </section> <h2 class="text-2xl font-bold mb-6">📚 Módulos da trilha</h2> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-amber-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-amber-400 font-bold">4.1</span> <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">GA</span> </div> <span class="text-xs text-zinc-500">~65 min · Intermediário · Hands-on</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">🛠️ Tool/function calling provider-neutral</h3> <p class="text-sm text-zinc-400">Como o modelo invoca funções estruturadas. JSON Schema como contrato, tratamento de erro, sandbox obrigatório.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>📋 JSON Schema: o contrato do tool</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Tipo, descrição, validação</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada tool tem schema declarativo: nome, descrição, parâmetros tipados (string, number, enum, etc.) com required.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Schema bom = chamada confiável. Modelo usa descrição para escolher e schema para formatar argumentos.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">JSON Schema 2020-12, parameter validation, required fields, oneOf.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>✏️ Descrição do tool: o prompt do prompt</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Onde a magia acontece</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Texto livre que descreve quando usar o tool. É lido pelo LLM ao decidir ferramenta.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos escolhem tool com base na descrição. 'busca_web' vs 'busca_web_para_eventos_recentes_e_notícias' muda comportamento.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Tool description, disambiguation, when-to-use clauses.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🚦 Erro tipado: sucesso, retry, abort</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Como o tool comunica falha</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Resultado do tool inclui campo de status. Modelo lê e decide retry, fallback ou parar.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tipo de erro, modelo tenta de novo cegamente ou desiste. Estrutura permite recovery inteligente.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Result types, ToolError, retry-able vs fatal, exponential backoff.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>🔒 Sandbox obrigatório (PLAN item 62a)</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Filesystem, processo, rede</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Toda tool que toca FS/rede/processo roda dentro de FilesystemSandbox + NetworkPolicy do fec_sdk.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Prompt injection consegue fazer tool ler ~/.aws/credentials se não houver sandbox. PLAN item 62a é gate de GA.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Path traversal, deny-by-default, allowlist, jail.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🔄 Loop: tool → resultado → próximo passo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— ReAct simplificado</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelo decide chamar tool → executa → resultado vira mensagem do role 'tool' → modelo continua.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esse é o building block de agentes. Um loop simples já resolve muitas tarefas.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Tool result message, role=tool, tool_use_id, conversation continuation.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>🎚️ Tool choice: forçar ou deixar o modelo decidir</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— auto, any, specific</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Parâmetro que controla quando o modelo pode chamar tool: auto (decide), any (deve chamar algum), specific (deve chamar X).</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em alguns fluxos você QUER forçar uso de tool (ex.: extract). Em outros, deixar livre é melhor.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">tool_choice, parallel tool calls, required tool.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-4-1" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-4-1.html" class="btn px-4 py-2 text-sm bg-amber-600 text-white hover:bg-amber-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-amber-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-amber-400 font-bold">4.2</span> <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">GA</span> </div> <span class="text-xs text-zinc-500">~70 min · Avançado · Hands-on</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">🤖 Agentes single: ReAct e planner/executor</h3> <p class="text-sm text-zinc-400">Agente é loop tool→pensa→tool. ReAct, planner/executor, controle de loop, e como debugar via tracing.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>🧭 ReAct: Reason + Act</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Yao et al. 2022</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Loop: modelo pensa em texto livre ('Pensamento: preciso buscar X') → decide tool ('Ação: search(X)') → recebe resultado ('Observação: ...') → repete.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrão simples e eficaz. Pensamento explícito facilita debug e melhora qualidade em tarefas multi-passo.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ReAct (Yao 2022), Thought-Action-Observation, scratchpad, reasoning trace.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>📐 Planner / Executor: separar plano de execução</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Decomposição prévia</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Primeiro passo: LLM gera plano em N passos. Segundo passo: executor segue passo por passo.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para tarefas estruturadas conhecidas (workflows), plano explícito é mais auditável que ReAct.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Plan-and-execute, BabyAGI, hierarchical planning.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>⛔ Controle de loop: max_iterations, max_tokens</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Limites duros</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agente tem budget explícito: máximo de iterações, máximo de tokens, timeout total.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, agente loopa em produção e queima orçamento. Limite duro é seguro.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, token budget, wall-clock timeout, infinite loop detection.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>🔍 Tracing por step: a chave para debug</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Cada decisão fica registrada</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada step do agente vira entry estruturada (timestamp, tool, args, result, next). Salvo em traces/.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tracing, debugar agente em produção é impossível. P2 do curso exige.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Step trace, OpenTelemetry, structured logging, step replay.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🛡️ Recovery: tool error, JSON inválido, loop</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Padrões de robustez</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Estratégias para quando algo dá errado: retry com fix, abort com mensagem, fallback para LLM puro.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produção, ferramentas falham, JSON vem malformado, modelos respondem fora do schema. Sem recovery, agente quebra.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Retry policies, JSON repair, graceful degradation, partial success.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>💸 Orçamento de custo por agente</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Budget cap antes de loop</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de iniciar o agente, declarar 'esta tarefa custa no máximo X tokens / Y dólares'. Aborta se atingir.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cap nativo de provedor é última linha; cap explícito no agente é controle real.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Per-task budget, cost estimation, soft limit, hard limit.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-4-2" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-4-2.html" class="btn px-4 py-2 text-sm bg-amber-600 text-white hover:bg-amber-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-amber-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-amber-400 font-bold">4.3</span> <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">beta</span> </div> <span class="text-xs text-zinc-500">~70 min · Avançado · Avançado</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">👥 Multi-agente e MCP (beta)</h3> <p class="text-sm text-zinc-400">Padrões multi-agente: orquestrador-trabalhador, debate, blackboard. MCP (Model Context Protocol). Quando Não multiplicar.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>🎼 Orquestrador + trabalhadores especializados</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O padrão mais comum</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Um agente coordenador delega sub-tarefas a agentes especializados (busca, código, análise). Cada um tem tools próprios.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Especialização por contexto: cada trabalhador tem prompt e tools focados. Orquestrador foca em planejamento.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Orchestrator-worker, specialization, hand-off, delegation.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>💬 Debate: dois agentes argumentam</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Du et al. 2023</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Dois agentes resolvem a mesma tarefa, comparam respostas, debatem discordâncias até convergir.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em raciocínio adversarial, debate consistente bate single agent. Custo: 2-3× mais tokens.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Multi-agent debate, adversarial reasoning, consensus protocol.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🗂️ Blackboard: estado compartilhado</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Memória comum</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agentes leem e escrevem em um 'quadro' compartilhado. Comunicação assíncrona via state, não messaging direto.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para workflows longos onde agentes trabalham em paralelo em sub-tarefas, blackboard é mais escalável que conversation.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Blackboard architecture, shared state, async coordination.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>🔌 MCP: Model Context Protocol</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Anthropic 2024</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Protocolo aberto para conectar LLMs a fontes de dados e tools externos. Inspirado em LSP do mundo de IDE.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padroniza integração: um servidor MCP serve tools/resources que qualquer cliente pode consumir.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">MCP, tools, resources, prompts, transport (stdio, SSE).</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🤝 Handoff: passar contexto entre agentes</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Resumir + delegar</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quando agente A passa para B, sumariza o estado relevante. Não passar histórico inteiro = economia + atenção.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Histórico cresce; contexto cresce; lost-in-the-middle entra em jogo. Handoff explícito mitiga.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Context compression, state handoff, summary message.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>🚫 Quando UM agente é melhor</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— A maioria dos casos</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Tarefas que cabem em um único contexto coerente, sem trabalho paralelizável real, são piores com multi-agente.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Multi-agente adiciona: handoff loss, custo extra, complexidade de tracing. Default ao single agent é honesto.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Default to simple, complexity budget, when-not-to.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-4-3" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-4-3.html" class="btn px-4 py-2 text-sm bg-amber-600 text-white hover:bg-amber-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <section class="mt-12 p-6 rounded-lg border border-zinc-700 bg-zinc-900/50"> <h3 class="text-lg font-bold mb-2">🔬 Bibliografia da trilha</h3> <p class="text-sm text-zinc-400 mb-3">Referências datadas, congeladas na release. Lista completa em <code>bibliografia/T4.md</code>.</p> <a href="https://linnoff88-dev.github.io/arckhe-fec/" class="btn px-4 py-2 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition justify-start"> Bibliografia T4 → </a> </section> <section class="mt-12"> <h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3> <div class="grid grid-cols-2 md:grid-cols-3 gap-3"> <a href="../trilha1/index.html" class="block p-4 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition"> <div class="text-emerald-400 text-xs font-semibold mb-1">T1</div> <div class="text-sm font-bold text-zinc-100">🧠 Fundamentos de Contexto</div> </a> <a href="../trilha2/index.html" class="block p-4 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition"> <div class="text-blue-400 text-xs font-semibold mb-1">T2</div> <div class="text-sm font-bold text-zinc-100">✉️ Engenharia da Mensagem</div> </a> <a href="../trilha3/index.html" class="block p-4 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition"> <div class="text-purple-400 text-xs font-semibold mb-1">T3</div> <div class="text-sm font-bold text-zinc-100">📚 RAG e Recuperação</div> </a> <a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition"> <div class="text-teal-400 text-xs font-semibold mb-1">T5</div> <div class="text-sm font-bold text-zinc-100">💾 Memória e Compressão</div> </a> <a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition"> <div class="text-rose-400 text-xs font-semibold mb-1">T6</div> <div class="text-sm font-bold text-zinc-100">📊 Avaliação e Produção</div> </a> </div> </section> </main> <div id="modal-4-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-amber-400 font-bold">4.1</span> <span class="font-semibold text-zinc-100">🛠️ Tool/function calling provider-neutral</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-4-1.html" class="flex-1 w-full bg-zinc-950" title="Tool/function calling provider-neutral"></iframe> </div> </div> <div id="modal-4-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-amber-400 font-bold">4.2</span> <span class="font-semibold text-zinc-100">🤖 Agentes single: ReAct e planner/executor</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-4-2.html" class="flex-1 w-full bg-zinc-950" title="Agentes single: ReAct e planner/executor"></iframe> </div> </div> <div id="modal-4-3" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-amber-400 font-bold">4.3</span> <span class="font-semibold text-zinc-100">👥 Multi-agente e MCP (beta)</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-4-3.html" class="flex-1 w-full bg-zinc-950" title="Multi-agente e MCP (beta)"></iframe> </div> </div> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

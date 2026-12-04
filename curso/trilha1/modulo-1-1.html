@@ -1,163 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1.1 Janela de contexto, atençêo e "lost in the middle" · FEC T1</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T1">
-  <meta name="status" content="GA">
-  <meta name="modulo" content="modulo-1-1">
-  <meta name="palavras" content="3000">
-  <meta name="tempo-estimado-min" content="60">
-  <meta name="expected-sdk-version" content=">=1.0,<2.0">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA">
-
-  <!-- NAV GLOBAL — ARCKHÉ AI ao lado do logo separado por | (regra MASTER 1.4) -->
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap bg-emerald-500/20" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="index.html" class="md:hidden text-emerald-400">← T1</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center space-x-2 text-sm text-zinc-400">
-      <a href="../../index.html" class="hover:text-emerald-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-emerald-400">Trilha 1</a>
-      <span>/</span>
-      <span class="text-emerald-400">Módulo 1.1</span>
-    </div>
-  </nav>
-
-  <!-- HEADER COM GRADIENTE + STATS -->
-  <header class="bg-gradient-to-br from-emerald-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full">MÓDULO 1.1</span>
-        <span class="px-2 py-1 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded text-xs">GA</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">🪟 Janela de contexto, atençêo e "lost in the middle"</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">A anatomia operacional da janela: o que é atençêo, por que tokens no meio sêo esquecidos, e como isso muda decisões de engenharia.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-emerald-400">6</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-emerald-400">60</div>
-          <div class="text-xs text-zinc-400">Minutos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-emerald-400">Básico</div>
-          <div class="text-xs text-zinc-400">Nível</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-emerald-400">Teoria</div>
-          <div class="text-xs text-zinc-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO -->
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- Introduçêo -->
-    <section class="mb-12 prose prose-invert max-w-none">
-      <p class="text-lg text-zinc-200 leading-relaxed">Engenharia de contexto começa com uma realizaçêo operacional: o modelo NêO recebe uma 'conversa'; ele recebe uma sequência fixa de tokens — a <strong class='text-emerald-400'>janela de contexto</strong>. O system prompt, o histórico, o resultado de uma busca RAG, o turn atual e até as saídas anteriores, tudo é serializado nessa mesma sequência. Quem decide a ordem, a estrutura e o que entra é você.</p>
-    </section>
-
-    <!-- Conceito Principal + Dados/Dica -->
-    
-      <div class="bg-gradient-to-br from-emerald-900/30 to-zinc-900 rounded-xl border border-emerald-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center"><span class="mr-2">💡</span> Janela de contexto: a unidade fundamental de engenharia</h3>
-        <p class="text-zinc-300 mb-4">Pense no modelo como uma funçêo pura: recebe uma string (a janela serializada) e devolve uma string (a saída). Tudo o que muda no comportamento mora nessa string de entrada — system prompt, exemplos, contexto recuperado, ordem. Nêo há 'memória' fora dela.</p>
-        <ul class="space-y-2 text-zinc-300 text-sm"><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>•</span><span>Você decide o que entra e em que ordem.</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>•</span><span>Cada token de entrada custa, mesmo se o modelo 'ignora' por atençêo baixa.</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>•</span><span>Mudanças no início da janela invalidam cache; mudanças no fim, nêo.</span></li></ul>
-      </div>
-
-    
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Liu et al. (2023) — Lost in the Middle (ArXiv:2307.03172)</h3>
-        <ul class="space-y-2"><li class='text-sm text-zinc-300'><strong>30%</strong> — queda média de acurácia quando info crítica está no meio.</li><li class='text-sm text-zinc-300'><strong>U-shape</strong> — curva replicada em modelos de janela 4k até 32k+.</li><li class='text-sm text-zinc-300'><strong>Mitigaçêo validada:</strong> reranking + recuperar menos resolvem na prática.</li></ul>
-      </div>
-
-    
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-8">
-        <h3 class="text-lg font-bold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> Heurística rápida</h3>
-        <p class="text-zinc-300 text-sm">Antes de aumentar a janela, pergunte: o modelo precisa de TODO esse contexto, ou só de 3-5 trechos relevantes? Reranking + top-5 quase sempre bate 'jogar 50 docs'.</p>
-      </div>
-
-
-    <!-- 6 SEÇÕES RICAS -->
-    
-      <section id="topico-1" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span>
-          <div>
-            <h2 class="text-2xl font-bold">🪟 A janela é o ambiente físico do modelo</h2>
-            <p class="text-zinc-400 text-sm mt-1">Tokens, nêo conversas</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">A janela é uma string serializada que vive na memória do servidor do provedor durante a chamada. Quando você faz <code>client.messages.create(...)</code>, o SDK monta essa string em um formato específico do modelo (ChatML, Anthropic XML, etc.) e envia. O modelo processa tudo de uma vez no <em>prefill</em>, depois gera tokens um a um. Essa visêo muda decisões: ordenar para maximizar cache, recuperar menos para reduzir input, ou comprimir histórico antigo deixam de ser 'truques' e passam a ser engenharia.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">anatomia de uma janela serializada (Anthropic-like)</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">&lt;system&gt;
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>1.1 Janela de contexto, atenção e "lost in the middle" · FEC T1</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T1"> <meta name="status" content="GA"> <meta name="modulo" content="modulo-1-1"> <meta name="palavras" content="3000"> <meta name="tempo-estimado-min" content="60"> <meta name="expected-sdk-version" content=">=1.0,<2.0"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap bg-emerald-500/20" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="index.html" class="md:hidden text-emerald-400">← T1</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-6 py-4"> <div class="flex items-center space-x-2 text-sm text-zinc-400"> <a href="../../index.html" class="hover:text-emerald-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-emerald-400">Trilha 1</a> <span>/</span> <span class="text-emerald-400">Módulo 1.1</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <div class="flex items-center gap-3 mb-4"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full">MÓDULO 1.1</span> <span class="px-2 py-1 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded text-xs">GA</span> </div> <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">🪟 Janela de contexto, atenção e "lost in the middle"</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">A anatomia operacional da janela: o que é atenção, por que tokens no meio são esquecidos, e como isso muda decisões de engenharia.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-emerald-400">6</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-emerald-400">60</div> <div class="text-xs text-zinc-400">Minutos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-emerald-400">Básico</div> <div class="text-xs text-zinc-400">Nível</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-emerald-400">Teoria</div> <div class="text-xs text-zinc-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 prose prose-invert max-w-none"> <p class="text-lg text-zinc-200 leading-relaxed">Engenharia de contexto começa com uma realização operacional: o modelo Não recebe uma 'conversa'; ele recebe uma sequência fixa de tokens — a <strong class="text-emerald-400">janela de contexto</strong>. O system prompt, o histórico, o resultado de uma busca RAG, o turn atual e até as saídas anteriores, tudo é serializado nessa mesma sequência. Quem decide a ordem, a estrutura e o que entra é você.</p> </section> <div class="bg-gradient-to-br from-emerald-900/30 to-zinc-900 rounded-xl border border-emerald-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center"><span class="mr-2">💡</span> Janela de contexto: a unidade fundamental de engenharia</h3> <p class="text-zinc-300 mb-4">Pense no modelo como uma função pura: recebe uma string (a janela serializada) e devolve uma string (a saída). Tudo o que muda no comportamento mora nessa string de entrada — system prompt, exemplos, contexto recuperado, ordem. Não há 'memória' fora dela.</p> <ul class="space-y-2 text-zinc-300 text-sm"><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Você decide o que entra e em que ordem.</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Cada token de entrada custa, mesmo se o modelo 'ignora' por atenção baixa.</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span>Mudanças no início da janela invalidam cache; mudanças no fim, não.</span></li></ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Liu et al. (2023) — Lost in the Middle (ArXiv:2307.03172)</h3> <ul class="space-y-2"><li class="text-sm text-zinc-300"><strong>30%</strong> — queda média de acurácia quando info crítica está no meio.</li><li class="text-sm text-zinc-300"><strong>U-shape</strong> — curva replicada em modelos de janela 4k até 32k+.</li><li class="text-sm text-zinc-300"><strong>Mitigação validada:</strong> reranking + recuperar menos resolvem na prática.</li></ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-8"> <h3 class="text-lg font-bold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> Heurística rápida</h3> <p class="text-zinc-300 text-sm">Antes de aumentar a janela, pergunte: o modelo precisa de TODO esse contexto, ou só de 3-5 trechos relevantes? Reranking + top-5 quase sempre bate 'jogar 50 docs'.</p> </div> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">1</span> <div> <h2 class="text-2xl font-bold">🪟 A janela é o ambiente físico do modelo</h2> <p class="text-zinc-400 text-sm mt-1">Tokens, não conversas</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">A janela é uma string serializada que vive na memória do servidor do provedor durante a chamada. Quando você faz <code>client.messages.create(...)</code>, o SDK monta essa string em um formato específico do modelo (ChatML, Anthropic XML, etc.) e envia. O modelo processa tudo de uma vez no <em>prefill</em>, depois gera tokens um a um. Essa visão muda decisões: ordenar para maximizar cache, recuperar menos para reduzir input, ou comprimir histórico antigo deixam de ser 'truques' e passam a ser engenharia.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">anatomia de uma janela serializada (Anthropic-like)</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">&lt;system&gt;
   Você é um assistente conciso. Use formato JSON.
 &lt;/system&gt;
 &lt;few_shot&gt;
@@ -166,122 +38,7 @@
 &lt;context&gt;
   &lt;doc id=42&gt;...trecho recuperado por RAG...&lt;/doc&gt;
 &lt;/context&gt;
-&lt;user&gt;Qual a janela do modelo?&lt;/user&gt;</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Sequência fixa de tokens que o modelo lê em uma chamada. System prompt + histórico + contexto recuperado + user turn — tudo junto.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem essa visêo, você assume que o modelo tem 'memória da conversa'. Nêo tem — você reconstrói a cada chamada.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Janela nominal, janela efetiva, ordem de seções, custo do input total.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-2" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span>
-          <div>
-            <h2 class="text-2xl font-bold">🎯 Atençêo causal e KV cache</h2>
-            <p class="text-zinc-400 text-sm mt-1">O mecanismo que pesa tokens</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Atençêo causal significa que cada token, ao ser processado, só pode 'olhar' para tokens anteriores — nêo para o futuro. Isso permite paralelizaçêo do prefill (todos os tokens de input sêo processados juntos) e geraçêo autoregressiva no decode. O <strong>KV cache</strong> guarda os estados <em>key</em> e <em>value</em> de cada camada para cada token já processado; se o prefixo nêo muda entre chamadas, o provedor reutiliza esses estados. Daí o ganho de prompt caching: ~10% do preço para tokens cacheados.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5">
-          <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-3">o que invalida o KV cache</p>
-          <ul class="space-y-2"><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Mudar 1 caractere no system prompt → invalida TUDO daquele ponto em diante.</span></li><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Reordenar few-shots → invalida do primeiro deslocamento em diante.</span></li><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Adicionar uma mensagem do usuário no fim → NêO invalida cache (apenas adiciona).</span></li><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Trocar o modelo (mesmo da mesma família) → invalida tudo.</span></li></ul>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada token só 'olha' tokens anteriores. Estados intermediários (KV cache) podem ser reutilizados — base do prompt caching.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Entender KV cache explica por que prefixos estáveis no início têm custo amortizado e por que mexer no system prompt invalida cache da sessêo.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Self-attention, causal mask, KV cache, attention heads, prefix prefill.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-3" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span>
-          <div>
-            <h2 class="text-2xl font-bold">📍 Posiçêo: rotary embeddings e o efeito recência</h2>
-            <p class="text-zinc-400 text-sm mt-1">Por que tokens recentes têm vantagem</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Posiçêo nêo é só 'tokens 1, 2, 3...'. Modelos modernos usam <strong>RoPE</strong> (Rotary Position Embedding, Su et al. 2021), que codifica posiçêo via rotaçêo de pares de dimensões em cada cabeça de atençêo. Resultado prático: o modelo dá <em>peso estrutural</em> diferente para tokens em posições diferentes — o início (prefix bias) e o fim (recency bias) recebem mais 'sinal' que o meio. Esse é o mecanismo concreto por trás do 'lost in the middle'.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto">
-          <table class="w-full">
-            <caption class="px-4 py-2 text-xs text-zinc-500 text-left">atençêo típica por regiêo da janela (10k tokens)</caption>
-            <thead class="bg-zinc-900"><tr><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Regiêo</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Posiçêo</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Peso relativo de atençêo</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Comportamento</th></tr></thead>
-            <tbody><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Início</td><td class='py-2 px-3 text-sm text-zinc-300'>0–1k</td><td class='py-2 px-3 text-sm text-zinc-300'>alto (~1.0)</td><td class='py-2 px-3 text-sm text-zinc-300'>prefix bias — fixa contexto</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Meio inferior</td><td class='py-2 px-3 text-sm text-zinc-300'>1k–4k</td><td class='py-2 px-3 text-sm text-zinc-300'>moderado (~0.7)</td><td class='py-2 px-3 text-sm text-zinc-300'>atençêo decai gradualmente</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Meio (zona crítica)</td><td class='py-2 px-3 text-sm text-zinc-300'>4k–7k</td><td class='py-2 px-3 text-sm text-zinc-300'>baixo (~0.5)</td><td class='py-2 px-3 text-sm text-zinc-300'>lost in the middle</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Meio superior</td><td class='py-2 px-3 text-sm text-zinc-300'>7k–9k</td><td class='py-2 px-3 text-sm text-zinc-300'>moderado (~0.7)</td><td class='py-2 px-3 text-sm text-zinc-300'>começa a recuperar</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Fim</td><td class='py-2 px-3 text-sm text-zinc-300'>9k–10k</td><td class='py-2 px-3 text-sm text-zinc-300'>alto (~1.0)</td><td class='py-2 px-3 text-sm text-zinc-300'>recency bias — atençêo máxima</td></tr></tbody>
-          </table>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelos modernos codificam posiçêo via Rotary Position Embeddings (RoPE). Tokens recentes têm vantagem estrutural; tokens iniciais têm vantagem de fixaçêo.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esse é o mecanismo concreto por trás do 'lost in the middle'. Tokens no meio simplesmente nêo têm vantagem estrutural nenhuma.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RoPE (Su et al. 2021), prefix bias, recency bias, position interpolation.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-4" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span>
-          <div>
-            <h2 class="text-2xl font-bold">📜 Lost in the middle (Liu et al. 2023)</h2>
-            <p class="text-zinc-400 text-sm mt-1">A curva U de atençêo</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Liu et al. (2023) construíram experimento controlado: pegaram um documento com a resposta correta e o inseriram em posições variáveis dentro de janelas de 10-32k tokens preenchidas com documentos distratores. Mediram a acurácia do modelo em encontrar a resposta. O resultado é uma <strong>curva em U</strong> consistente — acurácia ~75% quando a info está no topo, cai para ~50% no meio, sobe de novo para ~70% no fim. O efeito persiste em GPT-3.5, GPT-4, Claude 2, Llama-2. <strong>Nêo é bug de modelo único</strong>; é arquitetural.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5">
-          <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-3">mitigações validadas (com evidência)</p>
-          <ul class="space-y-2"><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Reranking:</strong> top-50 retrieval → cross-encoder rerank → top-5 (Anthropic 2024 reporta -49% failure rate).</span></li><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Recuperar menos:</strong> 5 docs bem rankeados &gt; 50 docs concatenados.</span></li><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Ancoragem:</strong> repetir a pergunta antes E depois do bloco de contexto.</span></li><li class='flex items-start gap-2'><span class='text-emerald-400 mt-1'>▸</span><span class='text-sm text-zinc-300'><strong>Auditoria de eval:</strong> ' needle in haystack' test antes de aceitar a janela atual.</span></li></ul>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Em testes controlados, acurácia de QA cai até 30% quando a informaçêo crítica está no meio da janela. Permanece alta no início e fim.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">RAG ingênuo coloca 50 documentos esperando que o modelo dê peso uniforme. Nêo dá. Precisa rerankear ou recuperar menos.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Curva U, U-shape attention, mitigaçêo por reranking, ancoragem.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-5" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span>
-          <div>
-            <h2 class="text-2xl font-bold">🧭 Ordem das seções: estável → variável → instruçêo</h2>
-            <p class="text-zinc-400 text-sm mt-1">O padrêo que casa atençêo e cache</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">A ordem certa nêo é estética — é alinhada a três forças: prompt cache (estável fica no início), atençêo (instruçêo fica no fim), e ancoragem (pergunta repetida antes/depois do contexto recuperado). O padrêo mais robusto é: <code>system → few-shot → âncora-pergunta → contexto recuperado → âncora-pergunta → user-turn</code>. Isso maximiza cache hit rate (~70-95% típico em chats), reduz lost-in-middle e dá ao modelo um sinal claro de 'a pergunta de fato é esta'.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">padrêo FEC de ordem de seções (Python)</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">msgs = [
+&lt;user&gt;Qual a janela do modelo?&lt;/user&gt;</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Sequência fixa de tokens que o modelo lê em uma chamada. System prompt + histórico + contexto recuperado + user turn — tudo junto.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem essa visão, você assume que o modelo tem 'memória da conversa'. Não tem — você reconstrói a cada chamada.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Janela nominal, janela efetiva, ordem de seções, custo do input total.</span></div> </div> </details> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">2</span> <div> <h2 class="text-2xl font-bold">🎯 Atenção causal e KV cache</h2> <p class="text-zinc-400 text-sm mt-1">O mecanismo que pesa tokens</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Atenção causal significa que cada token, ao ser processado, só pode 'olhar' para tokens anteriores — não para o futuro. Isso permite paralelização do prefill (todos os tokens de input são processados juntos) e geração autoregressiva no decode. O <strong>KV cache</strong> guarda os estados <em>key</em> e <em>value</em> de cada camada para cada token já processado; se o prefixo não muda entre chamadas, o provedor reutiliza esses estados. Daí o ganho de prompt caching: ~10% do preço para tokens cacheados.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5"> <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-3">o que invalida o KV cache</p> <ul class="space-y-2"><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300">Mudar 1 caractere no system prompt → invalida TUDO daquele ponto em diante.</span></li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300">Reordenar few-shots → invalida do primeiro deslocamento em diante.</span></li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300">Adicionar uma mensagem do usuário no fim → Não invalida cache (apenas adiciona).</span></li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300">Trocar o modelo (mesmo da mesma família) → invalida tudo.</span></li></ul> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada token só 'olha' tokens anteriores. Estados intermediários (KV cache) podem ser reutilizados — base do prompt caching.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Entender KV cache explica por que prefixos estáveis no início têm custo amortizado e por que mexer no system prompt invalida cache da sessão.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Self-attention, causal mask, KV cache, attention heads, prefix prefill.</span></div> </div> </details> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">3</span> <div> <h2 class="text-2xl font-bold">📍 Posição: rotary embeddings e o efeito recência</h2> <p class="text-zinc-400 text-sm mt-1">Por que tokens recentes têm vantagem</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Posição não é só 'tokens 1, 2, 3...'. Modelos modernos usam <strong>RoPE</strong> (Rotary Position Embedding, Su et al. 2021), que codifica posição via rotação de pares de dimensões em cada cabeça de atenção. Resultado prático: o modelo dá <em>peso estrutural</em> diferente para tokens em posições diferentes — o início (prefix bias) e o fim (recency bias) recebem mais 'sinal' que o meio. Esse é o mecanismo concreto por trás do 'lost in the middle'.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto"> <table class="w-full"> <caption class="px-4 py-2 text-xs text-zinc-500 text-left">atenção típica por região da janela (10k tokens)</caption> <thead class="bg-zinc-900"><tr><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Região</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Posição</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Peso relativo de atenção</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Comportamento</th></tr></thead> <tbody><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Início</td><td class="py-2 px-3 text-sm text-zinc-300">0–1k</td><td class="py-2 px-3 text-sm text-zinc-300">alto (~1.0)</td><td class="py-2 px-3 text-sm text-zinc-300">prefix bias — fixa contexto</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Meio inferior</td><td class="py-2 px-3 text-sm text-zinc-300">1k–4k</td><td class="py-2 px-3 text-sm text-zinc-300">moderado (~0.7)</td><td class="py-2 px-3 text-sm text-zinc-300">atenção decai gradualmente</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Meio (zona crítica)</td><td class="py-2 px-3 text-sm text-zinc-300">4k–7k</td><td class="py-2 px-3 text-sm text-zinc-300">baixo (~0.5)</td><td class="py-2 px-3 text-sm text-zinc-300">lost in the middle</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Meio superior</td><td class="py-2 px-3 text-sm text-zinc-300">7k–9k</td><td class="py-2 px-3 text-sm text-zinc-300">moderado (~0.7)</td><td class="py-2 px-3 text-sm text-zinc-300">começa a recuperar</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Fim</td><td class="py-2 px-3 text-sm text-zinc-300">9k–10k</td><td class="py-2 px-3 text-sm text-zinc-300">alto (~1.0)</td><td class="py-2 px-3 text-sm text-zinc-300">recency bias — atenção máxima</td></tr></tbody> </table> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelos modernos codificam posição via Rotary Position Embeddings (RoPE). Tokens recentes têm vantagem estrutural; tokens iniciais têm vantagem de fixação.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esse é o mecanismo concreto por trás do 'lost in the middle'. Tokens no meio simplesmente não têm vantagem estrutural nenhuma.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RoPE (Su et al. 2021), prefix bias, recency bias, position interpolation.</span></div> </div> </details> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">4</span> <div> <h2 class="text-2xl font-bold">📜 Lost in the middle (Liu et al. 2023)</h2> <p class="text-zinc-400 text-sm mt-1">A curva U de atenção</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Liu et al. (2023) construíram experimento controlado: pegaram um documento com a resposta correta e o inseriram em posições variáveis dentro de janelas de 10-32k tokens preenchidas com documentos distratores. Mediram a acurácia do modelo em encontrar a resposta. O resultado é uma <strong>curva em U</strong> consistente — acurácia ~75% quando a info está no topo, cai para ~50% no meio, sobe de novo para ~70% no fim. O efeito persiste em GPT-3.5, GPT-4, Claude 2, Llama-2. <strong>Não é bug de modelo único</strong>; é arquitetural.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5"> <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-3">mitigações validadas (com evidência)</p> <ul class="space-y-2"><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Reranking:</strong> top-50 retrieval → cross-encoder rerank → top-5 (Anthropic 2024 reporta -49% failure rate).</span></li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Recuperar menos:</strong> 5 docs bem rankeados &gt; 50 docs concatenados.</span></li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Ancoragem:</strong> repetir a pergunta antes E depois do bloco de contexto.</span></li><li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">▸</span><span class="text-sm text-zinc-300"><strong>Auditoria de eval:</strong> ' needle in haystack' test antes de aceitar a janela atual.</span></li></ul> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Em testes controlados, acurácia de QA cai até 30% quando a informação crítica está no meio da janela. Permanece alta no início e fim.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">RAG ingênuo coloca 50 documentos esperando que o modelo dê peso uniforme. Não dá. Precisa rerankear ou recuperar menos.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Curva U, U-shape attention, mitigação por reranking, ancoragem.</span></div> </div> </details> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">5</span> <div> <h2 class="text-2xl font-bold">🧭 Ordem das seções: estável → variável → instrução</h2> <p class="text-zinc-400 text-sm mt-1">O padrão que casa atenção e cache</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">A ordem certa não é estética — é alinhada a três forças: prompt cache (estável fica no início), atenção (instrução fica no fim), e ancoragem (pergunta repetida antes/depois do contexto recuperado). O padrão mais robusto é: <code>system → few-shot → âncora-pergunta → contexto recuperado → âncora-pergunta → user-turn</code>. Isso maximiza cache hit rate (~70-95% típico em chats), reduz lost-in-middle e dá ao modelo um sinal claro de 'a pergunta de fato é esta'.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">padrão FEC de ordem de seções (Python)</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">msgs = [
     Message(role=SYSTEM, content=system_prompt),       # estável (cacheável)
     Message(role=USER, content=few_shot_canonico),     # estável (cacheável)
     Message(role=USER, content=(
@@ -289,164 +46,12 @@
         f'&lt;contexto&gt;\n{contexto_recuperado}\n&lt;/contexto&gt;\n\n'
         f'Pergunta (repete): {pergunta}'                # âncora 2
     )),
-]</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt e few-shot fixos primeiro (estáveis, cacheáveis), contexto recuperado depois (variável), instruçêo do usuário no fim (atençêo máxima).</span></div>
-              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esta ordem maximiza cache hit rate (Anthropic 2024) e coloca a instruçêo do usuário na posiçêo mais 'atendida' pelo modelo.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Prefix stability, cache breakpoints, instruction-at-the-end pattern, ancoragem.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-6" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span>
-          <div>
-            <h2 class="text-2xl font-bold">📏 Janela nominal vs. efetiva</h2>
-            <p class="text-zinc-400 text-sm mt-1">200k de marketing ≠ 200k de qualidade</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4"><strong>Janela nominal</strong> é o que o marketing fala (200k tokens, 1M tokens). <strong>Janela efetiva</strong> é onde a qualidade nêo degrada. O benchmark <strong>RULER</strong> (Hsieh et al. 2024) mede isso: muitos modelos com 128k nominal degradam significativamente acima de 32-64k em tarefas que exigem múltipla recuperaçêo. Antes de assumir que cabe E funciona, faça um needle-in-a-haystack próprio com seus dados.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto">
-          <table class="w-full">
-            <caption class="px-4 py-2 text-xs text-zinc-500 text-left">exemplo de gap nominal × efetiva (valores ilustrativos do RULER)</caption>
-            <thead class="bg-zinc-900"><tr><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Modelo</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Nominal</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Efetiva (RULER)</th><th class='py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400'>Gap</th></tr></thead>
-            <tbody><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>GPT-4 Turbo</td><td class='py-2 px-3 text-sm text-zinc-300'>128k</td><td class='py-2 px-3 text-sm text-zinc-300'>~64k</td><td class='py-2 px-3 text-sm text-zinc-300'>50%</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Claude 3 Opus</td><td class='py-2 px-3 text-sm text-zinc-300'>200k</td><td class='py-2 px-3 text-sm text-zinc-300'>~128k</td><td class='py-2 px-3 text-sm text-zinc-300'>64%</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Llama-3-8B-Instruct</td><td class='py-2 px-3 text-sm text-zinc-300'>8k (nativo)</td><td class='py-2 px-3 text-sm text-zinc-300'>~4k</td><td class='py-2 px-3 text-sm text-zinc-300'>50%</td></tr><tr class='border-b border-zinc-800'><td class='py-2 px-3 text-sm text-zinc-300'>Qwen2.5-7B-Instruct</td><td class='py-2 px-3 text-sm text-zinc-300'>32k</td><td class='py-2 px-3 text-sm text-zinc-300'>~16k</td><td class='py-2 px-3 text-sm text-zinc-300'>50%</td></tr></tbody>
-          </table>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Janela nominal é o que o modelo aceita sem erro de API. Janela efetiva é onde a qualidade se mantém. Frequentemente bem menor (RULER, Hsieh et al. 2024).</span></div>
-              <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Decidir 'cabe' e 'funciona bem' sêo duas perguntas diferentes. A segunda exige eval no harness.</span></div>
-              <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Effective context length, needle-in-a-haystack, RULER benchmark.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-
-    <!-- Sub-tópicos expansíveis (resumo navegável) -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2>
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6">
-        
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">1</span>
-            <span>🪟 A janela é o ambiente físico do modelo</span>
-            <span class="text-zinc-500 text-xs ml-2">— Tokens, nêo conversas</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Sequência fixa de tokens que o modelo lê em uma chamada. System prompt + histórico + contexto recuperado + user turn — tudo junto.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem essa visêo, você assume que o modelo tem 'memória da conversa'. Nêo tem — você reconstrói a cada chamada.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Janela nominal, janela efetiva, ordem de seções, custo do input total.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">2</span>
-            <span>🎯 Atençêo causal e KV cache</span>
-            <span class="text-zinc-500 text-xs ml-2">— O mecanismo que pesa tokens</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada token só 'olha' tokens anteriores. Estados intermediários (KV cache) podem ser reutilizados — base do prompt caching.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Entender KV cache explica por que prefixos estáveis no início têm custo amortizado e por que mexer no system prompt invalida cache da sessêo.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Self-attention, causal mask, KV cache, attention heads, prefix prefill.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">3</span>
-            <span>📍 Posiçêo: rotary embeddings e o efeito recência</span>
-            <span class="text-zinc-500 text-xs ml-2">— Por que tokens recentes têm vantagem</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelos modernos codificam posiçêo via Rotary Position Embeddings (RoPE). Tokens recentes têm vantagem estrutural; tokens iniciais têm vantagem de fixaçêo.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esse é o mecanismo concreto por trás do 'lost in the middle'. Tokens no meio simplesmente nêo têm vantagem estrutural nenhuma.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RoPE (Su et al. 2021), prefix bias, recency bias, position interpolation.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">4</span>
-            <span>📜 Lost in the middle (Liu et al. 2023)</span>
-            <span class="text-zinc-500 text-xs ml-2">— A curva U de atençêo</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Em testes controlados, acurácia de QA cai até 30% quando a informaçêo crítica está no meio da janela. Permanece alta no início e fim.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">RAG ingênuo coloca 50 documentos esperando que o modelo dê peso uniforme. Nêo dá. Precisa rerankear ou recuperar menos.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Curva U, U-shape attention, mitigaçêo por reranking, ancoragem.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">5</span>
-            <span>🧭 Ordem das seções: estável → variável → instruçêo</span>
-            <span class="text-zinc-500 text-xs ml-2">— O padrêo que casa atençêo e cache</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt e few-shot fixos primeiro (estáveis, cacheáveis), contexto recuperado depois (variável), instruçêo do usuário no fim (atençêo máxima).</span></div>
-            <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esta ordem maximiza cache hit rate (Anthropic 2024) e coloca a instruçêo do usuário na posiçêo mais 'atendida' pelo modelo.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Prefix stability, cache breakpoints, instruction-at-the-end pattern, ancoragem.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">6</span>
-            <span>📏 Janela nominal vs. efetiva</span>
-            <span class="text-zinc-500 text-xs ml-2">— 200k de marketing ≠ 200k de qualidade</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Janela nominal é o que o modelo aceita sem erro de API. Janela efetiva é onde a qualidade se mantém. Frequentemente bem menor (RULER, Hsieh et al. 2024).</span></div>
-            <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Decidir 'cabe' e 'funciona bem' sêo duas perguntas diferentes. A segunda exige eval no harness.</span></div>
-            <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Effective context length, needle-in-a-haystack, RULER benchmark.</span></div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Fazer vs Evitar -->
-    
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Manter system prompt e few-shot estáveis no início (cacheáveis)</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Rerankear documentos antes de incluir no contexto</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Repetir a pergunta antes E depois do contexto (ancoragem)</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Medir janela efetiva no harness (eval)</span></li></ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Mexer no system prompt a cada turn (invalida cache)</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Concatenar 50 docs sem ordem e esperar que o modelo encontre</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Colocar a pergunta só no início, longe do fim atendido</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Confiar que '200k = 200k' funciona igual</span></li></ul>
-        </div>
-      </div>
-
-
-    <!-- Quando NêO usar -->
-    
-      <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando NêO usar</h3>
-        <ul class="space-y-2"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Tarefas pontuais e estruturadas</strong> (classificaçêo binária, extraçêo de campo único): system prompt curto + user turn é suficiente.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Quando RAG resolve</strong>: 3-5 documentos relevantes batem 50 documentos despejados.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Quando latência importa</strong>: 100k tokens adicionam centenas de ms de prefill mesmo com cache.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Modelos OSS pequenos</strong>: janela efetiva raramente passa 8-16k mesmo se anunciada como 32k+.</span></li></ul>
-      </div>
-
-
-    <!-- Exemplo de código -->
-    
-      <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3>
-        <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code>from fec_sdk import Message, MessageRole, check_compat
+]</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt e few-shot fixos primeiro (estáveis, cacheáveis), contexto recuperado depois (variável), instrução do usuário no fim (atenção máxima).</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esta ordem maximiza cache hit rate (Anthropic 2024) e coloca a instrução do usuário na posição mais 'atendida' pelo modelo.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Prefix stability, cache breakpoints, instruction-at-the-end pattern, ancoragem.</span></div> </div> </details> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl flex-shrink-0">6</span> <div> <h2 class="text-2xl font-bold">📏 Janela nominal vs. efetiva</h2> <p class="text-zinc-400 text-sm mt-1">200k de marketing ≠ 200k de qualidade</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4"><strong>Janela nominal</strong> é o que o marketing fala (200k tokens, 1M tokens). <strong>Janela efetiva</strong> é onde a qualidade não degrada. O benchmark <strong>RULER</strong> (Hsieh et al. 2024) mede isso: muitos modelos com 128k nominal degradam significativamente acima de 32-64k em tarefas que exigem múltipla recuperação. Antes de assumir que cabe E funciona, faça um needle-in-a-haystack próprio com seus dados.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-x-auto"> <table class="w-full"> <caption class="px-4 py-2 text-xs text-zinc-500 text-left">exemplo de gap nominal × efetiva (valores ilustrativos do RULER)</caption> <thead class="bg-zinc-900"><tr><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Modelo</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Nominal</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Efetiva (RULER)</th><th class="py-2 px-3 text-left text-xs uppercase tracking-wider text-emerald-400">Gap</th></tr></thead> <tbody><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">GPT-4 Turbo</td><td class="py-2 px-3 text-sm text-zinc-300">128k</td><td class="py-2 px-3 text-sm text-zinc-300">~64k</td><td class="py-2 px-3 text-sm text-zinc-300">50%</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Claude 3 Opus</td><td class="py-2 px-3 text-sm text-zinc-300">200k</td><td class="py-2 px-3 text-sm text-zinc-300">~128k</td><td class="py-2 px-3 text-sm text-zinc-300">64%</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Llama-3-8B-Instruct</td><td class="py-2 px-3 text-sm text-zinc-300">8k (nativo)</td><td class="py-2 px-3 text-sm text-zinc-300">~4k</td><td class="py-2 px-3 text-sm text-zinc-300">50%</td></tr><tr class="border-b border-zinc-800"><td class="py-2 px-3 text-sm text-zinc-300">Qwen2.5-7B-Instruct</td><td class="py-2 px-3 text-sm text-zinc-300">32k</td><td class="py-2 px-3 text-sm text-zinc-300">~16k</td><td class="py-2 px-3 text-sm text-zinc-300">50%</td></tr></tbody> </table> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-emerald-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Janela nominal é o que o modelo aceita sem erro de API. Janela efetiva é onde a qualidade se mantém. Frequentemente bem menor (RULER, Hsieh et al. 2024).</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Decidir 'cabe' e 'funciona bem' são duas perguntas diferentes. A segunda exige eval no harness.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Effective context length, needle-in-a-haystack, RULER benchmark.</span></div> </div> </details> </div> </section> <section class="mb-12"> <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6"> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">1</span> <span>🪟 A janela é o ambiente físico do modelo</span> <span class="text-zinc-500 text-xs ml-2">— Tokens, não conversas</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Sequência fixa de tokens que o modelo lê em uma chamada. System prompt + histórico + contexto recuperado + user turn — tudo junto.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem essa visão, você assume que o modelo tem 'memória da conversa'. Não tem — você reconstrói a cada chamada.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Janela nominal, janela efetiva, ordem de seções, custo do input total.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">2</span> <span>🎯 Atenção causal e KV cache</span> <span class="text-zinc-500 text-xs ml-2">— O mecanismo que pesa tokens</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada token só 'olha' tokens anteriores. Estados intermediários (KV cache) podem ser reutilizados — base do prompt caching.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Entender KV cache explica por que prefixos estáveis no início têm custo amortizado e por que mexer no system prompt invalida cache da sessão.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Self-attention, causal mask, KV cache, attention heads, prefix prefill.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">3</span> <span>📍 Posição: rotary embeddings e o efeito recência</span> <span class="text-zinc-500 text-xs ml-2">— Por que tokens recentes têm vantagem</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelos modernos codificam posição via Rotary Position Embeddings (RoPE). Tokens recentes têm vantagem estrutural; tokens iniciais têm vantagem de fixação.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esse é o mecanismo concreto por trás do 'lost in the middle'. Tokens no meio simplesmente não têm vantagem estrutural nenhuma.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RoPE (Su et al. 2021), prefix bias, recency bias, position interpolation.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">4</span> <span>📜 Lost in the middle (Liu et al. 2023)</span> <span class="text-zinc-500 text-xs ml-2">— A curva U de atenção</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Em testes controlados, acurácia de QA cai até 30% quando a informação crítica está no meio da janela. Permanece alta no início e fim.</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">RAG ingênuo coloca 50 documentos esperando que o modelo dê peso uniforme. Não dá. Precisa rerankear ou recuperar menos.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Curva U, U-shape attention, mitigação por reranking, ancoragem.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">5</span> <span>🧭 Ordem das seções: estável → variável → instrução</span> <span class="text-zinc-500 text-xs ml-2">— O padrão que casa atenção e cache</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt e few-shot fixos primeiro (estáveis, cacheáveis), contexto recuperado depois (variável), instrução do usuário no fim (atenção máxima).</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Esta ordem maximiza cache hit rate (Anthropic 2024) e coloca a instrução do usuário na posição mais 'atendida' pelo modelo.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Prefix stability, cache breakpoints, instruction-at-the-end pattern, ancoragem.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center justify-center">6</span> <span>📏 Janela nominal vs. efetiva</span> <span class="text-zinc-500 text-xs ml-2">— 200k de marketing ≠ 200k de qualidade</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-emerald-400 font-semibold">O que é:</span> <span class="text-zinc-300">Janela nominal é o que o modelo aceita sem erro de API. Janela efetiva é onde a qualidade se mantém. Frequentemente bem menor (RULER, Hsieh et al. 2024).</span></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Decidir 'cabe' e 'funciona bem' são duas perguntas diferentes. A segunda exige eval no harness.</span></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Effective context length, needle-in-a-haystack, RULER benchmark.</span></div> </div> </details> </div> </section> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Manter system prompt e few-shot estáveis no início (cacheáveis)</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Rerankear documentos antes de incluir no contexto</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Repetir a pergunta antes E depois do contexto (ancoragem)</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Medir janela efetiva no harness (eval)</span></li></ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Mexer no system prompt a cada turn (invalida cache)</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Concatenar 50 docs sem ordem e esperar que o modelo encontre</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Colocar a pergunta só no início, longe do fim atendido</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Confiar que '200k = 200k' funciona igual</span></li></ul> </div> </div> <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando Não usar</h3> <ul class="space-y-2"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Tarefas pontuais e estruturadas</strong> (classificação binária, extração de campo único): system prompt curto + user turn é suficiente.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Quando RAG resolve</strong>: 3-5 documentos relevantes batem 50 documentos despejados.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Quando latência importa</strong>: 100k tokens adicionam centenas de ms de prefill mesmo com cache.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Modelos OSS pequenos</strong>: janela efetiva raramente passa 8-16k mesmo se anunciada como 32k+.</span></li></ul> </div> <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3> <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code>from fec_sdk import Message, MessageRole, check_compat
 from fec_sdk.adapters import get_adapter
 
 check_compat("modulo-1-1", expected_sdk_version="&gt;=1.0,&lt;2.0")
 
-client = get_adapter("mock", scripted=[("Liu", "Posiçêo 12 (meio)")])
+client = get_adapter("mock", scripted=[("Liu", "Posição 12 (meio)")])
 
 doc_relevante = "FATO: a janela do modelo X é 200000 tokens."
 ruido = "\n".join(f"Doc {i}: lorem ipsum..." for i in range(20))
@@ -458,61 +63,45 @@ resp = client.chat([
     Message(role=MessageRole.SYSTEM, content="Responda apenas com fatos do contexto."),
     Message(role=MessageRole.USER, content=f"{contexto}\n\nQual a janela do modelo X?"),
 ])
-print(resp.content)</code></pre>
-      </div>
-
-
-    <!-- Exercício -->
-    
-      <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3>
-        <p class="text-zinc-300 text-sm">Em <code>exercicios/modulo-1-1/</code> você recebe 5 cenários onde o doc relevante está no meio. Sua funçêo <code>reordenar(documentos)</code> deve aplicar uma das mitigações ensinadas e fazer ≥4/5 casos passarem. Rode <code>pytest exercicios/modulo-1-1/test.py</code>.</p>
-      </div>
-
-
-    <!-- Bibliografia -->
-    
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3>
-        <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Liu et al. (2023)</strong> — <a href="https://arxiv.org/abs/2307.03172" class="text-sky-400 hover:text-sky-300 underline">Lost in the Middle: How Language Models Use Long Contexts</a></li><li class="text-sm"><strong>Su et al. (2021)</strong> — <a href="https://arxiv.org/abs/2104.09864" class="text-sky-400 hover:text-sky-300 underline">RoFormer: Enhanced Transformer with Rotary Position Embedding</a></li><li class="text-sm"><strong>Hsieh et al. (2024)</strong> — <a href="https://arxiv.org/abs/2404.06654" class="text-sky-400 hover:text-sky-300 underline">RULER: What's the Real Context Size of your Long-Context LMs?</a></li><li class="text-sm"><strong>Anthropic (2024)</strong> — <a href="https://docs.anthropic.com" class="text-sky-400 hover:text-sky-300 underline">Prompt caching with Claude</a></li></ul>
-      </div>
-
-
-    <!-- Resumo Final + Navegaçêo -->
-    
-      <section class="mb-12">
-        <div class="bg-gradient-to-br from-emerald-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-emerald-500/30 p-8">
-          <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2>
-          <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Janela de contexto</strong> é a unidade operacional — sequência fixa de tokens.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Atençêo é nêo-uniforme</strong> — início e fim atendem mais que o meio.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Lost in the middle</strong> documentado: até 30% de queda quando info está no meio.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Ordem importa</strong>: estável→variável→instruçêo maximiza cache e atençêo.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Janela nominal ≠ efetiva</strong> — meça no harness antes de assumir.</span></li></ul>
-          <div class="bg-zinc-900/50 rounded-lg p-4 mb-6">
-            <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3>
-            <p class="text-zinc-300 text-sm">Tokens, custo e limites práticos</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a>
-            <a href="modulo-1-2" class="btn flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors justify-start">Próximo Módulo →</a>
-          </div>
-        </div>
-      </section>
-
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+print(resp.content)</code></pre> </div> <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3> <p class="text-zinc-300 text-sm">Em <code>exercicios/modulo-1-1/</code> você recebe 5 cenários onde o doc relevante está no meio. Sua função <code>reordenar(documentos)</code> deve aplicar uma das mitigações ensinadas e fazer ≥4/5 casos passarem. Rode <code>pytest exercicios/modulo-1-1/test.py</code>.</p> </div> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3> <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Liu et al. (2023)</strong> — <a href="https://arxiv.org/abs/2307.03172" class="text-sky-400 hover:text-sky-300 underline">Lost in the Middle: How Language Models Use Long Contexts</a></li><li class="text-sm"><strong>Su et al. (2021)</strong> — <a href="https://arxiv.org/abs/2104.09864" class="text-sky-400 hover:text-sky-300 underline">RoFormer: Enhanced Transformer with Rotary Position Embedding</a></li><li class="text-sm"><strong>Hsieh et al. (2024)</strong> — <a href="https://arxiv.org/abs/2404.06654" class="text-sky-400 hover:text-sky-300 underline">RULER: What's the Real Context Size of your Long-Context LMs?</a></li><li class="text-sm"><strong>Anthropic (2024)</strong> — <a href="https://docs.anthropic.com" class="text-sky-400 hover:text-sky-300 underline">Prompt caching with Claude</a></li></ul> </div> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2> <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Janela de contexto</strong> é a unidade operacional — sequência fixa de tokens.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Atenção é não-uniforme</strong> — início e fim atendem mais que o meio.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Lost in the middle</strong> documentado: até 30% de queda quando info está no meio.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Ordem importa</strong>: estável→variável→instrução maximiza cache e atenção.</span></li><li class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><span class="text-zinc-300"><strong>Janela nominal ≠ efetiva</strong> — meça no harness antes de assumir.</span></li></ul> <div class="bg-zinc-900/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3> <p class="text-zinc-300 text-sm">Tokens, custo e limites práticos</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a> <a href="https://linnoff88-dev.github.io/arckhe-fec/curso/trilha1/" class="btn flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors justify-start">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02 </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

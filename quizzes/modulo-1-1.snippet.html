@@ -1,83 +1,32 @@
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-<form class="fec-quiz" data-module="modulo-1-1" data-questions="5">
-<h3 class="text-2xl font-bold mb-4 text-primary">Quiz — Janela, atençêo e lost in the middle</h3>
-<fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q1">
-<legend class="font-semibold mb-2">O que descreve melhor o fenômeno &#x27;lost in the middle&#x27; em LLMs?</legend>
-<div class="space-y-2">
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="a" id="modulo-1-1-q1-a" class="mr-2"><span>Modelos esquecem completamente tokens fora da janela.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="b" id="modulo-1-1-q1-b" class="mr-2"><span>Acurácia degrada quando informaçêo crítica está no meio da janela; permanece alta no início e fim.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="c" id="modulo-1-1-q1-c" class="mr-2"><span>Tokens no meio da janela custam mais caro que os do início.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="d" id="modulo-1-1-q1-d" class="mr-2"><span>Modelos pequenos nêo sofrem do efeito; só os grandes.</span></label>
-</div>
-<div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Liu et al. (2023) mostram a curva U: bom no início (prefix bias) e fim (recency bias), degradado no meio.</div>
-</fieldset>
-<fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q2">
-<legend class="font-semibold mb-2">Por que colocar seções estáveis (system prompt, few-shot fixos) no INÍCIO da janela é boa engenharia?</legend>
-<div class="space-y-2">
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="a" id="modulo-1-1-q2-a" class="mr-2"><span>Porque o modelo nêo consegue ler o que vem depois.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="b" id="modulo-1-1-q2-b" class="mr-2"><span>Porque maximiza reuso de prompt cache (KV cache do prefixo) e evita invalidaçêo a cada turn.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="c" id="modulo-1-1-q2-c" class="mr-2"><span>Porque tokens no início sêo mais baratos.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="d" id="modulo-1-1-q2-d" class="mr-2"><span>Porque o tokenizer prioriza início da string.</span></label>
-</div>
-<div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Prompt caching reutiliza o KV cache do prefixo. Mexer no system prompt invalida tudo. Anthropic 2024 documenta o padrêo.</div>
-</fieldset>
-<fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q3">
-<legend class="font-semibold mb-2">Quais mitigações sêo VÁLIDAS para &#x27;lost in the middle&#x27; em RAG? (escolha todas)</legend>
-<div class="space-y-2">
-<label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="a" id="modulo-1-1-q3-a" class="mr-2"><span>Reranking — colocar os mais relevantes nas extremidades da lista.</span></label>
-<label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="b" id="modulo-1-1-q3-b" class="mr-2"><span>Recuperar menos documentos, com qualidade maior.</span></label>
-<label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="c" id="modulo-1-1-q3-c" class="mr-2"><span>Aumentar a janela do modelo (ex.: 200k → 1M tokens).</span></label>
-<label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="d" id="modulo-1-1-q3-d" class="mr-2"><span>Ancoragem — repetir a pergunta antes E depois da lista.</span></label>
-</div>
-<div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="[&quot;a&quot;, &quot;b&quot;, &quot;d&quot;]">(c) é falso; janela maior NêO resolve degradaçêo no meio (ver RULER, Hsieh et al. 2024). As outras três têm evidência.</div>
-</fieldset>
-<fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q4">
-<legend class="font-semibold mb-2">Você tem 100k tokens de contexto e o modelo cobra $3/M input + $15/M output. Você manda a janela cheia mas o modelo só gera 200 tokens de saída. Quanto você paga (aproximado)?</legend>
-<div class="space-y-2">
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="a" id="modulo-1-1-q4-a" class="mr-2"><span>$0.003 — só conta a saída.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="b" id="modulo-1-1-q4-b" class="mr-2"><span>$0.30 — input completo + saída pequena.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="c" id="modulo-1-1-q4-c" class="mr-2"><span>$1.50 — janela inteira × preço de output.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="d" id="modulo-1-1-q4-d" class="mr-2"><span>$0.0006 — só os tokens &#x27;atendidos&#x27; pela atençêo.</span></label>
-</div>
-<div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Input: 100k × $3/M = $0.30. Output: 200 × $15/M ≈ $0.003. Total ~$0.30. Atençêo nêo-uniforme NêO dá desconto — você paga pela janela inteira.</div>
-</fieldset>
-<fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q5">
-<legend class="font-semibold mb-2">Quando você ESCOLHERIA NêO usar contexto longo (&gt;50k tokens)?</legend>
-<div class="space-y-2">
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="a" id="modulo-1-1-q5-a" class="mr-2"><span>Quando o modelo é frontier — só contexto curto desperdiça capacidade.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="b" id="modulo-1-1-q5-b" class="mr-2"><span>Quando a tarefa é extraçêo de campo único e RAG já recupera documentos relevantes.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="c" id="modulo-1-1-q5-c" class="mr-2"><span>Quando você quer máxima qualidade — sempre quanto mais contexto, melhor.</span></label>
-<label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="d" id="modulo-1-1-q5-d" class="mr-2"><span>Nunca — contexto longo é universalmente superior.</span></label>
-</div>
-<div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Contexto longo é caro, lento, e pode degradar via &#x27;lost in the middle&#x27;. Para tarefas estruturadas com RAG bom, contexto curto é melhor.</div>
-</fieldset>
-<button type="submit" class="btn btn-primary">Verificar</button>
-<output class="block mt-4 fec-quiz-output text-sm"></output>
-</form>
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <form class="fec-quiz" data-module="modulo-1-1" data-questions="5"> <h3 class="text-2xl font-bold mb-4 text-primary">Quiz — Janela, atenção e lost in the middle</h3> <fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q1"> <legend class="font-semibold mb-2">O que descreve melhor o fenômeno &#x27;lost in the middle&#x27; em LLMs?</legend> <div class="space-y-2"> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="a" id="modulo-1-1-q1-a" class="mr-2"><span>Modelos esquecem completamente tokens fora da janela.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="b" id="modulo-1-1-q1-b" class="mr-2"><span>Acurácia degrada quando informação crítica está no meio da janela; permanece alta no início e fim.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="c" id="modulo-1-1-q1-c" class="mr-2"><span>Tokens no meio da janela custam mais caro que os do início.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q1" value="d" id="modulo-1-1-q1-d" class="mr-2"><span>Modelos pequenos não sofrem do efeito; só os grandes.</span></label> </div> <div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Liu et al. (2023) mostram a curva U: bom no início (prefix bias) e fim (recency bias), degradado no meio.</div> </fieldset> <fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q2"> <legend class="font-semibold mb-2">Por que colocar seções estáveis (system prompt, few-shot fixos) no INÍCIO da janela é boa engenharia?</legend> <div class="space-y-2"> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="a" id="modulo-1-1-q2-a" class="mr-2"><span>Porque o modelo não consegue ler o que vem depois.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="b" id="modulo-1-1-q2-b" class="mr-2"><span>Porque maximiza reuso de prompt cache (KV cache do prefixo) e evita invalidação a cada turn.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="c" id="modulo-1-1-q2-c" class="mr-2"><span>Porque tokens no início são mais baratos.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q2" value="d" id="modulo-1-1-q2-d" class="mr-2"><span>Porque o tokenizer prioriza início da string.</span></label> </div> <div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Prompt caching reutiliza o KV cache do prefixo. Mexer no system prompt invalida tudo. Anthropic 2024 documenta o padrão.</div> </fieldset> <fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q3"> <legend class="font-semibold mb-2">Quais mitigações são VÁLIDAS para &#x27;lost in the middle&#x27; em RAG? (escolha todas)</legend> <div class="space-y-2"> <label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="a" id="modulo-1-1-q3-a" class="mr-2"><span>Reranking — colocar os mais relevantes nas extremidades da lista.</span></label> <label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="b" id="modulo-1-1-q3-b" class="mr-2"><span>Recuperar menos documentos, com qualidade maior.</span></label> <label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="c" id="modulo-1-1-q3-c" class="mr-2"><span>Aumentar a janela do modelo (ex.: 200k → 1M tokens).</span></label> <label class="block cursor-pointer"><input type="checkbox" name="modulo-1-1-q3" value="d" id="modulo-1-1-q3-d" class="mr-2"><span>Ancoragem — repetir a pergunta antes E depois da lista.</span></label> </div> <div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="[&quot;a&quot;, &quot;b&quot;, &quot;d&quot;]">(c) é falso; janela maior Não resolve degradação no meio (ver RULER, Hsieh et al. 2024). As outras três têm evidência.</div> </fieldset> <fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q4"> <legend class="font-semibold mb-2">Você tem 100k tokens de contexto e o modelo cobra $3/M input + $15/M output. Você manda a janela cheia mas o modelo só gera 200 tokens de saída. Quanto você paga (aproximado)?</legend> <div class="space-y-2"> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="a" id="modulo-1-1-q4-a" class="mr-2"><span>$0.003 — só conta a saída.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="b" id="modulo-1-1-q4-b" class="mr-2"><span>$0.30 — input completo + saída pequena.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="c" id="modulo-1-1-q4-c" class="mr-2"><span>$1.50 — janela inteira × preço de output.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q4" value="d" id="modulo-1-1-q4-d" class="mr-2"><span>$0.0006 — só os tokens &#x27;atendidos&#x27; pela atenção.</span></label> </div> <div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Input: 100k × $3/M = $0.30. Output: 200 × $15/M ≈ $0.003. Total ~$0.30. Atenção não-uniforme Não dá desconto — você paga pela janela inteira.</div> </fieldset> <fieldset class="my-6 border-l-4 border-zinc-700 pl-4" data-q="q5"> <legend class="font-semibold mb-2">Quando você ESCOLHERIA Não usar contexto longo (&gt;50k tokens)?</legend> <div class="space-y-2"> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="a" id="modulo-1-1-q5-a" class="mr-2"><span>Quando o modelo é frontier — só contexto curto desperdiça capacidade.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="b" id="modulo-1-1-q5-b" class="mr-2"><span>Quando a tarefa é extração de campo único e RAG já recupera documentos relevantes.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="c" id="modulo-1-1-q5-c" class="mr-2"><span>Quando você quer máxima qualidade — sempre quanto mais contexto, melhor.</span></label> <label class="block cursor-pointer"><input type="radio" name="modulo-1-1-q5" value="d" id="modulo-1-1-q5-d" class="mr-2"><span>Nunca — contexto longo é universalmente superior.</span></label> </div> <div class="hidden text-sm text-zinc-500 mt-2 fec-quiz-rationale" data-correct="&quot;b&quot;">Contexto longo é caro, lento, e pode degradar via &#x27;lost in the middle&#x27;. Para tarefas estruturadas com RAG bom, contexto curto é melhor.</div> </fieldset> <button type="submit" class="btn btn-primary">Verificar</button> <output class="block mt-4 fec-quiz-output text-sm"></output> </form>

@@ -1,511 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>T3 — RAG e Recuperaçêo · FEC</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T3">
-  <meta name="status" content="GA">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA">
-
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap bg-purple-500/20" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="../../index.html" class="md:hidden text-zinc-400">← Trilhas</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-purple-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">TRILHA 3</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📚 RAG e Recuperaçêo</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">RAG bem-feito: chunking, embeddings, BM25 híbrido, reranking, contextual retrieval (Anthropic 2024) e citações obrigatórias.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">2</div>
-          <div class="text-xs text-zinc-400">Módulos GA</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">1</div>
-          <div class="text-xs text-zinc-400">Beta</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">~3h</div>
-          <div class="text-xs text-zinc-400">Duraçêo</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-purple-400">18</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- O que esta trilha explora (resumo rico) -->
-    <section class="mb-12 bg-gradient-to-br from-purple-900/20 to-zinc-900 rounded-xl border border-purple-500/30 p-6 md:p-8">
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="md:col-span-2">
-          <h3 class="text-xl font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo desta trilha</h3>
-          <p class="text-zinc-200 mb-6 leading-relaxed">Construir RAG que responde com citações e atinge groundedness ≥0.85.</p>
-          <h3 class="text-xl font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🔍</span> O que você vai explorar</h3>
-          <ul class="space-y-2">
-            <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Chunking deliberado (500 tokens + overlap, fronteira semântica).</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Embeddings densos vs BM25; híbrido com Reciprocal Rank Fusion.</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Vector stores (FAISS, pgvector, Qdrant) e ANN.</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Reranking cross-encoder; contextual retrieval (Anthropic 2024).</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Citaçêo obrigatória + saber dizer 'nêo sei'.</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">RAG agêntico (multi-hop, self-RAG) e quando NêO usar.</span></li>
-          </ul>
-        </div>
-        <div>
-          <div class="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800">
-            <h4 class="text-purple-400 font-semibold mb-2 text-sm">👤 Para quem</h4>
-            <p class="text-zinc-300 text-sm">Quem precisa que o modelo responda sobre dados próprios.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <h2 class="text-2xl font-bold mb-6">📚 Módulos da trilha</h2>
-
-    
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-purple-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-purple-400 font-bold">3.1</span>
-              <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs font-semibold">GA</span>
-            </div>
-            <span class="text-xs text-zinc-500">~60 min · Intermediário · Prático</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">📚 Indexaçêo: chunking, embeddings e BM25 híbrido</h3>
-          <p class="text-sm text-zinc-400">Como transformar um corpus em um índice consultável: estratégias de chunking, embeddings densos, BM25 sparse, e por que híbrido bate ambos.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>✂️ Chunking: dividir o corpus</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Tamanho, overlap, fronteiras semânticas</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quebrar documentos em pedaços (chunks) de 200-1000 tokens com overlap de 10-20%. Pode ser por caracteres, sentenças ou parágrafos.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunks muito grandes diluem relevância; muito pequenos perdem contexto. Overlap evita corte abrupto entre fronteiras.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Sliding window, semantic chunking, fronteira de seçêo, recursive splitter.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>🧮 Embeddings densos: vetores semânticos</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Modelos sentence-transformers</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Converte texto em vetor (768-3072 dim) onde proximidade vetorial ≈ similaridade semântica. Modelos: bge, mpnet, OpenAI ada/text-3.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Captura sinônimos e paráfrase que BM25 perde ('automóvel' vs 'carro'). Base do retrieval moderno.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cosine similarity, dual encoder, MTEB benchmark, dimensionalidade.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🔤 BM25: o sparse clássico que ainda manda</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— TF-IDF refinado</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Algoritmo probabilístico de relevância baseado em frequência de termo (TF) e raridade (IDF). Nêo usa ML.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Robusto, rápido, captura match exato (números, IDs, nomes próprios) que embeddings densas erram.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">TF-IDF, BM25, sparse vector, lexical match, rare term boost.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>🤝 Híbrido: BM25 + denso, fusêo por RRF</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O melhor dos dois</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roda ambos em paralelo, funde rankings via Reciprocal Rank Fusion (RRF) ou peso linear (alpha).</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Ganhos consistentes em benchmarks (BEIR). Cada método cobre falhas do outro: BM25 pega match exato, denso pega paráfrase.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RRF, alpha-fusion, hybrid search, ColBERT (alternativa late-interaction).</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🗂️ Vector stores: o que escolher</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— FAISS, pgvector, Qdrant, Pinecone</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Bancos de dados otimizados para nearest-neighbor search em vetores. Local (FAISS, pgvector) ou hosted (Qdrant Cloud, Pinecone).</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, busca em 100k embeddings vira O(n) inviável. Vector stores fazem ANN (HNSW, IVF) em ms.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ANN (approximate nearest neighbor), HNSW, IVF, recall@k, índice em memória vs. disco.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>🏷️ Metadata e filtros: além do match semântico</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Filtragem antes/depois do retrieval</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Anexar metadados a cada chunk (data, autor, categoria, idioma) e filtrar por eles antes ou depois da busca vetorial.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Pergunta 'eventos de 2024' nêo deve trazer chunks de 2019, mesmo que semanticamente similares. Filtros resolvem.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Metadata filtering, pre-filter, post-filter, namespace.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-3-1" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-3-1.html" class="btn px-4 py-2 text-sm bg-purple-600 text-white hover:bg-purple-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-purple-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-purple-400 font-bold">3.2</span>
-              <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs font-semibold">GA</span>
-            </div>
-            <span class="text-xs text-zinc-500">~60 min · Intermediário · Prático</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">🔍 Recuperaçêo, reranking e contextual retrieval</h3>
-          <p class="text-sm text-zinc-400">Do índice à resposta: top-k retrieval, rerankers cross-encoder, contextual retrieval (Anthropic 2024) e citações obrigatórias.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>🎯 Top-k retrieval: quanto recuperar</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Trade-off recall vs. ruído</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Pegar os k chunks mais similares à query. k=3-10 é o range típico para passar à geraçêo.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">k baixo perde recall; k alto enche a janela de ruído (vide lost-in-the-middle). Otimize empiricamente.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Recall@k, precision@k, k-tuning, MRR (mean reciprocal rank).</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>🏆 Reranker cross-encoder: precisêo alta</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— BGE-reranker, Cohere Rerank</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelo cross-encoder que recebe (query, chunk) e retorna score. Mais preciso que dual encoder, mas mais lento.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrêo: recupera top-50 com encoder rápido, rankeia para top-5 com cross-encoder. Ganho consistente em recall.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cross-encoder vs dual encoder, BGE reranker, Cohere Rerank, latency budget.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🪄 Contextual retrieval (Anthropic 2024)</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Embed com contexto do documento</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de embedar cada chunk, injeta uma descriçêo curta do documento de onde veio. Reduz miss em 35-50% (Anthropic 2024).</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunk isolado perde contexto; com contexto, embedding fica mais informativo. Custo: chamada extra ao LLM por chunk no index time.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Contextual retrieval, document-level prefix, prompt caching no index, late chunking.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>📌 Citações obrigatórias na geraçêo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Rastreabilidade da resposta</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrêo de incluir IDs/URLs dos chunks recuperados no prompt e exigir que a resposta cite a fonte de cada afirmaçêo.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem citaçêo, você nêo sabe se o modelo grounded a resposta ou alucinou. Eval (T6) precisa de citaçêo para medir groundedness.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Citation patterns, source tracking, groundedness, attribution.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🚫 Saber dizer 'nêo sei'</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quando nêo há contexto suficiente</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt instrui: 'se a resposta nêo está no contexto, diga nêo sei'. Reduz alucinaçêo.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos preferem responder algo a admitir ignorância. Instruçêo explícita + few-shot de 'nêo sei' equilibra.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Abstention, calibration, hallucination, RAG-fail-safe.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>♻️ Re-rankeio adaptativo: query rewriting</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Query expansion e HyDE</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de buscar, o LLM reescreve/expande a query (sinônimos, sub-perguntas) ou gera resposta hipotética (HyDE) usada como query.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Query do usuário é frequentemente curta e ambígua. Reescrita melhora recall sem custar muito.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Query rewriting, HyDE (Gao et al. 2022), multi-query retrieval, query decomposition.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-3-2" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-3-2.html" class="btn px-4 py-2 text-sm bg-purple-600 text-white hover:bg-purple-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-      <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-purple-500/40 mb-6 transition-colors">
-        <div class="p-6 border-b border-zinc-800">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-purple-400 font-bold">3.3</span>
-              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">beta</span>
-            </div>
-            <span class="text-xs text-zinc-500">~70 min · Avançado · Avançado</span>
-          </div>
-          <h3 class="text-2xl font-bold mb-2 text-zinc-100">🤖 RAG agêntico e self-RAG (beta)</h3>
-          <p class="text-sm text-zinc-400">Quando o RAG estático nêo basta: agente que decide se busca, o que busca, e quando parar. Self-RAG, multi-hop, e quando o custo NêO compensa.</p>
-        </div>
-
-        <div class="divide-y divide-zinc-800/50 px-3 py-2">
-          
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <span class="flex-1"><span>🔄 Multi-hop: encadear buscas</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quando uma busca nêo basta</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Pergunta exige info de múltiplas fontes em sequência. Agente busca, lê, refina query, busca de novo.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Perguntas como 'compare A e B em 2024' precisam de 2+ buscas. RAG estático falha.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Multi-hop QA, iterative retrieval, query refinement, ReAct.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <span class="flex-1"><span>🤔 Self-RAG: decidir se buscar</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Asai et al. 2023</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelo emite token especial decidindo se precisa buscar. Se nêo, responde do parâmetro; se sim, busca e cita.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Nem toda pergunta precisa de RAG. Self-RAG evita custo e latência quando o conhecimento paramétrico basta.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Self-RAG, retrieve-or-not, calibraçêo de confiança, paramétrico vs. retrieval.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <span class="flex-1"><span>🧭 Query decomposition</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quebrar pergunta complexa</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">LLM decompõe pergunta em sub-perguntas, busca cada uma, junta as evidências.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para perguntas compostas ('o que mudou de A para B?'), decomposiçêo melhora recall.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Query decomposition, sub-question answering, fan-out, planner.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-            <span class="flex-1"><span>🛡️ Guards: critic step e verificaçêo</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Checar antes de entregar</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Após resposta, segundo passo verifica: a resposta está grounded? Cita fonte? Se nêo, refaz.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Qualidade > velocidade em casos sensíveis. Critic step pega regressões.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Critic loop, verification step, self-correction, faithfulness.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-            <span class="flex-1"><span>🚦 Stopping criteria</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quando o agente para de buscar</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Critério explícito: max iterações, confiança suficiente, ou custo orçado atingido.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem critério, o agente loopa. Loops em produçêo sêo desastre de custo.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, confidence threshold, cost budget, early stop.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0">
-          <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1">
-            <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-            <span class="flex-1"><span>💸 Quando NêO usar RAG agêntico</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O custo é real</span></span>
-            <span class="text-zinc-500 text-xs">▾</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3">
-            <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada hop custa: tokens + latência + risco de loop. Para 80% dos casos, RAG estático com bom reranker basta.</span></div>
-            <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">RAG agêntico pode 3-10× o custo de RAG estático sem ganho proporcional.</span></div>
-            <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cost amortization, complexity vs benefit, default to simple.</span></div>
-          </div>
-        </details>
-        </div>
-
-        <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800">
-          <button data-modal="modal-3-3" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start">
-            Ver em Modal
-          </button>
-          <a href="modulo-3-3.html" class="btn px-4 py-2 text-sm bg-purple-600 text-white hover:bg-purple-500 rounded-lg transition-colors justify-start">
-            Ver Completo →
-          </a>
-        </div>
-      </article>
-
-
-    <section class="mt-12 p-6 rounded-lg border border-zinc-700 bg-zinc-900/50">
-      <h3 class="text-lg font-bold mb-2">🔬 Bibliografia da trilha</h3>
-      <p class="text-sm text-zinc-400 mb-3">Referências datadas, congeladas na release. Lista completa em <code>bibliografia/T3.md</code>.</p>
-      <a href="../../bibliografia/T3.md" class="btn px-4 py-2 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition justify-start">
-        Bibliografia T3 →
-      </a>
-    </section>
-
-    <!-- Outras trilhas (mapa do curso) -->
-    <section class="mt-12">
-      <h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-        
-        <a href="../trilha1/index.html" class="block p-4 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition">
-          <div class="text-emerald-400 text-xs font-semibold mb-1">T1</div>
-          <div class="text-sm font-bold text-zinc-100">🧠 Fundamentos de Contexto</div>
-        </a>
-        <a href="../trilha2/index.html" class="block p-4 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition">
-          <div class="text-blue-400 text-xs font-semibold mb-1">T2</div>
-          <div class="text-sm font-bold text-zinc-100">✉️ Engenharia da Mensagem</div>
-        </a>
-        <a href="../trilha4/index.html" class="block p-4 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition">
-          <div class="text-amber-400 text-xs font-semibold mb-1">T4</div>
-          <div class="text-sm font-bold text-zinc-100">🛠️ Tools, Agentes e Multi-Agente</div>
-        </a>
-        <a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition">
-          <div class="text-teal-400 text-xs font-semibold mb-1">T5</div>
-          <div class="text-sm font-bold text-zinc-100">💾 Memória e Compressêo</div>
-        </a>
-        <a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition">
-          <div class="text-rose-400 text-xs font-semibold mb-1">T6</div>
-          <div class="text-sm font-bold text-zinc-100">📊 Avaliaçêo e Produçêo</div>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAIS DOS MÓDULOS (carregam módulo via iframe) -->
-  
-    <div id="modal-3-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-purple-400 font-bold">3.1</span>
-            <span class="font-semibold text-zinc-100">📚 Indexaçêo: chunking, embeddings e BM25 híbrido</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-3-1.html" class="flex-1 w-full bg-zinc-950" title="Indexaçêo: chunking, embeddings e BM25 híbrido"></iframe>
-      </div>
-    </div>
-    <div id="modal-3-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-purple-400 font-bold">3.2</span>
-            <span class="font-semibold text-zinc-100">🔍 Recuperaçêo, reranking e contextual retrieval</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-3-2.html" class="flex-1 w-full bg-zinc-950" title="Recuperaçêo, reranking e contextual retrieval"></iframe>
-      </div>
-    </div>
-    <div id="modal-3-3" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop>
-      <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700">
-        <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-purple-400 font-bold">3.3</span>
-            <span class="font-semibold text-zinc-100">🤖 RAG agêntico e self-RAG (beta)</span>
-          </div>
-          <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button>
-        </div>
-        <iframe src="modulo-3-3.html" class="flex-1 w-full bg-zinc-950" title="RAG agêntico e self-RAG (beta)"></iframe>
-      </div>
-    </div>
-
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>T3 — RAG e Recuperação · FEC</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T3"> <meta name="status" content="GA"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap bg-purple-500/20" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="../../index.html" class="md:hidden text-zinc-400">← Trilhas</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <header class="bg-gradient-to-br from-purple-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">TRILHA 3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📚 RAG e Recuperação</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">RAG bem-feito: chunking, embeddings, BM25 híbrido, reranking, contextual retrieval (Anthropic 2024) e citações obrigatórias.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">2</div> <div class="text-xs text-zinc-400">Módulos GA</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">1</div> <div class="text-xs text-zinc-400">Beta</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">~3h</div> <div class="text-xs text-zinc-400">Duração</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-purple-400">18</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 bg-gradient-to-br from-purple-900/20 to-zinc-900 rounded-xl border border-purple-500/30 p-6 md:p-8"> <div class="grid md:grid-cols-3 gap-6"> <div class="md:col-span-2"> <h3 class="text-xl font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo desta trilha</h3> <p class="text-zinc-200 mb-6 leading-relaxed">Construir RAG que responde com citações e atinge groundedness ≥0.85.</p> <h3 class="text-xl font-bold text-purple-400 mb-3 flex items-center"><span class="mr-2">🔍</span> O que você vai explorar</h3> <ul class="space-y-2"> <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Chunking deliberado (500 tokens + overlap, fronteira semântica).</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Embeddings densos vs BM25; híbrido com Reciprocal Rank Fusion.</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Vector stores (FAISS, pgvector, Qdrant) e ANN.</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Reranking cross-encoder; contextual retrieval (Anthropic 2024).</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">Citação obrigatória + saber dizer 'não sei'.</span></li><li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▸</span><span class="text-sm text-zinc-300">RAG agêntico (multi-hop, self-RAG) e quando Não usar.</span></li> </ul> </div> <div> <div class="bg-zinc-900/60 rounded-lg p-4 border border-zinc-800"> <h4 class="text-purple-400 font-semibold mb-2 text-sm">👤 Para quem</h4> <p class="text-zinc-300 text-sm">Quem precisa que o modelo responda sobre dados próprios.</p> </div> </div> </div> </section> <h2 class="text-2xl font-bold mb-6">📚 Módulos da trilha</h2> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-purple-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-purple-400 font-bold">3.1</span> <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs font-semibold">GA</span> </div> <span class="text-xs text-zinc-500">~60 min · Intermediário · Prático</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">📚 Indexação: chunking, embeddings e BM25 híbrido</h3> <p class="text-sm text-zinc-400">Como transformar um corpus em um índice consultável: estratégias de chunking, embeddings densos, BM25 sparse, e por que híbrido bate ambos.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>✂️ Chunking: dividir o corpus</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Tamanho, overlap, fronteiras semânticas</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Quebrar documentos em pedaços (chunks) de 200-1000 tokens com overlap de 10-20%. Pode ser por caracteres, sentenças ou parágrafos.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunks muito grandes diluem relevância; muito pequenos perdem contexto. Overlap evita corte abrupto entre fronteiras.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Sliding window, semantic chunking, fronteira de seção, recursive splitter.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>🧮 Embeddings densos: vetores semânticos</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Modelos sentence-transformers</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Converte texto em vetor (768-3072 dim) onde proximidade vetorial ≈ similaridade semântica. Modelos: bge, mpnet, OpenAI ada/text-3.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Captura sinônimos e paráfrase que BM25 perde ('automóvel' vs 'carro'). Base do retrieval moderno.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cosine similarity, dual encoder, MTEB benchmark, dimensionalidade.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🔤 BM25: o sparse clássico que ainda manda</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— TF-IDF refinado</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Algoritmo probabilístico de relevância baseado em frequência de termo (TF) e raridade (IDF). Não usa ML.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Robusto, rápido, captura match exato (números, IDs, nomes próprios) que embeddings densas erram.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">TF-IDF, BM25, sparse vector, lexical match, rare term boost.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>🤝 Híbrido: BM25 + denso, fusão por RRF</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O melhor dos dois</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Roda ambos em paralelo, funde rankings via Reciprocal Rank Fusion (RRF) ou peso linear (alpha).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Ganhos consistentes em benchmarks (BEIR). Cada método cobre falhas do outro: BM25 pega match exato, denso pega paráfrase.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">RRF, alpha-fusion, hybrid search, ColBERT (alternativa late-interaction).</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🗂️ Vector stores: o que escolher</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— FAISS, pgvector, Qdrant, Pinecone</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Bancos de dados otimizados para nearest-neighbor search em vetores. Local (FAISS, pgvector) ou hosted (Qdrant Cloud, Pinecone).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, busca em 100k embeddings vira O(n) inviável. Vector stores fazem ANN (HNSW, IVF) em ms.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ANN (approximate nearest neighbor), HNSW, IVF, recall@k, índice em memória vs. disco.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>🏷️ Metadata e filtros: além do match semântico</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Filtragem antes/depois do retrieval</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Anexar metadados a cada chunk (data, autor, categoria, idioma) e filtrar por eles antes ou depois da busca vetorial.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Pergunta 'eventos de 2024' não deve trazer chunks de 2019, mesmo que semanticamente similares. Filtros resolvem.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Metadata filtering, pre-filter, post-filter, namespace.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-3-1" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-3-1.html" class="btn px-4 py-2 text-sm bg-purple-600 text-white hover:bg-purple-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-purple-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-purple-400 font-bold">3.2</span> <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs font-semibold">GA</span> </div> <span class="text-xs text-zinc-500">~60 min · Intermediário · Prático</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">🔍 Recuperação, reranking e contextual retrieval</h3> <p class="text-sm text-zinc-400">Do índice à resposta: top-k retrieval, rerankers cross-encoder, contextual retrieval (Anthropic 2024) e citações obrigatórias.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>🎯 Top-k retrieval: quanto recuperar</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Trade-off recall vs. ruído</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Pegar os k chunks mais similares à query. k=3-10 é o range típico para passar à geração.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">k baixo perde recall; k alto enche a janela de ruído (vide lost-in-the-middle). Otimize empiricamente.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Recall@k, precision@k, k-tuning, MRR (mean reciprocal rank).</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>🏆 Reranker cross-encoder: precisão alta</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— BGE-reranker, Cohere Rerank</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelo cross-encoder que recebe (query, chunk) e retorna score. Mais preciso que dual encoder, mas mais lento.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrão: recupera top-50 com encoder rápido, rankeia para top-5 com cross-encoder. Ganho consistente em recall.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cross-encoder vs dual encoder, BGE reranker, Cohere Rerank, latency budget.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🪄 Contextual retrieval (Anthropic 2024)</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Embed com contexto do documento</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de embedar cada chunk, injeta uma descrição curta do documento de onde veio. Reduz miss em 35-50% (Anthropic 2024).</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Chunk isolado perde contexto; com contexto, embedding fica mais informativo. Custo: chamada extra ao LLM por chunk no index time.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Contextual retrieval, document-level prefix, prompt caching no index, late chunking.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>📌 Citações obrigatórias na geração</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Rastreabilidade da resposta</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Padrão de incluir IDs/URLs dos chunks recuperados no prompt e exigir que a resposta cite a fonte de cada afirmação.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem citação, você não sabe se o modelo grounded a resposta ou alucinou. Eval (T6) precisa de citação para medir groundedness.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Citation patterns, source tracking, groundedness, attribution.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🚫 Saber dizer 'não sei'</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quando não há contexto suficiente</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">System prompt instrui: 'se a resposta não está no contexto, diga não sei'. Reduz alucinação.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Modelos preferem responder algo a admitir ignorância. Instrução explícita + few-shot de 'não sei' equilibra.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Abstention, calibration, hallucination, RAG-fail-safe.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>♻️ Re-rankeio adaptativo: query rewriting</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Query expansion e HyDE</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de buscar, o LLM reescreve/expande a query (sinônimos, sub-perguntas) ou gera resposta hipotética (HyDE) usada como query.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Query do usuário é frequentemente curta e ambígua. Reescrita melhora recall sem custar muito.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Query rewriting, HyDE (Gao et al. 2022), multi-query retrieval, query decomposition.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-3-2" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-3-2.html" class="btn px-4 py-2 text-sm bg-purple-600 text-white hover:bg-purple-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <article class="modulo-card bg-zinc-900 rounded-xl border border-zinc-800 hover:border-purple-500/40 mb-6 transition-colors"> <div class="p-6 border-b border-zinc-800"> <div class="flex items-center justify-between mb-3"> <div class="flex items-center gap-2"> <span class="text-purple-400 font-bold">3.3</span> <span class="px-2 py-0.5 bg-amber-500/20 text-amber-400 rounded text-xs font-semibold">beta</span> </div> <span class="text-xs text-zinc-500">~70 min · Avançado · Avançado</span> </div> <h3 class="text-2xl font-bold mb-2 text-zinc-100">🤖 RAG agêntico e self-RAG (beta)</h3> <p class="text-sm text-zinc-400">Quando o RAG estático não basta: agente que decide se busca, o que busca, e quando parar. Self-RAG, multi-hop, e quando o custo Não compensa.</p> </div> <div class="divide-y divide-zinc-800/50 px-3 py-2"> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="flex-1"><span>🔄 Multi-hop: encadear buscas</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quando uma busca não basta</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Pergunta exige info de múltiplas fontes em sequência. Agente busca, lê, refina query, busca de novo.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Perguntas como 'compare A e B em 2024' precisam de 2+ buscas. RAG estático falha.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Multi-hop QA, iterative retrieval, query refinement, ReAct.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="flex-1"><span>🤔 Self-RAG: decidir se buscar</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Asai et al. 2023</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Modelo emite token especial decidindo se precisa buscar. Se não, responde do parâmetro; se sim, busca e cita.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Nem toda pergunta precisa de RAG. Self-RAG evita custo e latência quando o conhecimento paramétrico basta.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Self-RAG, retrieve-or-not, calibração de confiança, paramétrico vs. retrieval.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="flex-1"><span>🧭 Query decomposition</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quebrar pergunta complexa</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">LLM decompõe pergunta em sub-perguntas, busca cada uma, junta as evidências.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para perguntas compostas ('o que mudou de A para B?'), decomposição melhora recall.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Query decomposition, sub-question answering, fan-out, planner.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="flex-1"><span>🛡️ Guards: critic step e verificação</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Checar antes de entregar</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Após resposta, segundo passo verifica: a resposta está grounded? Cita fonte? Se não, refaz.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Qualidade > velocidade em casos sensíveis. Critic step pega regressões.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Critic loop, verification step, self-correction, faithfulness.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="flex-1"><span>🚦 Stopping criteria</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— Quando o agente para de buscar</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Critério explícito: max iterações, confiança suficiente, ou custo orçado atingido.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem critério, o agente loopa. Loops em produção são desastre de custo.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, confidence threshold, cost budget, early stop.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3 px-2 last:border-b-0"> <summary class="cursor-pointer flex items-center gap-3 text-sm font-medium list-none hover:bg-zinc-800/40 rounded p-1 -m-1"> <span class="topico-numero w-6 h-6 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="flex-1"><span>💸 Quando Não usar RAG agêntico</span><span class="text-zinc-500 text-xs ml-2 hidden md:inline">— O custo é real</span></span> <span class="text-zinc-500 text-xs">▾</span> </summary> <div class="mt-3 ml-9 space-y-2 text-xs bg-zinc-950/40 rounded p-3"> <div><span class="text-purple-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada hop custa: tokens + latência + risco de loop. Para 80% dos casos, RAG estático com bom reranker basta.</span></div> <div><span class="text-purple-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">RAG agêntico pode 3-10× o custo de RAG estático sem ganho proporcional.</span></div> <div><span class="text-purple-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Cost amortization, complexity vs benefit, default to simple.</span></div> </div> </details> </div> <div class="p-4 bg-zinc-800/30 flex justify-start gap-3 border-t border-zinc-800"> <button data-modal="modal-3-3" class="btn px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 rounded-lg transition-colors justify-start"> Ver em Modal </button> <a href="modulo-3-3.html" class="btn px-4 py-2 text-sm bg-purple-600 text-white hover:bg-purple-500 rounded-lg transition-colors justify-start"> Ver Completo → </a> </div> </article> <section class="mt-12 p-6 rounded-lg border border-zinc-700 bg-zinc-900/50"> <h3 class="text-lg font-bold mb-2">🔬 Bibliografia da trilha</h3> <p class="text-sm text-zinc-400 mb-3">Referências datadas, congeladas na release. Lista completa em <code>bibliografia/T3.md</code>.</p> <a href="https://linnoff88-dev.github.io/arckhe-fec/" class="btn px-4 py-2 border border-zinc-700 text-zinc-200 rounded hover:bg-zinc-800 transition justify-start"> Bibliografia T3 → </a> </section> <section class="mt-12"> <h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3> <div class="grid grid-cols-2 md:grid-cols-3 gap-3"> <a href="../trilha1/index.html" class="block p-4 rounded-lg border border-emerald-500/30 bg-gradient-to-br from-emerald-900/40 to-zinc-900 hover:from-emerald-900/60 transition"> <div class="text-emerald-400 text-xs font-semibold mb-1">T1</div> <div class="text-sm font-bold text-zinc-100">🧠 Fundamentos de Contexto</div> </a> <a href="../trilha2/index.html" class="block p-4 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition"> <div class="text-blue-400 text-xs font-semibold mb-1">T2</div> <div class="text-sm font-bold text-zinc-100">✉️ Engenharia da Mensagem</div> </a> <a href="../trilha4/index.html" class="block p-4 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition"> <div class="text-amber-400 text-xs font-semibold mb-1">T4</div> <div class="text-sm font-bold text-zinc-100">🛠️ Tools, Agentes e Multi-Agente</div> </a> <a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition"> <div class="text-teal-400 text-xs font-semibold mb-1">T5</div> <div class="text-sm font-bold text-zinc-100">💾 Memória e Compressão</div> </a> <a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition"> <div class="text-rose-400 text-xs font-semibold mb-1">T6</div> <div class="text-sm font-bold text-zinc-100">📊 Avaliação e Produção</div> </a> </div> </section> </main> <div id="modal-3-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-purple-400 font-bold">3.1</span> <span class="font-semibold text-zinc-100">📚 Indexação: chunking, embeddings e BM25 híbrido</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-3-1.html" class="flex-1 w-full bg-zinc-950" title="Indexação: chunking, embeddings e BM25 híbrido"></iframe> </div> </div> <div id="modal-3-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-purple-400 font-bold">3.2</span> <span class="font-semibold text-zinc-100">🔍 Recuperação, reranking e contextual retrieval</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-3-2.html" class="flex-1 w-full bg-zinc-950" title="Recuperação, reranking e contextual retrieval"></iframe> </div> </div> <div id="modal-3-3" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop> <div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"> <div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"> <div class="flex items-center gap-3"> <span class="text-purple-400 font-bold">3.3</span> <span class="font-semibold text-zinc-100">🤖 RAG agêntico e self-RAG (beta)</span> </div> <button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button> </div> <iframe src="modulo-3-3.html" class="flex-1 w-full bg-zinc-950" title="RAG agêntico e self-RAG (beta)"></iframe> </div> </div> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

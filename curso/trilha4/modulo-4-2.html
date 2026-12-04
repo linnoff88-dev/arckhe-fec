@@ -1,195 +1,44 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4.2 Agentes single: ReAct e planner/executor · FEC T4</title>
-  <link rel="stylesheet" href="../../assets/css/ARCKHÉ.css?v=2a7d0678">
-  <meta name="trilha" content="T4">
-  <meta name="status" content="GA">
-  <meta name="modulo" content="modulo-4-2">
-  <meta name="palavras" content="3000">
-  <meta name="tempo-estimado-min" content="70">
-  <meta name="expected-sdk-version" content=">=1.0,<2.0">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA">
-
-  <!-- NAV GLOBAL — ARCKHÉ AI ao lado do logo separado por | (regra MASTER 1.4) -->
-  <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="../../index.html" class="flex items-center gap-3">
-          <span class="text-2xl font-bold text-primary">FEC</span>
-          <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span>
-        </a>
-        <span class="text-zinc-700">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">ARCKHÉ AI</a>
-      </div>
-      <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4">
-        <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a>
-        <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a>
-        <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a>
-        <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap bg-amber-500/20" title="T4 Tools/Agentes">T4 · Agentes</a>
-        <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a>
-        <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliaçêo">T6 · Avaliaçêo</a>
-      </div>
-      <div class="flex items-center gap-3 text-sm flex-shrink-0">
-        <a href="index.html" class="md:hidden text-amber-400">← T4</a>
-        <a href="https://github.com/linnoff88-dev/FEC" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center space-x-2 text-sm text-zinc-400">
-      <a href="../../index.html" class="hover:text-amber-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-amber-400">Trilha 4</a>
-      <span>/</span>
-      <span class="text-amber-400">Módulo 4.2</span>
-    </div>
-  </nav>
-
-  <!-- HEADER COM GRADIENTE + STATS -->
-  <header class="bg-gradient-to-br from-amber-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full">MÓDULO 4.2</span>
-        <span class="px-2 py-1 bg-amber-500/20 border border-amber-500/30 text-amber-400 rounded text-xs">GA</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">🤖 Agentes single: ReAct e planner/executor</h1>
-      <p class="text-lg text-zinc-300 max-w-3xl mb-8">Agente é loop tool→pensa→tool. ReAct, planner/executor, controle de loop, e como debugar via tracing.</p>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl">
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">6</div>
-          <div class="text-xs text-zinc-400">Tópicos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">70</div>
-          <div class="text-xs text-zinc-400">Minutos</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">Avançado</div>
-          <div class="text-xs text-zinc-400">Nível</div>
-        </div>
-        <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700">
-          <div class="text-xl font-bold text-amber-400">Hands-on</div>
-          <div class="text-xs text-zinc-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO -->
-  <main class="max-w-6xl mx-auto px-6 py-12">
-
-    <!-- Introduçêo -->
-    <section class="mb-12 prose prose-invert max-w-none">
-      <p class="text-lg text-zinc-200 leading-relaxed">Agente é o próximo passo após tool calling: <strong class='text-amber-400'>loop autônomo</strong> de pensar→agir até concluir. ReAct é o padrêo dominante; planner/executor é alternativa para tarefas estruturadas. Aqui você aprende a controlar o loop — sem isso, agente vira disaster de custo.</p>
-    </section>
-
-    <!-- Conceito Principal + Dados/Dica -->
-    
-      <div class="bg-gradient-to-br from-amber-900/30 to-zinc-900 rounded-xl border border-amber-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🔁</span> Anatomia de um agente robusto</h3>
-        <p class="text-zinc-300 mb-4">Nêo é só 'modelo + tools'. É um sistema com instrumentaçêo, limites e recovery — como qualquer sistema de produçêo.</p>
-        <ul class="space-y-2 text-zinc-300 text-sm"><li class='flex items-start space-x-2'><span class='text-amber-400 mt-1'>•</span><span><strong>Loop core</strong>: ReAct ou planner/executor.</span></li><li class='flex items-start space-x-2'><span class='text-amber-400 mt-1'>•</span><span><strong>Limites</strong>: max_iterations, max_tokens, timeout.</span></li><li class='flex items-start space-x-2'><span class='text-amber-400 mt-1'>•</span><span><strong>Tracing</strong>: cada step estruturado.</span></li><li class='flex items-start space-x-2'><span class='text-amber-400 mt-1'>•</span><span><strong>Recovery</strong>: retry, abort, fallback.</span></li><li class='flex items-start space-x-2'><span class='text-amber-400 mt-1'>•</span><span><strong>Sandbox</strong>: tools sempre jailed.</span></li></ul>
-      </div>
-
-    
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Yao et al. (2022) — ReAct</h3>
-        <ul class="space-y-2"><li class='text-sm text-zinc-300'><strong>+34%</strong> em HotpotQA com ReAct vs CoT puro.</li><li class='text-sm text-zinc-300'><strong>Reasoning trace explícito</strong> é o que dá ganho — facilita debug humano também.</li><li class='text-sm text-zinc-300'><strong>Loops longos degradam</strong>: tarefas além de 8-10 steps quase sempre regridem.</li></ul>
-      </div>
-
-    
-
-    <!-- 6 SEÇÕES RICAS -->
-    
-      <section id="topico-1" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">1</span>
-          <div>
-            <h2 class="text-2xl font-bold">🧭 ReAct: Reason + Act</h2>
-            <p class="text-zinc-400 text-sm mt-1">Yao et al. 2022</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">ReAct (Yao et al. 2022): a cada iteraçêo, o modelo escreve <em>Pensamento</em> em texto livre, depois decide <em>Açêo</em> (tool call), recebe <em>Observaçêo</em> (resultado do tool), e continua. O pensamento explícito ajuda debug humano e melhora qualidade em tarefas multi-passo. Em HotpotQA (multi-hop QA), ReAct bate CoT puro em +34% (Yao 2022).</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">trace típico de ReAct</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">Pensamento: preciso buscar a janela do Claude 3.
-Açêo: buscar_em_corpus(query='janela contexto Claude 3', top_k=5)
-Observaçêo: [chunks com info sobre Claude 3 200k...]
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self' 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>4.2 Agentes single: ReAct e planner/executor · FEC T4</title> <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"> <meta name="trilha" content="T4"> <meta name="status" content="GA"> <meta name="modulo" content="modulo-4-2"> <meta name="palavras" content="3000"> <meta name="tempo-estimado-min" content="70"> <meta name="expected-sdk-version" content=">=1.0,<2.0"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen" data-status="GA"> <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="../../index.html" class="flex items-center gap-3"> <span class="text-2xl font-bold text-primary">FEC</span> <span class="text-zinc-400 text-sm hidden xl:inline">Engenharia de Contexto</span> </a> <span class="text-zinc-700">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium transition">Arckhé</a> </div> <div class="hidden md:flex items-center gap-1.5 text-xs flex-1 justify-center overflow-x-auto px-4"> <a href="../trilha1/index.html" class="px-2.5 py-1 rounded border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap" title="T1 Fundamentos">T1 · Fundamentos</a> <a href="../trilha2/index.html" class="px-2.5 py-1 rounded border border-blue-500/30 text-blue-400 hover:bg-blue-500/20 transition whitespace-nowrap" title="T2 Mensagem">T2 · Mensagem</a> <a href="../trilha3/index.html" class="px-2.5 py-1 rounded border border-purple-500/30 text-purple-400 hover:bg-purple-500/20 transition whitespace-nowrap" title="T3 RAG">T3 · RAG</a> <a href="../trilha4/index.html" class="px-2.5 py-1 rounded border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition whitespace-nowrap bg-amber-500/20" title="T4 Tools/Agentes">T4 · Agentes</a> <a href="../trilha5/index.html" class="px-2.5 py-1 rounded border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 transition whitespace-nowrap" title="T5 Memória">T5 · Memória</a> <a href="../trilha6/index.html" class="px-2.5 py-1 rounded border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap" title="T6 Avaliação">T6 · Avaliação</a> </div> <div class="flex items-center gap-3 text-sm flex-shrink-0"> <a href="index.html" class="md:hidden text-amber-400">← T4</a> <a href="https://github.com/linnoff88-dev/arckhe-fec" class="hidden lg:inline text-zinc-400 hover:text-primary transition">GitHub</a> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-6 py-4"> <div class="flex items-center space-x-2 text-sm text-zinc-400"> <a href="../../index.html" class="hover:text-amber-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-amber-400">Trilha 4</a> <span>/</span> <span class="text-amber-400">Módulo 4.2</span> </div> </nav> <header class="bg-gradient-to-br from-amber-900/45 via-zinc-900 to-zinc-900 py-12 border-b border-zinc-800"> <div class="max-w-6xl mx-auto px-6"> <div class="flex items-center gap-3 mb-4"> <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full">MÓDULO 4.2</span> <span class="px-2 py-1 bg-amber-500/20 border border-amber-500/30 text-amber-400 rounded text-xs">GA</span> </div> <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-zinc-100">🤖 Agentes single: ReAct e planner/executor</h1> <p class="text-lg text-zinc-300 max-w-3xl mb-8">Agente é loop tool→pensa→tool. ReAct, planner/executor, controle de loop, e como debugar via tracing.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl"> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">6</div> <div class="text-xs text-zinc-400">Tópicos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">70</div> <div class="text-xs text-zinc-400">Minutos</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">Avançado</div> <div class="text-xs text-zinc-400">Nível</div> </div> <div class="bg-zinc-800/50 rounded-lg p-3 border border-zinc-700"> <div class="text-xl font-bold text-amber-400">Hands-on</div> <div class="text-xs text-zinc-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-6 py-12"> <section class="mb-12 prose prose-invert max-w-none"> <p class="text-lg text-zinc-200 leading-relaxed">Agente é o próximo passo após tool calling: <strong class="text-amber-400">loop autônomo</strong> de pensar→agir até concluir. ReAct é o padrão dominante; planner/executor é alternativa para tarefas estruturadas. Aqui você aprende a controlar o loop — sem isso, agente vira disaster de custo.</p> </section> <div class="bg-gradient-to-br from-amber-900/30 to-zinc-900 rounded-xl border border-amber-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🔁</span> Anatomia de um agente robusto</h3> <p class="text-zinc-300 mb-4">Não é só 'modelo + tools'. É um sistema com instrumentação, limites e recovery — como qualquer sistema de produção.</p> <ul class="space-y-2 text-zinc-300 text-sm"><li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Loop core</strong>: ReAct ou planner/executor.</span></li><li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Limites</strong>: max_iterations, max_tokens, timeout.</span></li><li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Tracing</strong>: cada step estruturado.</span></li><li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Recovery</strong>: retry, abort, fallback.</span></li><li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Sandbox</strong>: tools sempre jailed.</span></li></ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> Yao et al. (2022) — ReAct</h3> <ul class="space-y-2"><li class="text-sm text-zinc-300"><strong>+34%</strong> em HotpotQA com ReAct vs CoT puro.</li><li class="text-sm text-zinc-300"><strong>Reasoning trace explícito</strong> é o que dá ganho — facilita debug humano também.</li><li class="text-sm text-zinc-300"><strong>Loops longos degradam</strong>: tarefas além de 8-10 steps quase sempre regridem.</li></ul> </div> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">1</span> <div> <h2 class="text-2xl font-bold">🧭 ReAct: Reason + Act</h2> <p class="text-zinc-400 text-sm mt-1">Yao et al. 2022</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">ReAct (Yao et al. 2022): a cada iteração, o modelo escreve <em>Pensamento</em> em texto livre, depois decide <em>Ação</em> (tool call), recebe <em>Observação</em> (resultado do tool), e continua. O pensamento explícito ajuda debug humano e melhora qualidade em tarefas multi-passo. Em HotpotQA (multi-hop QA), ReAct bate CoT puro em +34% (Yao 2022).</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">trace típico de ReAct</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">Pensamento: preciso buscar a janela do Claude 3.
+Ação: buscar_em_corpus(query='janela contexto Claude 3', top_k=5)
+Observação: [chunks com info sobre Claude 3 200k...]
 
 Pensamento: agora preciso da janela do GPT-4.
-Açêo: buscar_em_corpus(query='janela contexto GPT-4', top_k=5)
-Observaçêo: [chunks com info GPT-4 128k Turbo...]
+Ação: buscar_em_corpus(query='janela contexto GPT-4', top_k=5)
+Observação: [chunks com info GPT-4 128k Turbo...]
 
 Pensamento: tenho ambos. Vou comparar.
-Resposta final: Claude 3 tem 200k tokens; GPT-4 Turbo tem 128k. Claude 3 é maior.</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Loop: modelo pensa em texto livre ('Pensamento: preciso buscar X') → decide tool ('Açêo: search(X)') → recebe resultado ('Observaçêo: ...') → repete.</span></div>
-              <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrêo simples e eficaz. Pensamento explícito facilita debug e melhora qualidade em tarefas multi-passo.</span></div>
-              <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ReAct (Yao 2022), Thought-Action-Observation, scratchpad, reasoning trace.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-2" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">2</span>
-          <div>
-            <h2 class="text-2xl font-bold">📐 Planner / Executor: separar plano de execuçêo</h2>
-            <p class="text-zinc-400 text-sm mt-1">Decomposiçêo prévia</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Planner/executor separa <em>plano</em> de <em>execuçêo</em>. Primeiro passo: LLM gera plano em N steps. Segundo: executor segue passo por passo, sem o LLM redecidir. Mais auditável que ReAct para workflows conhecidos; menos flexível em casos novos.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">estrutura planner/executor</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">plano = llm.generate(
+Resposta final: Claude 3 tem 200k tokens; GPT-4 Turbo tem 128k. Claude 3 é maior.</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Loop: modelo pensa em texto livre ('Pensamento: preciso buscar X') → decide tool ('Ação: search(X)') → recebe resultado ('Observação: ...') → repete.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrão simples e eficaz. Pensamento explícito facilita debug e melhora qualidade em tarefas multi-passo.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ReAct (Yao 2022), Thought-Action-Observation, scratchpad, reasoning trace.</span></div> </div> </details> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">2</span> <div> <h2 class="text-2xl font-bold">📐 Planner / Executor: separar plano de execução</h2> <p class="text-zinc-400 text-sm mt-1">Decomposição prévia</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Planner/executor separa <em>plano</em> de <em>execução</em>. Primeiro passo: LLM gera plano em N steps. Segundo: executor segue passo por passo, sem o LLM redecidir. Mais auditável que ReAct para workflows conhecidos; menos flexível em casos novos.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">estrutura planner/executor</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">plano = llm.generate(
     f'Decomponha em 3-5 passos. Saída JSON: [{step, tool, args}].\n'
     f'Tarefa: {tarefa}'
 )
@@ -198,69 +47,13 @@ for passo in json.loads(plano):
     resultado = TOOLS[passo['tool']](**passo['args'])
     if not resultado.ok:
         # plano falhou — replanejar OU abortar
-        break</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Primeiro passo: LLM gera plano em N passos. Segundo passo: executor segue passo por passo.</span></div>
-              <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para tarefas estruturadas conhecidas (workflows), plano explícito é mais auditável que ReAct.</span></div>
-              <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Plan-and-execute, BabyAGI, hierarchical planning.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-3" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">3</span>
-          <div>
-            <h2 class="text-2xl font-bold">⛔ Controle de loop: max_iterations, max_tokens</h2>
-            <p class="text-zinc-400 text-sm mt-1">Limites duros</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Sem limites duros, agente loopa em produçêo e queima orçamento — bug clássico. Defina: <code>max_iterations</code> (10 default), <code>max_tokens</code> (orçamento total), <code>timeout</code> (wall clock). O primeiro que disparar para o agente. Sem isso, qualquer problema vira incidente de custo.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">limites duros</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def react_agent(query, tools, max_iter=10, max_tokens=50_000, timeout=60):
+        break</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Primeiro passo: LLM gera plano em N passos. Segundo passo: executor segue passo por passo.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para tarefas estruturadas conhecidas (workflows), plano explícito é mais auditável que ReAct.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Plan-and-execute, BabyAGI, hierarchical planning.</span></div> </div> </details> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">3</span> <div> <h2 class="text-2xl font-bold">⛔ Controle de loop: max_iterations, max_tokens</h2> <p class="text-zinc-400 text-sm mt-1">Limites duros</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Sem limites duros, agente loopa em produção e queima orçamento — bug clássico. Defina: <code>max_iterations</code> (10 default), <code>max_tokens</code> (orçamento total), <code>timeout</code> (wall clock). O primeiro que disparar para o agente. Sem isso, qualquer problema vira incidente de custo.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">limites duros</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">def react_agent(query, tools, max_iter=10, max_tokens=50_000, timeout=60):
     inicio = time.time()
     tokens = 0
     for i in range(max_iter):
         if tokens &gt; max_tokens or time.time() - inicio &gt; timeout:
             return AbortReason.BUDGET_OR_TIMEOUT
-        # ... step do agente ...</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agente tem budget explícito: máximo de iterações, máximo de tokens, timeout total.</span></div>
-              <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, agente loopa em produçêo e queima orçamento. Limite duro é seguro.</span></div>
-              <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, token budget, wall-clock timeout, infinite loop detection.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-4" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">4</span>
-          <div>
-            <h2 class="text-2xl font-bold">🔍 Tracing por step: a chave para debug</h2>
-            <p class="text-zinc-400 text-sm mt-1">Cada decisêo fica registrada</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Tracing por step é a ferramenta mais valiosa de debug em agentes. Cada step vira span estruturado: timestamp, tool chamada, args sanitizados, resultado, próximo step. OpenTelemetry tem semconv específica para GenAI desde 2024. Local: salve em <code>traces/&lt;run_id&gt;.jsonl</code>.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">step trace estruturado</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">{
+        # ... step do agente ...</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agente tem budget explícito: máximo de iterações, máximo de tokens, timeout total.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, agente loopa em produção e queima orçamento. Limite duro é seguro.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, token budget, wall-clock timeout, infinite loop detection.</span></div> </div> </details> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">4</span> <div> <h2 class="text-2xl font-bold">🔍 Tracing por step: a chave para debug</h2> <p class="text-zinc-400 text-sm mt-1">Cada decisão fica registrada</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Tracing por step é a ferramenta mais valiosa de debug em agentes. Cada step vira span estruturado: timestamp, tool chamada, args sanitizados, resultado, próximo step. OpenTelemetry tem semconv específica para GenAI desde 2024. Local: salve em <code>traces/&lt;run_id&gt;.jsonl</code>.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">step trace estruturado</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">{
   'run_id': 'run-2026-05-03-abc',
   'step': 2,
   'ts': '2026-05-03T14:23:45Z',
@@ -270,63 +63,7 @@ for passo in json.loads(plano):
   'cost_usd': 0.0023,
   'wall_ms': 487,
   'next_action': 'continue'
-}</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada step do agente vira entry estruturada (timestamp, tool, args, result, next). Salvo em traces/.</span></div>
-              <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tracing, debugar agente em produçêo é impossível. P2 do curso exige.</span></div>
-              <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Step trace, OpenTelemetry, structured logging, step replay.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-5" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">5</span>
-          <div>
-            <h2 class="text-2xl font-bold">🛡️ Recovery: tool error, JSON inválido, loop</h2>
-            <p class="text-zinc-400 text-sm mt-1">Padrões de robustez</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Em produçêo, ferramentas falham e modelos respondem fora do schema. Sem recovery, agente quebra no primeiro hiccup. Padrões: retry com backoff em erros transitórios; fallback para LLM puro em tool down prolongado; abort com mensagem ao usuário quando recovery nêo é possível.</p>
-          
-        <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5">
-          <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold mb-3">padrões de recovery</p>
-          <ul class="space-y-2"><li class='flex items-start gap-2'><span class='text-amber-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Tool retorna <code>retry_able=True</code> → tentar 3× com backoff exponencial.</span></li><li class='flex items-start gap-2'><span class='text-amber-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>JSON malformado de output → pedir ao modelo 'reformate em JSON válido'.</span></li><li class='flex items-start gap-2'><span class='text-amber-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Tool consistente em fail (3+ runs) → abrir issue + degradar para resposta sem tool.</span></li><li class='flex items-start gap-2'><span class='text-amber-400 mt-1'>▸</span><span class='text-sm text-zinc-300'>Loop sem progresso (mesma açêo 3×) → abortar com 'agent stuck'.</span></li></ul>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Estratégias para quando algo dá errado: retry com fix, abort com mensagem, fallback para LLM puro.</span></div>
-              <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produçêo, ferramentas falham, JSON vem malformado, modelos respondem fora do schema. Sem recovery, agente quebra.</span></div>
-              <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Retry policies, JSON repair, graceful degradation, partial success.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="topico-6" class="mb-16">
-        <div class="flex items-center space-x-4 mb-6">
-          <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">6</span>
-          <div>
-            <h2 class="text-2xl font-bold">💸 Orçamento de custo por agente</h2>
-            <p class="text-zinc-400 text-sm mt-1">Budget cap antes de loop</p>
-          </div>
-        </div>
-
-        <div class="ml-0 md:ml-16">
-          <p class="text-zinc-200 leading-relaxed mb-4">Cap nativo do provedor é última linha de defesa. Você quer <strong>budget explícito por tarefa</strong>: antes de iniciar o agente, declare 'esta tarefa custa no máximo X tokens / $Y'. Aborta cedo, antes de virar incidente. Especialmente importante em agentes lançados por usuário externo.</p>
-          
-        <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">budget por tarefa</div>
-          <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">@dataclass
+}</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada step do agente vira entry estruturada (timestamp, tool, args, result, next). Salvo em traces/.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tracing, debugar agente em produção é impossível. P2 do curso exige.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Step trace, OpenTelemetry, structured logging, step replay.</span></div> </div> </details> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">5</span> <div> <h2 class="text-2xl font-bold">🛡️ Recovery: tool error, JSON inválido, loop</h2> <p class="text-zinc-400 text-sm mt-1">Padrões de robustez</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Em produção, ferramentas falham e modelos respondem fora do schema. Sem recovery, agente quebra no primeiro hiccup. Padrões: retry com backoff em erros transitórios; fallback para LLM puro em tool down prolongado; abort com mensagem ao usuário quando recovery não é possível.</p> <div class="mt-4 bg-zinc-900/50 border border-zinc-800 rounded-lg p-5"> <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold mb-3">padrões de recovery</p> <ul class="space-y-2"><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Tool retorna <code>retry_able=True</code> → tentar 3× com backoff exponencial.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">JSON malformado de output → pedir ao modelo 'reformate em JSON válido'.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Tool consistente em fail (3+ runs) → abrir issue + degradar para resposta sem tool.</span></li><li class="flex items-start gap-2"><span class="text-amber-400 mt-1">▸</span><span class="text-sm text-zinc-300">Loop sem progresso (mesma ação 3×) → abortar com 'agent stuck'.</span></li></ul> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Estratégias para quando algo dá errado: retry com fix, abort com mensagem, fallback para LLM puro.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produção, ferramentas falham, JSON vem malformado, modelos respondem fora do schema. Sem recovery, agente quebra.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Retry policies, JSON repair, graceful degradation, partial success.</span></div> </div> </details> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl flex-shrink-0">6</span> <div> <h2 class="text-2xl font-bold">💸 Orçamento de custo por agente</h2> <p class="text-zinc-400 text-sm mt-1">Budget cap antes de loop</p> </div> </div> <div class="ml-0 md:ml-16"> <p class="text-zinc-200 leading-relaxed mb-4">Cap nativo do provedor é última linha de defesa. Você quer <strong>budget explícito por tarefa</strong>: antes de iniciar o agente, declare 'esta tarefa custa no máximo X tokens / $Y'. Aborta cedo, antes de virar incidente. Especialmente importante em agentes lançados por usuário externo.</p> <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden"> <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-500 font-mono">budget por tarefa</div> <pre class="p-4 text-sm overflow-x-auto"><code class="text-zinc-200">@dataclass
 class TaskBudget:
     max_tokens: int = 20_000
     max_cost_usd: float = 0.50
@@ -336,128 +73,7 @@ def run_with_budget(task, budget: TaskBudget):
     metrics = ResourceTracker()
     # incrementa metrics em cada step; aborta quando estoura
     if metrics.cost_usd &gt; budget.max_cost_usd:
-        raise BudgetExceeded(metrics)</code></pre>
-        </div>
-
-          <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm">
-            <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary>
-            <div class="mt-3 space-y-2">
-              <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de iniciar o agente, declarar 'esta tarefa custa no máximo X tokens / Y dólares'. Aborta se atingir.</span></div>
-              <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cap nativo de provedor é última linha; cap explícito no agente é controle real.</span></div>
-              <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Per-task budget, cost estimation, soft limit, hard limit.</span></div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-
-    <!-- Sub-tópicos expansíveis (resumo navegável) -->
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2>
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6">
-        
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">1</span>
-            <span>🧭 ReAct: Reason + Act</span>
-            <span class="text-zinc-500 text-xs ml-2">— Yao et al. 2022</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Loop: modelo pensa em texto livre ('Pensamento: preciso buscar X') → decide tool ('Açêo: search(X)') → recebe resultado ('Observaçêo: ...') → repete.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrêo simples e eficaz. Pensamento explícito facilita debug e melhora qualidade em tarefas multi-passo.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ReAct (Yao 2022), Thought-Action-Observation, scratchpad, reasoning trace.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">2</span>
-            <span>📐 Planner / Executor: separar plano de execuçêo</span>
-            <span class="text-zinc-500 text-xs ml-2">— Decomposiçêo prévia</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Primeiro passo: LLM gera plano em N passos. Segundo passo: executor segue passo por passo.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para tarefas estruturadas conhecidas (workflows), plano explícito é mais auditável que ReAct.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Plan-and-execute, BabyAGI, hierarchical planning.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">3</span>
-            <span>⛔ Controle de loop: max_iterations, max_tokens</span>
-            <span class="text-zinc-500 text-xs ml-2">— Limites duros</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agente tem budget explícito: máximo de iterações, máximo de tokens, timeout total.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, agente loopa em produçêo e queima orçamento. Limite duro é seguro.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, token budget, wall-clock timeout, infinite loop detection.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">4</span>
-            <span>🔍 Tracing por step: a chave para debug</span>
-            <span class="text-zinc-500 text-xs ml-2">— Cada decisêo fica registrada</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada step do agente vira entry estruturada (timestamp, tool, args, result, next). Salvo em traces/.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tracing, debugar agente em produçêo é impossível. P2 do curso exige.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Step trace, OpenTelemetry, structured logging, step replay.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">5</span>
-            <span>🛡️ Recovery: tool error, JSON inválido, loop</span>
-            <span class="text-zinc-500 text-xs ml-2">— Padrões de robustez</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Estratégias para quando algo dá errado: retry com fix, abort com mensagem, fallback para LLM puro.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produçêo, ferramentas falham, JSON vem malformado, modelos respondem fora do schema. Sem recovery, agente quebra.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Retry policies, JSON repair, graceful degradation, partial success.</span></div>
-          </div>
-        </details>
-        <details class="topico-expansivel border-b border-zinc-800 py-3">
-          <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none">
-            <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">6</span>
-            <span>💸 Orçamento de custo por agente</span>
-            <span class="text-zinc-500 text-xs ml-2">— Budget cap antes de loop</span>
-          </summary>
-          <div class="mt-3 ml-9 space-y-2 text-sm">
-            <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de iniciar o agente, declarar 'esta tarefa custa no máximo X tokens / Y dólares'. Aborta se atingir.</span></div>
-            <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cap nativo de provedor é última linha; cap explícito no agente é controle real.</span></div>
-            <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Per-task budget, cost estimation, soft limit, hard limit.</span></div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Fazer vs Evitar -->
-    
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>max_iterations sempre declarado (ex.: 10)</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Tracing estruturado por step</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Tools com erro tipado para recovery inteligente</span></li><li class='flex items-start space-x-2'><span class='text-emerald-400 mt-1'>✓</span><span class='text-sm'>Budget de custo explícito por tarefa</span></li></ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ O que NêO fazer</h4>
-          <ul class="space-y-3 text-zinc-300"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Loop sem limite — disaster em produçêo</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Print debug ad hoc</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Exceçêo genérica que para o agente</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>✗</span><span class='text-sm'>Confiar só no cap do provedor</span></li></ul>
-        </div>
-      </div>
-
-
-    <!-- Quando NêO usar -->
-    
-      <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando NêO usar</h3>
-        <ul class="space-y-2"><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Tarefa one-shot estruturada</strong>: prompt + tool calling resolve sem loop.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Latência crítica (UX live)</strong>: agente faz N roundtrips, latência multiplica.</span></li><li class='flex items-start space-x-2'><span class='text-red-400 mt-1'>•</span><span class='text-sm text-zinc-300'><strong>Sem tracing</strong>: agente sem instrumentaçêo é dívida técnica imediata.</span></li></ul>
-      </div>
-
-
-    <!-- Exemplo de código -->
-    
-      <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3>
-        <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code>from fec_sdk import Message, MessageRole
+        raise BudgetExceeded(metrics)</code></pre> </div> <details class="mt-6 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4 text-sm"> <summary class="cursor-pointer text-amber-400 font-semibold list-none">📑 Resumo navegável</summary> <div class="mt-3 space-y-2"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de iniciar o agente, declarar 'esta tarefa custa no máximo X tokens / Y dólares'. Aborta se atingir.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cap nativo de provedor é última linha; cap explícito no agente é controle real.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Per-task budget, cost estimation, soft limit, hard limit.</span></div> </div> </details> </div> </section> <section class="mb-12"> <h2 class="text-2xl font-bold mb-4">📑 Resumo navegável dos tópicos</h2> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6"> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">1</span> <span>🧭 ReAct: Reason + Act</span> <span class="text-zinc-500 text-xs ml-2">— Yao et al. 2022</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Loop: modelo pensa em texto livre ('Pensamento: preciso buscar X') → decide tool ('Ação: search(X)') → recebe resultado ('Observação: ...') → repete.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Padrão simples e eficaz. Pensamento explícito facilita debug e melhora qualidade em tarefas multi-passo.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">ReAct (Yao 2022), Thought-Action-Observation, scratchpad, reasoning trace.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">2</span> <span>📐 Planner / Executor: separar plano de execução</span> <span class="text-zinc-500 text-xs ml-2">— Decomposição prévia</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Primeiro passo: LLM gera plano em N passos. Segundo passo: executor segue passo por passo.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Para tarefas estruturadas conhecidas (workflows), plano explícito é mais auditável que ReAct.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Plan-and-execute, BabyAGI, hierarchical planning.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">3</span> <span>⛔ Controle de loop: max_iterations, max_tokens</span> <span class="text-zinc-500 text-xs ml-2">— Limites duros</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Agente tem budget explícito: máximo de iterações, máximo de tokens, timeout total.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem isso, agente loopa em produção e queima orçamento. Limite duro é seguro.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Max iterations, token budget, wall-clock timeout, infinite loop detection.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">4</span> <span>🔍 Tracing por step: a chave para debug</span> <span class="text-zinc-500 text-xs ml-2">— Cada decisão fica registrada</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Cada step do agente vira entry estruturada (timestamp, tool, args, result, next). Salvo em traces/.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Sem tracing, debugar agente em produção é impossível. P2 do curso exige.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Step trace, OpenTelemetry, structured logging, step replay.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">5</span> <span>🛡️ Recovery: tool error, JSON inválido, loop</span> <span class="text-zinc-500 text-xs ml-2">— Padrões de robustez</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Estratégias para quando algo dá errado: retry com fix, abort com mensagem, fallback para LLM puro.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Em produção, ferramentas falham, JSON vem malformado, modelos respondem fora do schema. Sem recovery, agente quebra.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Retry policies, JSON repair, graceful degradation, partial success.</span></div> </div> </details> <details class="topico-expansivel border-b border-zinc-800 py-3"> <summary class="cursor-pointer flex items-center gap-3 text-base font-semibold list-none"> <span class="topico-numero w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center">6</span> <span>💸 Orçamento de custo por agente</span> <span class="text-zinc-500 text-xs ml-2">— Budget cap antes de loop</span> </summary> <div class="mt-3 ml-9 space-y-2 text-sm"> <div><span class="text-amber-400 font-semibold">O que é:</span> <span class="text-zinc-300">Antes de iniciar o agente, declarar 'esta tarefa custa no máximo X tokens / Y dólares'. Aborta se atingir.</span></div> <div><span class="text-amber-400 font-semibold">Por que aprender:</span> <span class="text-zinc-300">Cap nativo de provedor é última linha; cap explícito no agente é controle real.</span></div> <div><span class="text-amber-400 font-semibold">Conceitos-chave:</span> <span class="text-zinc-300">Per-task budget, cost estimation, soft limit, hard limit.</span></div> </div> </details> </div> </section> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ O que FAZER</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">max_iterations sempre declarado (ex.: 10)</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Tracing estruturado por step</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Tools com erro tipado para recovery inteligente</span></li><li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">✓</span><span class="text-sm">Budget de custo explícito por tarefa</span></li></ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ O que Não fazer</h4> <ul class="space-y-3 text-zinc-300"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Loop sem limite — disaster em produção</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Print debug ad hoc</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Exceção genérica que para o agente</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">✗</span><span class="text-sm">Confiar só no cap do provedor</span></li></ul> </div> </div> <div class="quando-nao-usar bg-red-900/10 rounded-xl border border-red-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center"><span class="mr-2">🚫</span> Quando Não usar</h3> <ul class="space-y-2"><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Tarefa one-shot estruturada</strong>: prompt + tool calling resolve sem loop.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Latência crítica (UX live)</strong>: agente faz N roundtrips, latência multiplica.</span></li><li class="flex items-start space-x-2"><span class="text-red-400 mt-1">•</span><span class="text-sm text-zinc-300"><strong>Sem tracing</strong>: agente sem instrumentação é dívida técnica imediata.</span></li></ul> </div> <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">💻</span> Exemplo de código</h3> <pre class="bg-zinc-950 border border-zinc-800 p-4 rounded text-sm overflow-x-auto"><code>from fec_sdk import Message, MessageRole
 from fec_sdk.adapters import get_adapter
 
 def react_agent(query: str, tools, max_iter: int = 10) -&gt; str:
@@ -478,61 +94,45 @@ def react_agent(query: str, tools, max_iter: int = 10) -&gt; str:
             result = executar_tool(call)  # com sandbox, retry, etc.
             msgs.append(Message(role=MessageRole.TOOL, content=str(result), name=call.name))
 
-    return "max_iterations excedido"  # fallback explícito</code></pre>
-      </div>
-
-
-    <!-- Exercício -->
-    
-      <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3>
-        <p class="text-zinc-300 text-sm">Implemente ReAct agent com 3 tools + max_iterations + tracing estruturado. Bateria de 30 traços-canário (golden FEC-GS-AGENT-v1) deve passar 30/30 sem loop infinito. Em <code>exercicios/modulo-4-2/</code>.</p>
-      </div>
-
-
-    <!-- Bibliografia -->
-    
-      <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8">
-        <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3>
-        <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Yao et al. (2022)</strong> — <a href="https://arxiv.org/abs/2210.03629" class="text-sky-400 hover:text-sky-300 underline">ReAct: Synergizing Reasoning and Acting</a></li><li class="text-sm"><strong>Wang et al. (2023)</strong> — <a href="https://arxiv.org/abs/2305.04091" class="text-sky-400 hover:text-sky-300 underline">Plan-and-Solve Prompting</a></li><li class="text-sm"><strong>Anthropic (2024)</strong> — <a href="https://www.anthropic.com/research/building-effective-agents" class="text-sky-400 hover:text-sky-300 underline">Building Effective Agents</a></li><li class="text-sm"><strong>OpenAI (2024)</strong> — <a href="https://openai.com/index/practices-for-governing-agentic-ai-systems" class="text-sky-400 hover:text-sky-300 underline">Practices for Governing Agentic AI Systems</a></li></ul>
-      </div>
-
-
-    <!-- Resumo Final + Navegaçêo -->
-    
-      <section class="mb-12">
-        <div class="bg-gradient-to-br from-amber-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-amber-500/30 p-8">
-          <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2>
-          <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Agente é loop</strong>: ReAct (pensa-age) ou planner/executor.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>max_iterations</strong> obrigatório — sem isso, loop em produçêo.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Tracing por step</strong> é pré-requisito de debugability.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Recovery</strong>: retry, abort, fallback — nêo exceçêo crua.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Budget</strong> de custo explícito por tarefa.</span></li></ul>
-          <div class="bg-zinc-900/50 rounded-lg p-4 mb-6">
-            <h3 class="font-semibold text-amber-400 mb-2">Próximo Módulo:</h3>
-            <p class="text-zinc-300 text-sm">Multi-agente e MCP (beta)</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a>
-            <a href="modulo-4-3" class="btn flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors justify-start">Próximo Módulo →</a>
-          </div>
-        </div>
-      </section>
-
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-zinc-800 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> ·
-        Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02
-      </div>
-      <div class="flex gap-6">
-        <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a>
-        <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../../assets/js/ARCKHÉ.js?v=2a7d0678" defer></script>
-
-</body>
-</html>
+    return "max_iterations excedido"  # fallback explícito</code></pre> </div> <div class="bg-amber-900/10 rounded-xl border border-amber-500/30 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">🏋️</span> Exercício hands-on</h3> <p class="text-zinc-300 text-sm">Implemente ReAct agent com 3 tools + max_iterations + tracing estruturado. Bateria de 30 traços-canário (golden FEC-GS-AGENT-v1) deve passar 30/30 sem loop infinito. Em <code>exercicios/modulo-4-2/</code>.</p> </div> <div class="bg-zinc-900/50 rounded-xl border border-zinc-800 p-6 mb-8"> <h3 class="text-lg font-bold text-amber-400 mb-3 flex items-center"><span class="mr-2">📚</span> Bibliografia</h3> <ul class="space-y-2 text-zinc-300"><li class="text-sm"><strong>Yao et al. (2022)</strong> — <a href="https://arxiv.org/abs/2210.03629" class="text-sky-400 hover:text-sky-300 underline">ReAct: Synergizing Reasoning and Acting</a></li><li class="text-sm"><strong>Wang et al. (2023)</strong> — <a href="https://arxiv.org/abs/2305.04091" class="text-sky-400 hover:text-sky-300 underline">Plan-and-Solve Prompting</a></li><li class="text-sm"><strong>Anthropic (2024)</strong> — <a href="https://www.anthropic.com/research/building-effective-agents" class="text-sky-400 hover:text-sky-300 underline">Building Effective Agents</a></li><li class="text-sm"><strong>OpenAI (2024)</strong> — <a href="https://openai.com/index/practices-for-governing-agentic-ai-systems" class="text-sky-400 hover:text-sky-300 underline">Practices for Governing Agentic AI Systems</a></li></ul> </div> <section class="mb-12"> <div class="bg-gradient-to-br from-amber-900/55 via-zinc-900 to-zinc-900 rounded-xl border border-amber-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎯</span> Resumo do Módulo</h2> <ul class="space-y-3 mb-8"><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Agente é loop</strong>: ReAct (pensa-age) ou planner/executor.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>max_iterations</strong> obrigatório — sem isso, loop em produção.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Tracing por step</strong> é pré-requisito de debugability.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Recovery</strong>: retry, abort, fallback — não exceção crua.</span></li><li class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><span class="text-zinc-300"><strong>Budget</strong> de custo explícito por tarefa.</span></li></ul> <div class="bg-zinc-900/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-amber-400 mb-2">Próximo Módulo:</h3> <p class="text-zinc-300 text-sm">Multi-agente e MCP (beta)</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="btn flex-1 text-center px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg font-semibold hover:bg-zinc-700 transition-colors justify-start">← Voltar para Trilha</a> <a href="https://linnoff88-dev.github.io/arckhe-fec/curso/trilha4/" class="btn flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors justify-start">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-zinc-800 mt-16"> <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"> <div> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · Conteúdo CC BY-SA 4.0 · Código MIT · Atualizado em 2026-05-02 </div> <div class="flex gap-6"> <a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a> <a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a> </div> </div> </footer> <script src="https://linnoff88-dev.github.io/arckhe-fec/" defer="defer"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
