@@ -141,7 +141,7 @@ Encontrou vulnerabilidade? Veja [SECURITY.md](./SECURITY.md) — não abra issue
 
 ---
 
-**Mantido pelo ARCKHÉ AI — [https://linnoff88-dev.github.io/arckhe-fec](https://linnoff88-dev.github.io/arckhe-fec).**
+**Mantido pelo ARCKHÉ AI — [https://linnoff88-dev.github.io/arckhe-fec/](https://linnoff88-dev.github.io/arckhe-fec/).**
 
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
