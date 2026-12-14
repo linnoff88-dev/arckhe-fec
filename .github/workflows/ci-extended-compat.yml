@@ -4,8 +4,8 @@
 name: ci-extended-compat
 
 on:
-  schedule:
-    - cron: "37 9 * * 1"  # Mondays 09:37 UTC
+  # Manual desde 2026-12-14: CI de upstream (matriz EXTENDED_COMBINATIONS /
+  # compat.json ausente neste repositório adaptado).
   workflow_dispatch: {}
 
 permissions:
