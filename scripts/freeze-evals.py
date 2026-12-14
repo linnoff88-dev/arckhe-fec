@@ -33,7 +33,7 @@ def collect() -> dict[str, str]:
         if rel.name == "HASHES.lock":
             continue
         h = hashlib.sha256(p.read_bytes()).hexdigest()
-        out[str(rel)] = h
+        out[rel.as_posix()] = h  # posix no lock: independente de OS (Windows \ != Linux /)
     return out
 
 

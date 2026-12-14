@@ -64,6 +64,9 @@ ignore = ["PLR0913", "PLR0912", "PLR0915"]
 testpaths = ["tests", "exercicios"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-ra --strict-markers"
+# fec_sdk mora na raiz do repo; expoe a raiz no sys.path p/ os testes
+# (tests/sandbox, tests/contracts) importarem o pacote sem pip install -e .
+pythonpath = ["."]
 markers = [
   "slow: tests that take >5s",
   "network: tests that require live network (skipped in ci-fast)",
