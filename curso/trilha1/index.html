@@ -1,35 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head> <script> (function () {
-    try {
-      var html = document.documentElement;
-      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
-      var p = clone(DEF);
-      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
-      try {
-        var raw = localStorage.getItem('arckhe.prefs');
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
-          }
-        }
-      } catch (e) { p = clone(DEF); }
-      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['papel'];
-      html.setAttribute('data-theme', t.attr);
-      html.style.colorScheme = t.cs;
-      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
-      html.setAttribute('data-font', font);
-      var s = html.style;
-      var scale = (+p.fontScale || 100);
-      s.setProperty('--fontscale', scale + '%');
-      html.setAttribute('data-fontscale', String(scale));
-      var lw = (+p.lineWidth || 66);
-      s.setProperty('--measure', lw + 'ch');
-      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
-    } catch (err) {
-      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
-    }
-  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>T1 — Fundamentos de Contexto · FEC</title><link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"><meta name="trilha" content="T1"><meta name="status" content="GA"><style>
+<!DOCTYPE html><html lang="pt-BR"><head> <script src="../../assets/js/arckhe-prefs.js"></script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>T1 — Fundamentos de Contexto · FEC</title><link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-fec/"><meta name="trilha" content="T1"><meta name="status" content="GA"><style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
 body { font-size: 15px; }
@@ -68,45 +37,5 @@ Ver Completo →
 Bibliografia T1 →
 </a></section><!-- Outras trilhas (mapa do curso) --><section class="mt-12"><h3 class="text-lg font-bold mb-4">🗺️ Outras trilhas</h3><div class="grid grid-cols-2 md:grid-cols-3 gap-3"><a href="../trilha2/index.html" class="block p-4 rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-900/40 to-zinc-900 hover:from-blue-900/60 transition"><div class="text-blue-400 text-xs font-semibold mb-1">T2</div><div class="text-sm font-bold text-zinc-100">✉️ Engenharia da Mensagem</div></a><a href="../trilha3/index.html" class="block p-4 rounded-lg border border-purple-500/30 bg-gradient-to-br from-purple-900/40 to-zinc-900 hover:from-purple-900/60 transition"><div class="text-purple-400 text-xs font-semibold mb-1">T3</div><div class="text-sm font-bold text-zinc-100">📚 RAG e Recuperação</div></a><a href="../trilha4/index.html" class="block p-4 rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-900/40 to-zinc-900 hover:from-amber-900/60 transition"><div class="text-amber-400 text-xs font-semibold mb-1">T4</div><div class="text-sm font-bold text-zinc-100">🛠️ Tools, Agentes e Multi-Agente</div></a><a href="../trilha5/index.html" class="block p-4 rounded-lg border border-teal-500/30 bg-gradient-to-br from-teal-900/40 to-zinc-900 hover:from-teal-900/60 transition"><div class="text-teal-400 text-xs font-semibold mb-1">T5</div><div class="text-sm font-bold text-zinc-100">💾 Memória e Compressão</div></a><a href="../trilha6/index.html" class="block p-4 rounded-lg border border-rose-500/30 bg-gradient-to-br from-rose-900/40 to-zinc-900 hover:from-rose-900/60 transition"><div class="text-rose-400 text-xs font-semibold mb-1">T6</div><div class="text-sm font-bold text-zinc-100">📊 Avaliação e Produção</div></a></div></section></main><!-- MODAIS DOS MÓDULOS (carregam módulo via iframe) --><div id="modal-1-1" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop><div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"><div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"><div class="flex items-center gap-3"><span class="text-emerald-400 font-bold">1.1</span><span class="font-semibold text-zinc-100">🪟 Janela de contexto, atenção e "lost in the middle"</span></div><button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button></div><iframe src="modulo-1-1.html" class="flex-1 w-full bg-zinc-950" title="Janela de contexto, atenção e "lost in the middle""></iframe></div></div><div id="modal-1-2" class="fec-modal hidden fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/80" data-modal-backdrop><div class="bg-zinc-900 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-zinc-700"><div class="p-4 border-b border-zinc-700 flex justify-between items-center flex-shrink-0"><div class="flex items-center gap-3"><span class="text-emerald-400 font-bold">1.2</span><span class="font-semibold text-zinc-100">🔢 Tokens, custo e limites práticos por modelo</span></div><button data-modal-close class="text-zinc-400 hover:text-zinc-100 text-3xl leading-none px-2" aria-label="Fechar">&times;</button></div><iframe src="modulo-1-2.html" class="flex-1 w-full bg-zinc-950" title="Tokens, custo e limites práticos por modelo"></iframe></div></div><footer class="border-t border-zinc-800 mt-16"><div class="max-w-6xl mx-auto px-6 py-8 text-sm text-zinc-500 flex flex-wrap items-center justify-between gap-4"><div><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ</a> ·
 Conteúdo CC BY-SA 4.0 · Código MIT
-</div><div class="flex gap-6"><a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a><a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a></div></div></footer><script src="https://linnoff88-dev.github.io/arckhe-fec/" defer></script><script> (function () {
-  try {
-    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
-    var p = {};
-    try { var raw = localStorage.getItem('arckhe.prefs');
-      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
-    var html = document.documentElement;
-    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
-    function apply() {
-      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
-      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
-      html.setAttribute('data-theme', t);
-      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
-      html.setAttribute('data-font', f);
-      html.setAttribute('data-fontscale', String(s));
-      html.setAttribute('data-line-width', String(w));
-      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
-      document.querySelectorAll(sel).forEach(function (b) {
-        var key, val;
-        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
-        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
-        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
-        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
-        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
-        if (key === 'theme' && cur === 'dark') cur = 'escuro';
-        var on = cur === String(val);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.classList.toggle('is-active', on);
-      });
-    }
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
-      if (!b) return;
-      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
-      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
-      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
-      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
-    });
-    apply();
-  } catch (err) {}
-})(); </script>
+</div><div class="flex gap-6"><a href="../../SECURITY.md" class="hover:text-zinc-300">Segurança</a><a href="../../CONTRIBUTING.md" class="hover:text-zinc-300">Contribuir</a></div></div></footer> <script src="../../assets/js/arckhe-reading-controls.js" defer></script>
 </body></html>
