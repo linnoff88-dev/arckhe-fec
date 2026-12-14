@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://linnoff88-dev.github.io/arckhe-fec/
+  "$id": "https://linnoff88-dev.github.io/arckhe-fec/capabilities.schema.json",
   "title": "FEC Provider Capabilities Matrix",
   "description": "capability \u00d7 provider \u00d7 status. Generates CAPACIDADES.md.",
   "type": "object",
