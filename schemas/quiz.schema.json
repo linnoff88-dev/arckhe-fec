@@ -7,6 +7,9 @@
   "required": ["schema_version", "module_id", "questions"],
   "additionalProperties": false,
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "schema_version": { "type": "string", "const": "1" },
     "module_id": { "type": "string", "pattern": "^modulo-[1-6]-[1-3]$" },
     "title": { "type": "string" },
