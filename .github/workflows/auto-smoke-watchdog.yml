@@ -4,8 +4,8 @@
 name: auto-smoke-watchdog
 
 on:
-  schedule:
-    - cron: "23 * * * *"  # hourly
+  # Watchdog manual desde 2026-12-14: script scripts/check-watchdog.py
+  # nao existe neste repo adaptado (CI vermelha por arquivo ausente).
   workflow_dispatch: {}
 
 permissions:
