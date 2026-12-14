@@ -32,7 +32,10 @@ def collect() -> dict[str, str]:
             continue
         if rel.name == "HASHES.lock":
             continue
-        h = hashlib.sha256(p.read_bytes()).hexdigest()
+        raw = p.read_bytes()
+        raw = raw.replace(b"\r\n", b"\n")  # normaliza p/ LF: hash estavel entre
+        # checkout CRLF (Windows) e LF (Linux) — o lock e de conteudo, nao de EOL.
+        h = hashlib.sha256(raw).hexdigest()
         out[rel.as_posix()] = h  # posix no lock: independente de OS (Windows \ != Linux /)
     return out
 

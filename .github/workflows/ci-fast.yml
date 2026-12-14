@@ -60,7 +60,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install ruff pytest respx
+      - run: pip install ruff pytest respx pydantic
       - name: Ruff (informativo)
         # Debito de estilo preexistente: ~814 E501 (line-length) + regras de
         # import/spelling em fec_sdk/exercicios/exemplos/scripts, ja' presente

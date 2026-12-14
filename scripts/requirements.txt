@@ -7,3 +7,5 @@ pytest>=8
 respx>=0.21
 beautifulsoup4>=4.12
 markdown-it-py>=3.0
+# Necessario p/ os testes importarem fec_sdk (models de Message/Tool em messages.py)
+pydantic>=2.0
